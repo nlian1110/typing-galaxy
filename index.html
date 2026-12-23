@@ -1,0 +1,997 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우주 타자 레이스</title><style>
+:root{color-scheme:dark;--bg:#080e20;--panel:#101b33;--muted:#9aabc8;--line:#293750;--cyan:#66e9ee;--lime:#e1f988;--purple:#ad9dff;--danger:#ff8199}*{box-sizing:border-box}body{margin:0;font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;background:radial-gradient(ellipse at 65% 0%,#202859 0%,#0b142b 38%,#080e20 80%);color:#f0f4ff;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;transition:.15s}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}input,select{background:#080f21;border:1px solid #394967;color:#fff;border-radius:12px;padding:14px;width:100%;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #66e9ee20}button{border:0;border-radius:12px;padding:13px 20px;background:var(--cyan);color:#0b2533;font-weight:800}button.secondary{background:#202e49;color:white;border:1px solid #394967}button.lime{background:var(--lime);color:#213410}label{display:block;color:#bbc9df;font-size:14px;font-weight:700;margin-bottom:7px}h1,h2,h3,p{margin:0}p{line-height:1.6}.muted{color:var(--muted)}.small{font-size:14px}.hide{display:none!important}.container{max-width:1440px;margin:auto;padding:0 32px 26px}header{display:flex;justify-content:space-between;align-items:center;height:77px;border-bottom:1px solid #ffffff14;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.04em;font-size:21px}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#66e9ee,#9c86ff);font-size:25px}.tag{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #3d506b;border-radius:20px;color:#b5c7e3;font-size:13px;white-space:nowrap}.hero{display:grid;grid-template-columns:1fr 410px;gap:45px;align-items:center;min-height:calc(100vh - 130px);position:relative}.hero-text{padding:35px 0;position:relative}.hero-text h1{font-size:clamp(47px,6.4vw,92px);line-height:1.02;letter-spacing:-.07em;margin:22px 0}.accent{color:var(--cyan)}.hero-text p{color:#c1cde2;font-size:18px;max-width:520px}.art{height:240px;position:relative;overflow:hidden;margin-top:12px}.orbit{position:absolute;border:1px solid #8f9ffc40;border-radius:50%;width:540px;height:145px;transform:rotate(-15deg);left:35px;top:45px}.bigplanet{position:absolute;width:135px;height:135px;border-radius:50%;background:radial-gradient(circle at 30% 23%,#e5c4ff,#9182de 25%,#424685 65%,#19223f 95%);box-shadow:0 0 70px #8c79f060;top:42px;left:250px}.bigplanet::after{content:"";position:absolute;inset:50px -31px;border:7px solid #b0a6ef9c;border-radius:50%;transform:rotate(-27deg)}.ship-art{position:absolute;left:55px;top:80px;font-size:90px;transform:rotate(45deg);filter:drop-shadow(0 0 15px #4af5f888)}.mini-star{position:absolute;left:70%;top:14%;color:#95f3ff;font-size:38px}.art .tail{position:absolute;top:151px;left:3px;width:112px;height:7px;transform:rotate(-13deg);border-radius:10px;background:linear-gradient(90deg,transparent,#66e9ee);box-shadow:0 0 26px #51dff0}.panel{background:linear-gradient(145deg,#16243e,#101a30);border:1px solid #2b3b58;border-radius:23px;padding:24px;box-shadow:0 18px 50px #05091c40}.entry h2{font-size:26px;margin:0 0 8px}.tabs{display:flex;background:#0b1429;border:1px solid var(--line);padding:4px;border-radius:14px;margin:20px 0;gap:4px}.tabs button{flex:1;background:none;color:#aabbd5}.tabs button.active{background:#283d58;color:#7cf3f1}.field{margin:16px 0}.entry .launch{width:100%;margin:6px 0 14px;padding:16px}.tips{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}.tip{border:1px solid #344461;padding:12px 14px;border-radius:12px;color:#d0dbee;font-size:14px}.error{color:var(--danger);min-height:21px;margin-top:8px;font-size:14px}.rule{display:flex;align-items:center;gap:9px;font-size:14px;color:#a9bcd6;margin:6px 0}.rule b{color:var(--lime)}.lobby{padding-top:34px;display:grid;grid-template-columns:1fr .85fr;gap:24px}.lobby h1{font-size:40px;letter-spacing:-.05em;margin-bottom:15px}.code{font-size:clamp(35px,7vw,65px);font-weight:900;letter-spacing:.13em;color:var(--cyan);padding:20px 0}.waitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:20px}.person{background:#0d182b;border:1px solid #31415a;border-radius:12px;padding:13px;color:#dce6f6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gamehead{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}.gamehead h2{font-size:23px}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:18px;align-items:start}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.stat{background:#15223d;border:1px solid #2b3b58;border-radius:13px;padding:12px 13px}.stat strong{display:block;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin-top:3px}.stat span{color:var(--muted);font-size:12px}.stat strong.cyan{color:var(--cyan)}.stat strong.lime{color:var(--lime)}
+.arena{position:relative;overflow:hidden;border:1px solid #35466b;border-radius:19px;background:radial-gradient(ellipse at 80% 45%,#352952,#121d39 48%,#10172c 80%);height:290px}.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}.star{position:absolute;border-radius:50%;background:#d1e2fa;opacity:.7}.trackline{position:absolute;left:0;right:0;height:1px;top:55%;background:linear-gradient(90deg,#ffffff10,#a3e6ff4d,transparent)}.arena .rocket{font-size:65px;position:absolute;left:8%;top:calc(55% - 40px);transform:rotate(45deg);filter:drop-shadow(0 0 13px #6be1ff88);transition:transform .25s}.arena .rocket.hit{transform:translateX(-27px) rotate(45deg);filter:drop-shadow(0 0 17px #ff456c)}.arena .rocket.boost{transform:translateX(55px) rotate(45deg);filter:drop-shadow(0 0 21px #dcff60)}.arena .planet{position:absolute;top:calc(55% - 65px);height:130px;width:130px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#f9c6ff,#a677c6 33%,#513875 68%,#222843 99%);box-shadow:0 0 36px #bd88ff66;display:flex;align-items:center;justify-content:center;transition:left .12s linear}.arena .planet.fuel{background:radial-gradient(circle at 35% 25%,#fff9b0,#c3df71 37%,#497852 70%,#263941 95%);box-shadow:0 0 40px #d9ff6570}.arena .planet b{background:#0c1329bd;box-shadow:0 2px 10px #0005;padding:9px 14px;border-radius:10px;text-align:center;white-space:nowrap;font-size:24px;letter-spacing:-.04em}.wave-label{position:absolute;top:16px;left:17px;font-weight:800;color:#bacbe4;font-size:14px}.arena-note{position:absolute;bottom:18px;left:17px;right:17px;text-align:center;font-size:15px;color:#c9dbf2}.timebar{height:6px;background:#2a3c56;border-radius:0 0 8px 8px;overflow:hidden;margin:0 7px 13px}.timebar>div{height:100%;background:linear-gradient(90deg,#ac8dff,#66e9ee);width:100%;transition:width .12s linear}.typing{background:#101b32;border:1px solid #2c3c58;border-radius:18px;padding:19px}.target{font-size:31px;text-align:center;font-weight:900;letter-spacing:-.03em;margin:8px 0}.target .correct{color:var(--cyan)}.target .wrong{color:var(--danger);text-decoration:underline}.prompt-hint{text-align:center;color:#aebed7;font-size:15px;min-height:28px;margin-bottom:10px}.inputrow{display:flex;gap:8px}.inputrow input{font-size:19px;min-width:0}.inputrow button{white-space:nowrap}.bottomrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px}.feedback{font-weight:700;font-size:14px;min-height:20px;color:#b0c9e5}.feedback.good{color:var(--lime)}.feedback.bad{color:var(--danger)}
+.board h3{font-size:20px;margin-bottom:5px}.board{padding:20px;max-height:650px;overflow:auto}.boardline{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:15px 0 5px;font-size:14px}.boardline b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.boardline .rank{color:#9bacca;width:25px;font-variant-numeric:tabular-nums}.boardline .pts{color:var(--cyan);font-weight:850;margin-left:auto;white-space:nowrap}.lane{height:24px;position:relative;background:repeating-linear-gradient(90deg,#0b1426,#0b1426 24px,#25324d 25px,#0b1426 26px);border-radius:7px;margin-bottom:10px;border:1px solid #2a3953}.lane .racer{font-size:20px;position:absolute;top:-2px;transform:translateX(-20%) rotate(45deg);transition:left .45s}.lane.mine{border:1px solid #55cfda;background:#173b4c}.result{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:#071020d9;backdrop-filter:blur(6px);text-align:center;padding:20px}.result h2{font-size:34px;color:#e1f988;margin:6px 0 9px}.result p{color:#c8d9ef}.countdown{font-size:70px;color:var(--cyan);font-weight:950}.footer{padding:18px 0;color:#7187a6;font-size:13px;text-align:center}
+@media(max-width:900px){.container{padding:0 16px 20px}.hero{grid-template-columns:1fr;gap:0;min-height:0}.hero-text{padding:32px 0 10px}.art{height:170px}.hero-text h1{font-size:56px}.entry{max-width:600px;width:100%;margin:auto}.lobby,.layout{grid-template-columns:1fr}.board{max-height:450px}.arena{height:235px}.gamehead{flex-wrap:wrap}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}.header-tag{display:none}.tag{font-size:12px}.bigplanet{top:15px}.art .orbit{top:25px}.ship-art{top:45px}.art .tail{top:120px}}
+@media(max-width:480px){.hero-text h1{font-size:45px}.hero-text p{font-size:16px}.panel{padding:16px}.art{display:none}.hero-text{padding-bottom:18px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{padding:8px 5px;text-align:center}.stat strong{font-size:20px}.stat span{font-size:11px}.arena .planet{width:100px;height:100px;top:calc(55% - 50px)}.arena .planet b{font-size:19px}.arena .rocket{font-size:48px}.inputrow input{padding:12px;font-size:17px}.inputrow button{padding:12px}.target{font-size:25px}.bottomrow{align-items:start}.bottomrow button{padding:10px}.gamehead h2{font-size:19px}}
+/* V2 class race */
+header a{color:var(--cyan);text-decoration:none;font-weight:750;font-size:14px;border:1px solid #47657e;padding:10px 15px;border-radius:11px}header a:hover{background:#1c3550}.hero{grid-template-columns:1fr 390px}.entry .launch{margin-top:12px}.mainrace{padding-top:12px}.race-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}.race-top h2{font-size:20px}.race-meta{display:flex;gap:10px;align-items:center}.race-shell{display:flex;flex-direction:column;gap:10px;min-height:calc(100dvh - 140px)}.competition{position:relative;overflow:hidden;border:1px solid #354970;border-radius:18px;background:radial-gradient(ellipse at 70% 10%,#382b56,#121e38 48%,#0b1426 85%);padding:16px 19px;flex:2;min-height:340px;display:flex;flex-direction:column;gap:7px}.competition-head,.lanes,.other{position:relative;z-index:1}.competition-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.competition-head h3{font-size:20px}.competition-head p{font-size:13px;color:#a9bad8}.lanes{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:6px}.race-row{display:grid;grid-template-columns:150px minmax(0,1fr) 69px;gap:10px;align-items:center;min-height:49px;border:1px solid #324666;background:#10192d9c;border-radius:12px;padding:6px 9px;flex:1}.race-row.mine{border:1px solid #65eced;background:#123c4d99}.race-name{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px}.race-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.place{font-size:17px;font-weight:850;color:#afbed5;width:29px;flex-shrink:0;text-align:center}.place.first{color:#e5f986}.race-points{text-align:right;color:var(--cyan);font-weight:800;white-space:nowrap;font-size:16px}.track{position:relative;height:35px;background:repeating-linear-gradient(90deg,#111c3069,#111c3069 calc(10% - 1px),#6882aa36 calc(10% - 1px),#6882aa36 10%);border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px #7c8dbb20}.track::after{content:"";position:absolute;right:3%;top:0;bottom:0;border-right:2px dashed #a0b3cb55}.ship{position:absolute;font-size:28px;top:0px;transform:translateX(-20%) rotate(45deg);transition:left .35s ease;filter:drop-shadow(0 0 6px #b0bafa77);z-index:1}.mine .ship{filter:drop-shadow(0 0 8px #64e9ed)}.empty-race{opacity:.55}.other{display:flex;gap:8px;align-items:center;min-height:39px;margin-top:4px;overflow:hidden}.other-label{font-size:12px;color:#b2c3db;white-space:nowrap}.other-list{display:flex;gap:7px;overflow-x:auto;flex:1;scrollbar-width:thin;padding:4px}.other-chip{display:flex;gap:7px;align-items:center;flex-shrink:0;background:#14223a;border:1px solid #384863;color:#c1cde3;padding:6px 10px;border-radius:9px;font-size:13px}.other-chip.mine{border-color:var(--cyan);color:var(--cyan)}.typing-dock{display:grid;grid-template-columns:1fr 1.5fr;gap:15px;flex:1;min-height:188px;border:1px solid #35466b;border-radius:18px;padding:15px;background:#111c32;align-items:center}.hazard{position:relative;height:158px;background:radial-gradient(ellipse at 70% 30%,#2f2755,#0b1529 75%);border:1px solid #324563;border-radius:13px;overflow:hidden}.hazard .mini-rocket{position:absolute;top:64px;left:8%;font-size:37px;transform:rotate(45deg);transition:transform .25s}.mini-rocket.hit{transform:translateX(-25px) rotate(45deg);filter:drop-shadow(0 0 12px #ff748e)}.mini-rocket.boost{transform:translateX(55px) rotate(45deg);filter:drop-shadow(0 0 15px #e1f988)}.hazard .planet{position:absolute;top:43px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#eacffe,#8e6cc7 35%,#45436e 72%,#252747);box-shadow:0 0 25px #a88cfb77;transition:left .1s linear}.hazard .planet.fuel{background:radial-gradient(circle at 30% 20%,#fffac5,#c4ed70 35%,#587c4e 72%,#263f45);box-shadow:0 0 25px #cefb8288}.hazard .planet b{white-space:nowrap;font-size:15px;background:#0b1126b3;padding:6px 10px;border-radius:9px}.hazard-caption{position:absolute;top:8px;left:10px;color:#c0cde1;font-size:13px}.dangerline{position:absolute;left:10px;right:10px;bottom:10px;height:7px;background:#263551;border-radius:8px;overflow:hidden}.dangerline div{height:100%;background:linear-gradient(90deg,#ad9dff,#66e9ee);width:100%}.typing-control{display:flex;flex-direction:column;gap:5px}.typing-control .target{text-align:left;font-size:27px;margin:0;line-height:1.3;min-height:35px}.typing-control .prompt-hint{text-align:left;margin:0;min-height:22px}.typing-control .inputrow input{font-size:19px;padding:12px 13px;min-height:49px}.typing-control .bottomrow{margin-top:4px}.race-kpis{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.race-kpi{padding:6px 11px;border-radius:9px;background:#10203b;border:1px solid #33435f;white-space:nowrap;font-size:14px}.race-kpi b{color:var(--cyan);font-size:17px;margin-left:4px}.race-kpi.f b{color:var(--lime)}.result{z-index:5}.admin-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;margin-top:20px}.admin-layout .panel{padding:20px}.room-list{display:flex;flex-direction:column;gap:7px}.room-item{text-align:left;background:#182b47;color:#cbd8eb;border:1px solid #354969;border-radius:10px;padding:11px}.room-item.selected{border-color:var(--cyan);background:#1b4050;color:#abf8f3}.admin-code{font-size:34px;letter-spacing:.12em;color:var(--cyan);font-weight:850}.admin-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}.admin-kpis .stat{padding:12px}.table-wrap{overflow:auto;margin-top:12px;max-height:62vh;border:1px solid #32425e;border-radius:12px}.admin-table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:14px}.admin-table th{background:#1c2d49;color:#aebfd8;position:sticky;top:0}.admin-table td,.admin-table th{padding:13px 11px;border-bottom:1px solid #263852}.admin-table td:first-child{font-weight:850;color:var(--cyan)}.admin-table tr:nth-child(even){background:#0c172b55}.status-text{color:#9fefb9}.status-text.off{color:#ffc994}.admin-empty{padding:70px 20px;text-align:center;color:#9daccc}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.admin-banner{display:flex;align-items:center;gap:15px;margin-top:19px}.admin-banner h1{font-size:28px;letter-spacing:-.04em}.admin-banner p{font-size:14px;color:#aebed6}.admin-layout .field{margin:12px 0}
+@media(min-width:1000px){.race-shell{height:calc(100dvh - 142px);min-height:550px}.competition{flex:2}.typing-dock{flex:1;min-height:180px;max-height:250px}}
+@media(max-width:800px){.race-row{grid-template-columns:100px minmax(0,1fr) 52px;gap:6px;padding:5px;min-height:46px}.competition{padding:10px;min-height:320px}.race-kpis{gap:5px}.race-kpi{font-size:12px;padding:6px}.race-kpi b{font-size:15px}.typing-dock{grid-template-columns:1fr;gap:8px}.hazard{height:96px}.hazard .mini-rocket{top:29px;font-size:32px}.hazard .planet{top:19px;width:53px;height:53px}.hazard .planet b{font-size:13px}.race-top{flex-wrap:wrap}.competition-head h3{font-size:16px}.competition-head p{font-size:11px}.admin-layout{grid-template-columns:1fr}.admin-kpis{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.race-name{font-size:12px;gap:2px}.place{width:23px;font-size:15px}.race-points{font-size:13px}.ship{font-size:25px;top:2px}.race-shell{min-height:0}}
+.languages{display:flex;gap:8px;margin:15px 0 10px}.languages button{flex:1;font-size:16px;background:#0a1429;color:#b8c9e5;border:1px solid #344969;padding:12px 5px}.languages button[aria-pressed=true]{background:#163b4b;border-color:var(--cyan);color:var(--cyan)}.entry .tabs{margin:10px 0}.unitHead{display:flex;justify-content:space-between;align-items:center;font-size:14px}.unitHead button{padding:6px 9px;color:var(--cyan);background:#1e364e;font-size:14px}#choices{display:grid;gap:4px;margin:7px 0}#choices label{cursor:pointer;display:flex;align-items:center;gap:9px;background:#0e1930;border-radius:7px;padding:7px 9px;margin:0;font-weight:500}#choices input{width:17px;height:17px;accent-color:var(--cyan);margin:0}#choices label:has(:checked){color:#e4fbff;background:#183144}.entry{margin-block:16px}.typing-control{min-width:0}.typing-control .target{overflow-wrap:anywhere;white-space:pre-wrap}.hazard .planet b{max-width:155px;white-space:normal;text-align:center;overflow-wrap:anywhere}.hero{gap:24px}.entry .field{margin:12px 0}
+.soundbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.soundbar button,.race-kpis button{font-size:14px;padding:8px 11px}.soundbar button{background:#15243c;color:#afbdd6;border:1px solid #394761}.soundbar button[aria-pressed=true]{color:#86f2ee;border-color:#387080}.stop{background:#47263c;color:#ffb7ca;border:1px solid #994f6b}.finishPanel{max-width:880px;margin:24px auto;padding:clamp(14px,3vw,32px);text-align:center}.finishPanel h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.05em}.finishPanel .actions{justify-content:center;margin:18px 0}.winners{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:25px 0 18px}.winner{flex:1;max-width:300px;border:1px solid #7388af;background:linear-gradient(#354865,#1a2940);border-radius:17px;padding:20px 6px;text-align:center;min-width:0}.place1{order:2;background:linear-gradient(#574526,#262239);border-color:#f4cb63;color:#ffdf83;padding:30px 6px}.place2{order:1;color:#e1ecff}.place3{order:3;color:#ffc6a3;background:linear-gradient(#533740,#282438);border-color:#bb806a;padding:14px 6px}.medal{font-size:clamp(18px,2.5vw,27px);font-weight:800}.wname{font-size:clamp(16px,2.4vw,24px);font-weight:800;overflow-wrap:anywhere;margin:10px 0;color:white}.wscore{font-weight:900;font-size:clamp(20px,3vw,32px)}.place1 .wscore{font-size:clamp(24px,3.6vw,40px)}.finishRow{display:grid;grid-template-columns:60px 1fr 80px;gap:8px;text-align:left;padding:12px 14px;border-bottom:1px solid #314361}.finishRow div:last-child{text-align:right;color:var(--cyan);font-weight:800}.finishRow div{overflow-wrap:anywhere}.self{box-shadow:inset 0 0 0 2px #6aecec;border-radius:12px}.finishRow.self{background:#183f4b}#personal{margin:12px 0;color:var(--cyan);font-weight:750}#adminPodium .wname{font-size:18px}@media(max-width:760px){header{height:auto;padding:12px 0;flex-wrap:wrap;gap:8px}.soundbar button,.soundbar a{font-size:13px;padding:7px}.winners{gap:5px}.race-top{flex-wrap:wrap}}
+/* Character sprites and classroom controls */
+.mix{display:flex;align-items:center;gap:8px}.mix button{min-width:99px}.mix input{width:105px;padding:0;accent-color:#70e6ed;height:28px;cursor:pointer;background:none;box-shadow:none}.mix output{min-width:40px;font-size:14px;font-variant-numeric:tabular-nums;color:#c7d9f1}.soundbar{gap:20px}
+.logo,.ship-art,.ship,.mini-rocket,.person:before{background:var(--ship) center/contain no-repeat;transform:none}.logo{width:55px;height:48px}.ship-art{width:39%;height:78%;left:3%;top:16%;transform:rotate(-10deg);filter:drop-shadow(0 6px 18px #62cdea44)}.bigplanet{background:var(--planet) center/contain no-repeat;inset:2% auto auto 47%;width:45%;height:94%;box-shadow:none;filter:drop-shadow(0 0 22px #bba0ff44)}.bigplanet:after,.art .tail{display:none}.mini-star{left:43%;top:18%}.art .orbit{width:86%;left:4%;top:20%;height:60%}.person:before{content:'';width:31px;height:24px;display:inline-block;vertical-align:middle;margin-right:5px}
+.track .ship{width:43px;max-width:16%;height:100%;top:0;transform:translateX(-5%)}.track .ship[style]{max-width:15%}.race-row:nth-child(2) .ship{filter:hue-rotate(35deg)}.race-row:nth-child(3) .ship{filter:hue-rotate(90deg)}.race-row:nth-child(4) .ship{filter:hue-rotate(155deg)}.race-row:nth-child(5) .ship{filter:hue-rotate(265deg)}
+.race-shell{height:calc(100dvh - 159px);min-height:575px;gap:12px}.competition{flex:1.1;min-height:300px;padding:10px 16px;gap:4px}.lanes{gap:4px}.race-row{min-height:39px;padding:2px 9px}.track{height:100%;min-height:32px;max-height:48px}.other{margin:0;min-height:32px}.other-list{padding:1px}.typing-dock{grid-template-columns:minmax(230px,30%) minmax(0,1fr);gap:clamp(12px,2vw,30px);min-height:245px;max-height:none;flex:1;padding:clamp(14px,2vh,24px);border-color:#447b96;background:linear-gradient(120deg,#101e37,#152944)}
+.typing-control{gap:clamp(5px,1vh,14px)}.typing-control .target{font-size:clamp(30px,3.3vw,52px);letter-spacing:0;line-height:1.22}.typing-control .prompt-hint{font-size:clamp(16px,1.3vw,21px);color:#c4d2ea;line-height:1.35}.typing-control .inputrow input{font-size:clamp(25px,2.6vw,40px);padding:10px 18px;min-height:clamp(68px,9vh,96px);border:2px solid #548ba9;caret-color:var(--cyan)}.typing-control .inputrow input:focus{border-color:var(--cyan)}.typing-control input::placeholder{font-size:clamp(16px,1.6vw,24px);color:#9caec7}.typing-control .inputrow button{font-size:21px;min-width:100px}.feedback{font-size:16px}
+.hazard{height:100%;min-height:185px;isolation:isolate}.hazard .mini-rocket{width:28%;height:45%;top:22%;left:2%;transform:none;z-index:2;filter:drop-shadow(0 3px 8px #63eaff4a)}.hazard .mini-rocket.boost{transform:translateX(45%);filter:drop-shadow(0 0 15px #ceff8c)}.hazard .planet,.hazard .planet.fuel{width:39%;height:48%;top:20%;transform:translateX(-50%);background:var(--planet) center/contain no-repeat;box-shadow:none;transition:left .1s linear}.hazard .planet.fuel{background-image:var(--fuel)}.hazard .planet b{position:absolute;top:101%;width:max-content;max-width:125%;font-size:clamp(12px,1.1vw,17px);padding:3px 5px;line-height:1.15}.hazard-caption{font-size:15px}.hazard .mini-rocket.hit{animation:recoil .69s ease-out both;transition:none}.burst{position:absolute;top:45%;left:26%;height:0;width:0;z-index:5;pointer-events:none}.burst:after{content:'쾅!';position:absolute;transform:translate(-50%,-50%);font-weight:1000;color:#fff7ce;font-size:32px;text-shadow:0 3px #8d2918,2px 0 #8d2918,-2px 0 #8d2918;white-space:nowrap;animation:pop .62s both}.burst:before{content:'';position:absolute;inset:-63px;background:radial-gradient(circle,#fffbd6 12%,#ffd647 35%,#ff8136 49%,#ff4141 70%);clip-path:polygon(50% 0,59% 25%,82% 6%,75% 34%,100% 33%,81% 52%,99% 73%,69% 69%,73% 98%,51% 78%,30% 100%,32% 70%,0 79%,20% 53%,0 39%,25% 36%,14% 9%,41% 24%);animation:burst .57s both}.burst i{position:absolute;width:9px;height:9px;background:#ffe393;border-radius:50%;box-shadow:0 0 8px #ff772c;animation:spark .62s ease-out both}
+@keyframes pop{0%{scale:.3;opacity:0}26%,72%{scale:1;opacity:1}100%{opacity:0;translate:0 -10px}}@keyframes burst{0%{transform:scale(.15)}35%{transform:scale(1.08)}100%{transform:scale(1.3);opacity:0}}@keyframes spark{from{transform:rotate(var(--a)) translateX(10px)}to{transform:rotate(var(--a)) translateX(var(--r)) scale(.3);opacity:0}}@keyframes recoil{0%,100%{transform:none}22%,43%{transform:translateX(-23%) rotate(-10deg)}78%{transform:translateX(3%) rotate(3deg)}}
+@media(max-height:820px) and (min-width:801px){header{height:58px}.race-shell{height:calc(100dvh - 134px);min-height:529px}.competition{min-height:275px;padding:7px 12px}.race-row{min-height:34px}.track{min-height:28px}.typing-dock{min-height:223px;padding:12px}.typing-control .target{font-size:32px}.typing-control .inputrow input{min-height:62px;font-size:27px}.typing-control{gap:5px}.typing-control .bottomrow{margin:0}.typing-control .bottomrow button{padding:10px}.other-chip{padding:4px 8px}}
+@media(max-width:950px){header{height:auto;min-height:60px;flex-wrap:wrap;padding:8px 0}.soundbar{gap:8px}.mix input{width:78px}.mix button{min-width:auto}.race-top{flex-wrap:wrap}.race-shell{height:auto}.typing-dock{grid-template-columns:28% minmax(0,1fr)}.typing-control .inputrow button{min-width:70px}.typing-control .target{font-size:28px}.hazard .planet b{display:none}}
+@media(max-width:720px){.typing-dock{display:flex;flex-direction:column;align-items:stretch;padding:12px;gap:9px}.hazard{height:105px;min-height:0}.hazard .mini-rocket{height:70%;top:14%}.hazard .planet{height:80%;top:7%}.hazard .planet.fuel{height:80%;top:7%}.hazard-caption{font-size:12px;top:3px}.typing-control .inputrow input{font-size:23px;min-height:60px;padding:8px}.typing-control .inputrow button{font-size:18px}.mix input{width:clamp(45px,16vw,98px)}.mix{gap:4px}.mix button{font-size:12px;padding:7px 4px}.mix output{font-size:12px;min-width:30px}.soundbar{width:100%;justify-content:space-between}.art{display:block;height:125px}.competition{padding:8px;min-height:284px}.feedback{font-size:14px}.race-shell{min-height:0}.typing-control .bottomrow{align-items:center}}
+@media(prefers-reduced-motion:reduce){.burst i,.burst:before{display:none}.burst:after,.hazard .mini-rocket.hit{animation:none}}
+
+.typing-control .bottomrow{margin:0;align-items:center;justify-content:flex-start;gap:12px}
+#boost{flex:0 0 auto;min-height:44px;padding:8px 14px;touch-action:manipulation;font-size:16px}
+#boost:disabled{background:#233651;color:#afc5df;opacity:1;box-shadow:none}
+#boost:enabled{color:#152a17;background:linear-gradient(110deg,#d9ff66,#73ffb4);box-shadow:0 0 15px #90ff7355;animation:armed .34s ease-out}
+#boost:active:enabled{scale:.96}
+.gain{position:absolute;left:32%;top:43%;z-index:7;pointer-events:none;white-space:nowrap;font-size:clamp(23px,2.3vw,36px);font-weight:1000;color:#bdff68;text-shadow:0 3px 2px #071831,0 0 14px #7fff6399;animation:gain 1s ease-out both}
+.gain.turbo{color:#ffdf66}
+@keyframes gain{0%{opacity:0;transform:translateY(8px) scale(.6)}18%{transform:translateY(-7px) scale(1.15);opacity:1}70%{opacity:1;transform:translateY(-19px)}100%{opacity:0;transform:translateY(-36px)}}
+@keyframes armed{50%{scale:1.045}}
+@media(max-width:550px){#boost{font-size:14px;padding:6px 9px}.typing-control .bottomrow{gap:7px}.feedback{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.gain,#boost:enabled{animation:none}}
+/* Vertical race */
+#leaderboard{display:block;min-height:173px;--rocket:clamp(106px,15vh,180px)}
+#leaderboard .race-row{position:absolute;top:0;bottom:0;width:20%;display:flex;flex-direction:column;gap:1px;justify-content:flex-end;align-items:center;border:none;border-radius:0;padding:0 4px 3px;background:linear-gradient(180deg,#5364ca08,#6072cb10);box-shadow:inset 1px 0 #acc7ff27;transition:left .48s ease}
+#leaderboard .race-row.mine{background:linear-gradient(180deg,#59fbff05,#32dfe726);box-shadow:inset 0 -3px #70eff1;border-radius:9px}
+#leaderboard .track{flex:1;width:100%;min-height:0;max-height:none;height:auto;margin:7px 0 2px;background:none;box-shadow:none;overflow:visible;margin-top:calc(var(--rocket) + 7px)}
+#leaderboard .track:after{display:none}
+#leaderboard .ship{width:100%;max-width:none;height:calc(var(--rocket) * var(--size,1));top:auto;left:0;transform:none;background:var(--ascent) center bottom/contain no-repeat;transition:bottom .52s ease,height .48s ease,filter .48s ease;filter:hue-rotate(var(--hue,0deg)) drop-shadow(0 2px 8px #8bdcff55)}
+#leaderboard [data-rank="1"]{z-index:3}
+#leaderboard [data-rank="1"] .ship{filter:drop-shadow(0 0 10px #ffdb7866)}
+#leaderboard [data-rank="2"],#leaderboard [data-rank="3"]{--size:.8;z-index:2}
+#leaderboard [data-rank="4"],#leaderboard [data-rank="5"]{--size:.62;z-index:1}
+#leaderboard [data-rank="2"]{--hue:45deg}
+#leaderboard [data-rank="3"]{--hue:115deg}
+#leaderboard [data-rank="4"]{--hue:205deg}
+#leaderboard [data-rank="5"]{--hue:280deg}
+#leaderboard .empty-race .ship{display:none}
+#leaderboard .race-name{max-width:100%;font-size:clamp(14px,1.3vw,19px);justify-content:center;gap:6px;height:24px}
+#leaderboard .place{width:auto;color:#aebce0;font-size:15px}
+#leaderboard [data-rank="1"] .place{color:#ffdb78}
+#leaderboard .mine strong{color:#89faff}
+#leaderboard .race-points{font-size:clamp(16px,1.4vw,21px);line-height:1.2}
+#stars .star{animation:streak 4s linear infinite}
+#stars .star:nth-child(3n){animation-duration:2.6s}
+#stars .star:nth-child(4n){animation-duration:5.5s}
+@keyframes streak{from{translate:0 -45px;opacity:0}20%,75%{opacity:.75}to{translate:0 65px;opacity:0}}
+@media(max-width:950px){#leaderboard{min-height:224px;--rocket:116px}}
+@media(max-width:680px){#leaderboard{--rocket:min(20vw,108px);min-height:210px}#leaderboard .race-name{flex-direction:column;gap:0;height:40px;font-size:13px}#leaderboard .race-name strong{width:100%;text-align:center}#leaderboard .place,#leaderboard .race-points{font-size:13px}.competition-head p{display:none}}
+@media(prefers-reduced-motion:reduce){#stars .star{animation:none}#leaderboard .race-row,#leaderboard .ship{transition:none}}
+.lobby>.panel{min-width:0}.invite{display:flex;align-items:stretch;gap:8px}.invite input{min-width:0;flex:1;font-size:14px;color:#c3ddfa;padding:10px;border:1px solid #41678a;border-radius:12px;background:#0b162c}.invite button{flex:none;white-space:nowrap;padding:12px 16px}#copyStatus{color:var(--cyan);margin:8px 0 16px;line-height:1.5}
+@media(max-width:540px){.invite{flex-direction:column}.invite input{flex:auto;width:100%}}
+</style></head><body><div class="container">
+<header><div class="brand"><span class="logo"></span> 우주 타자 레이스</div><div class="soundbar"><div class="mix"><button id="music">배경음악</button><input type="range" id="musicVolume" aria-label="배경음악 음량" min="0" max="100" step="1" value="75"><output id="musicLevel" for="musicVolume">75%</output></div><div class="mix"><button id="effects">효과음</button><input type="range" id="effectsVolume" aria-label="효과음 음량" min="0" max="100" step="1" value="75"><output id="effectsLevel" for="effectsVolume">75%</output></div></div></header>
+<section id="home" class="hero">
+<div class="hero-text"><span class="tag">단체 대전 · 최대 40명</span><h1>타자로<br><span class="accent">우주를 돌파</span>하라!</h1><p>정보 교과의 핵심 용어를 입력해 행성을 피하고, 연료를 모아 친구들의 우주선을 추월하세요.</p><div class="art"><div class="orbit"></div><div class="tail"></div><div class="bigplanet"></div><div class="ship-art"></div><div class="mini-star">✦</div></div><div class="tips"><div class="tip">🪐 회피 +8~10점</div><div class="tip">💥 충돌 −5점</div><div class="tip">⚡ 부스터 +16~25점</div></div></div>
+<div class="panel entry"><h2>탑승 준비</h2><p class="small muted">언어를 고른 뒤 친구와 대전하거나 혼자 연습하세요.</p><div class="languages" role="group" aria-label="타자 언어"><button id="ko" aria-pressed="true">한타 게임</button><button id="en" aria-pressed="false">영타 게임</button></div><button class="launch" id="online">친구와 단체 대전 ↗</button>
+<p class="small muted" style="text-align:center;margin:7px 0 18px">온라인 게임에서 방을 만들거나 코드로 참가해요.</p>
+<div style="border-top:1px solid #405070;padding-top:12px"><b>혼자 연습 · 컴퓨터 4대와 경주</b></div>
+<div id="createFields"><div class="unitChoice"><div class="unitHead"><b>연습 단원 · 복수 선택</b><button id="allUnits">전체 선택</button></div><div id="choices"></div><span id="chosen" class="small muted"></span></div><div class="field"><label for="rounds">연습 시간</label><select id="rounds"><option value="10">1분 30초</option><option value="20">3분</option><option value="30">4분 30초</option><option value="600" selected>10분</option><option value="900">15분</option></select></div></div><button class="launch" id="enter" style="background:#c9fa85;color:#102330">혼자 연습 시작</button><div id="homeError" class="error" aria-live="polite"></div><div class="rule">⚡ <span>연료를 입력하여 부스터를 획득하고 사용하세요.</span></div><div class="rule">🏁 <span>선두보다 15점 이상 뒤처지면 <b>+25점</b> 부스터!</span></div></div>
+</section>
+<section id="lobby" class="hide"></section><section id="game" class="mainrace hide">
+<div class="race-top"><div><h2 id="raceUnit">전체 단원</h2><span class="muted small" id="raceCode"></span></div><div class="race-kpis"><div class="race-kpi">나의 점수 <b id="score">0</b></div><div class="race-kpi">순위 <b id="rank">—</b></div><div class="race-kpi">남은 시간 <b id="time">03:00</b></div><div class="race-kpi f">연료 <b id="fuel">0/3</b></div><button class="stop hide" id="finishAll">전체 종료</button><button class="secondary" id="leaveGame" style="padding:8px 12px;font-size:13px">연습 종료</button></div></div>
+<div class="race-shell"><section class="competition"><div class="stars" id="stars"></div><div class="competition-head"><h3>실시간 우주선 경주 · TOP 5</h3><p>점수가 높을수록 더 높이 올라가요 ↑</p></div><div class="lanes" id="leaderboard"></div><div class="other"><span class="other-label">6위 이하</span><div id="otherList" class="other-list"></div></div><div id="overlay" class="result hide"></div></section>
+<section class="typing-dock"><div class="hazard"><div class="stars" id="hazardStars"></div><div class="hazard-caption" id="waveLabel">행성 접근 중</div><div id="rocket" class="mini-rocket"></div><div id="planet" class="planet hide"><b id="planetWord"></b></div><div class="dangerline"><div id="waveProgress"></div></div></div><div class="typing-control"><div class="target" id="target">준비 중</div><p id="hint" class="prompt-hint">정확히 입력하면 다음 행성이 바로 나타납니다.</p><div class="bottomrow"><button id="boost" class="lime" disabled>⚡ 부스터 사용</button><span class="feedback" id="feedback" aria-live="polite">단어를 맞히면 즉시 다음 행성!</span></div><div class="inputrow"><input id="answer" aria-label="행성 단어 입력" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="입력 후 Enter"><button id="submit">입력</button></div></div></section></div></section>
+<section id="finishPanel" class="panel finishPanel hide"><h1 id="finishTitle"></h1><p id="personal"></p><p id="finishNote" class="muted small"></p><div class="actions"><button id="homeAgain">첫 화면으로</button><button id="stopWatching" class="stop hide">전체 종료</button></div><div id="places"></div><p id="finishError" class="error" role="alert"></p></section></div>
+<script>
+function podium(container,players,showRest){
+ const key=JSON.stringify(players.map(p=>[p.name,p.score,p.retired,p.you]));
+ if(container.dataset.key===key)return;
+ container.dataset.key=key;
+ const el=(cls,txt)=>{const node=document.createElement('div');node.className=cls;if(txt!==undefined)node.textContent=txt;return node};
+ const winners=el('winners');
+ players.slice(0,3).forEach((p,i)=>{
+  const card=el('winner place'+(i+1)+(p.you?' self':''));
+  card.append(el('medal',['🥇','🥈','🥉'][i]+' '+(i+1)+'위'),el('wname',p.name+(p.you?' (나)':'')),el('wscore',p.score+'점'));winners.append(card)
+ });
+ container.replaceChildren(winners);
+ if(showRest&&players.length>3){
+  const ranks=el('finishRanks');
+  players.slice(3).forEach((p,i)=>{const row=el('finishRow'+(p.you?' self':''));row.append(el('',(i+4)+'위'),el('',p.name+(p.you?' (나)':'')),el('',p.score+'점'));ranks.append(row)});
+  container.append(ranks)
+ }
+}
+
+const audio=(()=>{
+ let ctx,bus,musicBus,loop,beat=0,playing=false;
+ let counting=false,lastSlot=-1;
+ const launchTune=[
+  [41,60,64,67,64],[43,62,67,71,67],[45,64,69,72,76],
+  [41,69,72,76,77],[43,71,74,79,83]
+ ];
+ function countdown(ms){
+  if(!counting){counting=true;playing=false;beat=0;lastSlot=-1;refresh()}
+  if(!music||document.hidden||ctx?.state!=='running')return;
+  const slot=Math.max(0,20-Math.ceil(ms/250));
+  if(slot<=lastSlot||slot>=20)return;
+  const row=launchTune[Math.floor(slot/4)],part=slot%4;
+  if(Math.floor(lastSlot/4)!==Math.floor(slot/4)){
+   note(row[0],0,.88,.063,'sine',musicBus);
+   note(row[0]+7,0,.68,.029,'sine',musicBus);
+  }
+  note(row[part+1],0,.39,part===0?.064:.043,'triangle',musicBus);
+  lastSlot=slot;
+ }
+ let music=true,effects=true;
+ const levels={music:75,effects:75};
+ for(const key of Object.keys(levels)){
+  const input=document.getElementById(key+'Volume'),out=document.getElementById(key+'Level');
+  try{const v=localStorage.getItem('raceLevel-'+key);if(v!==null&&Number.isFinite(+v))levels[key]=Math.max(0,Math.min(100,+v))}catch{}
+  input.value=levels[key];out.textContent=input.value+'%';
+  input.oninput=()=>{levels[key]=Number(input.value);out.textContent=input.value+'%';
+   if(levels[key]>0){if(key==='music')music=true;else effects=true}
+   try{localStorage.setItem('raceLevel-'+key,input.value);localStorage[key==='music'?'raceMusic':'raceEffects']=(key==='music'?music:effects)?'on':'off'}catch{}
+   init();refresh()
+  };
+  input.onchange=()=>{if(key==='effects')fx('click');else if(!playing&&!counting&&music&&ctx&&levels.music){note(69,0,.4,.034*levels.music*.03,'sine',ctx.destination)}};
+  input.addEventListener('pointerup',()=>{const field=document.getElementById('answer');if(playing&&!field.disabled)field.focus({preventScroll:true})})
+ }
+ try{music=localStorage.raceMusic!=='off';effects=localStorage.raceEffects!=='off'}catch{}
+ function init(){
+  if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();bus=ctx.createGain();musicBus=ctx.createGain();const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-8;limiter.knee.value=6;limiter.ratio.value=10;limiter.attack.value=.003;limiter.release.value=.19;bus.connect(limiter);musicBus.connect(limiter);limiter.connect(ctx.destination)}catch{return}}
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  refresh();
+ }
+ function note(midi,delay,duration,amp,type='sine',dest=bus,end){
+  if(!ctx||ctx.state!=='running')return;
+  const osc=ctx.createOscillator(),vol=ctx.createGain(),t=ctx.currentTime+delay;
+  osc.type=type;osc.frequency.setValueAtTime(440*2**((midi-69)/12),t);
+  if(end)osc.frequency.exponentialRampToValueAtTime(end,t+duration);
+  vol.gain.setValueAtTime(.0001,t);vol.gain.exponentialRampToValueAtTime(amp,t+Math.min(.025,duration/4));vol.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  osc.connect(vol).connect(dest);osc.start(t);osc.stop(t+duration+.03);
+ }
+ function tick(){
+  if(!playing||!music||document.hidden||ctx?.state!=='running')return;
+  const chords=[[45,52,59,60],[41,48,55,57],[48,55,59,64],[43,50,57,59],[38,45,53,60],[41,48,57,60],[45,52,60,64],[43,50,55,62]];
+  const chord=chords[Math.floor(beat/8)%8],i=beat%8;
+  if(!i)chord.forEach((n,j)=>note(n,j*.035,3.35,.034,'sine',musicBus));
+  if(i!==6)note(chord[[1,2,3,2,1,3,2,0][i]]+12,0,.68,.023,'triangle',musicBus);
+  if(beat%4===0)note(chord[0]-12,0,.47,.042,'sine',musicBus);
+  beat++;
+ }
+ function fx(id){
+  if(!effects||!ctx||document.hidden)return;
+  if(id==='hit'){
+   const t=ctx.currentTime,buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.55),ctx.sampleRate),samples=buffer.getChannelData(0);
+   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+   const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+   noise.buffer=buffer;filter.type='lowpass';filter.frequency.setValueAtTime(3600,t);filter.frequency.exponentialRampToValueAtTime(180,t+.47);
+   gain.gain.setValueAtTime(.19,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.54);
+   noise.connect(filter).connect(gain).connect(bus);noise.start(t);
+   note(53,0,.42,.14,'sine',bus,45);note(44,.055,.48,.055,'triangle',bus,37);return
+  }
+  if(id==='boost')return note(48,0,.46,.075,'triangle',bus,1250);
+  const tones={ok:[76,83],fuel:[72,76,79,84],wrong:[53,50],start:[60,67,72],end:[60,64,67,72,79,84],click:[76]}[id]||[];
+  tones.forEach((n,i)=>note(n,i*(id==='end'?.135:.066),id==='end'?.7:.22,.055));
+ }
+ function refresh(){
+  for(const [id,on,title] of [['music',music,'배경음악'],['effects',effects,'효과음']]){
+   const el=document.getElementById(id);el.textContent=title+(on?' 켜짐':' 꺼짐');el.setAttribute('aria-pressed',String(on))
+  }
+  if(!ctx)return;
+  bus.gain.setTargetAtTime(effects?levels.effects*.03:0,ctx.currentTime,.02);
+  const active=playing&&music&&!document.hidden;
+  musicBus.gain.setTargetAtTime((active||(counting&&music&&!document.hidden))?levels.music*.03:0,ctx.currentTime,.05);
+  if(active&&!loop){tick();loop=setInterval(tick,345)}
+  if(!active&&loop){clearInterval(loop);loop=null}
+ }
+ document.getElementById('music').onclick=()=>{music=!music;if(music&&!levels.music){const el=document.getElementById('musicVolume');el.value=75;el.oninput()}init();try{localStorage.raceMusic=music?'on':'off'}catch{}};
+ document.getElementById('effects').onclick=()=>{effects=!effects;if(effects&&!levels.effects){const el=document.getElementById('effectsVolume');el.value=75;el.oninput()}init();fx('click');try{localStorage.raceEffects=effects?'on':'off'}catch{}};
+ for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>{if(!ctx||ctx.state==='suspended')init()},{capture:true});
+ document.addEventListener('visibilitychange',refresh);refresh();
+ return {fx,countdown,play(v){
+  if(playing===v&&!counting)return;
+  const launch=counting&&v;
+  counting=false;playing=v;refresh();
+  if(launch&&music&&!document.hidden)note(84,0,.86,.061,'sine',musicBus);
+  if(v)fx('start')
+ }};
+})();
+
+// Draw the original sprites once at high resolution, then reuse them at every size.
+function sprite(kind){
+ const canvas=document.createElement('canvas');canvas.width=600;canvas.height=440;
+ const c=canvas.getContext('2d');c.scale(2,2);c.lineCap='round';c.lineJoin='round';
+ const ink='#25234c';
+ function fill(f,w=0,stroke=ink){if(f){c.fillStyle=f;c.fill()}if(w){c.lineWidth=w;c.strokeStyle=stroke;c.stroke()}}
+ function oval(x,y,a,b,f,w=0,rot=0,stroke=ink){c.beginPath();c.ellipse(x,y,a,b,rot,0,Math.PI*2);fill(f,w,stroke)}
+ function path(d,f,w=0,stroke=ink){let p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(w){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(p)}}
+ function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+ function face(x,y,z){
+  c.save();c.translate(x,y);c.scale(z,z);
+  for(const a of [-1,1]){oval(a*32,9,10,5,'#ff90af');oval(a*22,0,5.5,8,ink);oval(a*22-1,-3,2.1,2.4,'white')}
+  path('M-8 6 Q-4 13 0 7 Q4 13 8 6',null,3.3);c.restore()
+ }
+ if(kind==='ascent'){
+  canvas.width=400;canvas.height=520;c.scale(2,2);c.lineJoin='round';c.lineCap='round';
+  path('M69 186 Q65 222 100 257 Q136 222 131 186Z',grad(186,70,'#fffda1','#ffaa34','#ff577e'),4);
+  path('M85 194 Q80 217 100 239 Q120 216 115 194Z','#fffbd3');
+  path('M67 119 Q10 147 16 215 L66 188Z M133 119 Q190 147 184 215 L134 188Z','#ff667f',6);
+  path('M60 169 L62 203 Q100 214 138 203 L140 169Z','#647bb3',6);
+  path('M100 5 Q14 62 53 183 Q100 199 147 183 Q186 62 100 5Z',grad(20,175,'#ffffff','#e6f7ff','#9db9ea'),6);
+  path('M100 5 Q75 21 58 55 Q100 42 142 55 Q125 21 100 5Z','#ff6a85',5);
+  oval(100,111,53,54,'#5061a1',5);oval(100,111,46,47,grad(62,95,'#e6ffff','#70dcfa','#4287d2'),4);
+  path('M65 119 L68 86 Q69 78 86 94 Q100 90 114 94 Q131 78 132 86 L135 119 Q134 144 100 144 Q66 144 65 119Z','#fff5e3',3);
+  path('M73 97 L73 91 L81 97Z M119 97 L127 91 L127 97Z','#ff91a6');
+  face(100,116,.72);path('M70 80 Q82 69 100 69',null,5,'white');
+  oval(100,176,7,6,'#6ff6ff',3);
+ }else if(kind==='ship'){
+  path('M97 120 Q54 98 7 137 Q31 135 38 145 L21 158 Q63 172 98 149Z','#ff9866',5);
+  path('M93 133 Q69 118 39 139 Q56 140 48 150 Q74 153 91 143Z','#fff9a4');
+  path('M104 123 Q52 117 55 76 Q91 74 123 103Z','#ff7e99',5);
+  oval(166,102,77,78,grad(22,125,'#ecffff','#7de4ff','#4784cc'),6);
+  path('M108 74 Q116 51 144 41',null,8,'#fff');
+  path('M122 114 Q116 94 126 80 L125 54 Q126 46 150 66 Q167 60 185 65 Q207 45 210 54 L212 82 Q225 100 214 121Z','#fff4df',4);
+  path('M132 74 L131 60 L144 70Z M191 71 L204 60 L205 76Z','#ffabb5');
+  face(172,91,.89);
+  path('M90 105 Q164 133 238 99 Q267 92 289 124 Q248 178 161 175 Q107 174 79 148 Q70 130 90 105Z',grad(110,68,'#ffffff','#e2ecff','#91a4df'),6);
+  path('M238 99 Q272 91 289 124 Q278 141 245 155 Q257 122 238 99Z','#ff7b92',4);
+  path('M147 145 Q128 192 69 195 Q82 163 113 146Z','#ff829d',5);
+  oval(188,144,15,14,'#60d4ef',4);oval(184,140,5,4,'white');
+  path('M85 110 L77 148',null,10,'#7cebea');
+ }else{
+  const fuel=kind==='fuel';
+  c.save();c.translate(150,109);c.rotate(-.26);
+  oval(0,0,134,32,null,23,0,ink);oval(0,0,134,32,null,15,0,fuel?'#fdf1ad':'#ffd6a3');c.restore();
+  oval(150,109,89,89,fuel?grad(18,180,'#fdfdb2','#a8ed92','#45bcac'):grad(18,180,'#f9d2ff','#c3a2fc','#8172da'),5);
+  oval(112,54,25,9,'#ffffff99',0,-.57);oval(86,79,6,6,'#ffffff99');oval(182,53,13,8,'#ffffff40',0,.35);
+  oval(199,71,6,5,'#ffffff40');face(146,100,1.44);
+  c.save();c.translate(150,109);c.rotate(-.26);
+  for(const [w,col] of [[23,ink],[15,fuel?'#fff6a9':'#ffd29e'],[4,'#fff6e0']]){c.beginPath();c.ellipse(0,0,134,43,0,0,Math.PI);fill(null,w,col)}c.restore();
+  path('M249 38 L254 53 L269 58 L254 63 L249 78 L244 63 L229 58 L244 53Z','#fff6ad',3);
+  path('M53 155 L57 166 L68 170 L57 174 L53 185 L49 174 L38 170 L49 166Z','#fff',2);
+ }
+ document.documentElement.style.setProperty('--'+kind,'url('+canvas.toDataURL()+')')
+}
+['ship','planet','fuel','ascent'].forEach(sprite);
+
+
+const $=id=>document.getElementById(id),show=(id,v)=>$(id).classList.toggle('hide',!v);
+const names=['Ⅰ. 컴퓨팅 시스템','Ⅱ. 데이터','Ⅲ. 알고리즘과 프로그래밍','Ⅳ. 인공지능','Ⅴ. 디지털 문화'];
+
+let lang='ko';
+const selectedUnits=()=>Array.from(document.querySelectorAll('#choices input:checked'),el=>Number(el.value));
+function summary(r){return (r.lang==='en'?'영타':'한타')+' · '+(r.units.length===5?'전체 단원':r.units.length===1?names[r.units[0]]:r.units.map(i=>i+1).join('·')+'단원')}
+function duration(r){return Math.floor(r.seconds/60)+'분'+(r.seconds%60?' '+r.seconds%60+'초':'')}
+function checkUnits(){const n=selectedUnits().length;$('chosen').textContent=n===5?'전체 단원 선택됨':n?n+'개 단원 선택됨':'단원을 하나 이상 선택하세요.';$('allUnits').textContent=n===5?'전체 해제':'전체 선택'}
+names.forEach((name,i)=>{const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=true;box.value=i;box.onchange=checkUnits;label.append(box,name);$('choices').append(label)});
+$('allUnits').onclick=()=>{const on=selectedUnits().length!==5;document.querySelectorAll('#choices input').forEach(x=>x.checked=on);checkUnits()};checkUnits();
+function pickLang(v){lang=v;for(const id of ['ko','en'])$(id).setAttribute('aria-pressed',String(id===v))}
+$('en').onclick=()=>pickLang('en');$('ko').onclick=()=>pickLang('ko');
+const onlineURL='https://info-typing-lab-2026.opalatlas64.chatgpt.site/';
+const query=new URLSearchParams(location.search);
+pickLang(query.get('lang')==='en'?'en':'ko');
+$('online').onclick=()=>{
+ const url=new URL(onlineURL);url.searchParams.set('lang',lang);
+ if(/^[A-Z0-9]{6}$/i.test(query.get('room')||''))url.searchParams.set('room',query.get('room'));
+ location.assign(url.href)
+};
+let state=null,offset=0,lastStep=-99,lastMiss=null,composing=false,ended=false;
+const UNITS=[
+ [
+  "컴퓨팅 시스템",
+  [
+   [
+    "컴퓨팅 시스템",
+    "하드웨어와 소프트웨어가 함께 데이터를 처리하는 시스템",
+    "computing system"
+   ],
+   [
+    "하드웨어",
+    "컴퓨터를 구성하는 물리적인 장치",
+    "hardware"
+   ],
+   [
+    "소프트웨어",
+    "컴퓨터가 수행할 명령과 프로그램",
+    "software"
+   ],
+   [
+    "중앙 처리 장치",
+    "명령을 해석하고 연산을 수행하는 장치",
+    "central processing unit"
+   ],
+   [
+    "주기억 장치",
+    "실행 중인 프로그램과 데이터를 저장하는 장치",
+    "main memory"
+   ],
+   [
+    "보조 기억 장치",
+    "전원이 꺼져도 데이터를 보관하는 장치",
+    "secondary storage"
+   ],
+   [
+    "입력 장치",
+    "컴퓨터에 데이터를 전달하는 장치",
+    "input device"
+   ],
+   [
+    "출력 장치",
+    "처리 결과를 밖으로 전달하는 장치",
+    "output device"
+   ],
+   [
+    "운영체제",
+    "컴퓨터 자원을 관리하는 시스템 소프트웨어",
+    "operating system"
+   ],
+   [
+    "응용 소프트웨어",
+    "특정 목적의 작업을 수행하는 프로그램",
+    "application software"
+   ],
+   [
+    "피지컬 컴퓨팅",
+    "센서와 컴퓨팅 장치를 이용해 현실 세계와 상호작용하는 기술",
+    "physical computing"
+   ],
+   [
+    "센서",
+    "빛이나 온도 등 주변 환경을 감지하는 장치",
+    "sensor"
+   ],
+   [
+    "액추에이터",
+    "명령에 따라 움직임이나 소리 등을 만들어 내는 장치",
+    "actuator"
+   ],
+   [
+    "버저",
+    "전기 신호를 소리로 바꾸는 부품",
+    "buzzer"
+   ],
+   [
+    "발광 다이오드",
+    "전류가 흐를 때 빛을 내는 부품",
+    "light emitting diode"
+   ],
+   [
+    "와이파이",
+    "무선 통신으로 네트워크에 접속하는 기술",
+    "Wi-Fi"
+   ],
+   [
+    "블루투스",
+    "가까운 거리에서 기기 간 데이터를 주고받는 기술",
+    "Bluetooth"
+   ],
+   [
+    "공유기",
+    "여러 기기가 네트워크를 공유하도록 연결하는 장치",
+    "router"
+   ],
+   [
+    "영상 처리 장치",
+    "영상과 그래픽 관련 연산을 수행하는 장치",
+    "graphics processing unit"
+   ],
+   [
+    "마이크로컨트롤러",
+    "작은 컴퓨터처럼 장치를 제어하는 반도체",
+    "microcontroller"
+   ]
+  ]
+ ],
+ [
+  "데이터",
+  [
+   [
+    "디지털 데이터",
+    "컴퓨터가 처리할 수 있도록 이산적인 값으로 표현한 데이터",
+    "digital data"
+   ],
+   [
+    "비트",
+    "0 또는 1로 나타내는 기본 정보 단위",
+    "bit"
+   ],
+   [
+    "바이트",
+    "8개의 비트로 이루어진 단위",
+    "byte"
+   ],
+   [
+    "이진수",
+    "0과 1만 사용하는 수 표현 방식",
+    "binary number"
+   ],
+   [
+    "문자 인코딩",
+    "문자를 컴퓨터가 처리할 수 있는 코드로 변환하는 방식",
+    "character encoding"
+   ],
+   [
+    "유니코드",
+    "여러 언어의 문자를 통일된 체계로 표현하는 표준",
+    "Unicode"
+   ],
+   [
+    "비트맵",
+    "픽셀의 모음으로 이미지를 표현하는 방식",
+    "bitmap"
+   ],
+   [
+    "픽셀",
+    "디지털 영상이나 이미지의 작은 구성 요소",
+    "pixel"
+   ],
+   [
+    "데이터 수집",
+    "문제 해결에 필요한 자료를 모으는 과정",
+    "data collection"
+   ],
+   [
+    "데이터 분류",
+    "공통적인 특성에 따라 자료를 나누는 과정",
+    "data classification"
+   ],
+   [
+    "데이터 정리",
+    "자료를 사용하기 편하도록 정돈하는 과정",
+    "data cleaning"
+   ],
+   [
+    "데이터 공유",
+    "필요한 자료를 다른 사람과 함께 사용하는 것",
+    "data sharing"
+   ],
+   [
+    "데이터 구조화",
+    "자료를 체계적으로 조직하는 과정",
+    "data structuring"
+   ],
+   [
+    "목록",
+    "항목을 나열한 자료 표현 방법",
+    "list"
+   ],
+   [
+    "표",
+    "행과 열을 이용해 데이터를 나타내는 방법",
+    "table"
+   ],
+   [
+    "다이어그램",
+    "관계나 구조를 그림으로 표현하는 방법",
+    "diagram"
+   ],
+   [
+    "데이터 분석",
+    "데이터에서 의미 있는 정보를 찾아내는 과정",
+    "data analysis"
+   ],
+   [
+    "상관관계",
+    "두 변수의 변화 사이에 나타나는 관련성",
+    "correlation"
+   ],
+   [
+    "공공데이터포털",
+    "공공기관의 데이터를 제공하는 서비스",
+    "open data portal"
+   ],
+   [
+    "설문 조사",
+    "질문에 대한 응답을 모아 자료를 얻는 방법",
+    "survey"
+   ]
+  ]
+ ],
+ [
+  "알고리즘과 프로그래밍",
+  [
+   [
+    "문제 분석",
+    "해결해야 할 상황과 조건을 파악하는 과정",
+    "problem analysis"
+   ],
+   [
+    "목표 상태",
+    "문제 해결 후 도달하려는 상태",
+    "goal state"
+   ],
+   [
+    "문제 분해",
+    "복잡한 문제를 작은 문제로 나누는 방법",
+    "problem decomposition"
+   ],
+   [
+    "추상화",
+    "문제에서 중요한 요소를 뽑아내는 과정",
+    "abstraction"
+   ],
+   [
+    "알고리즘",
+    "문제를 해결하기 위한 명확한 절차",
+    "algorithm"
+   ],
+   [
+    "순차 구조",
+    "명령을 정해진 순서대로 수행하는 구조",
+    "sequence"
+   ],
+   [
+    "선택 구조",
+    "조건에 따라 실행할 명령을 결정하는 구조",
+    "selection"
+   ],
+   [
+    "반복 구조",
+    "정해진 명령을 여러 번 수행하는 구조",
+    "iteration"
+   ],
+   [
+    "완전 탐색법",
+    "가능한 경우를 빠짐없이 조사하는 방법",
+    "exhaustive search"
+   ],
+   [
+    "분할 정복법",
+    "문제를 나누어 해결한 뒤 결과를 결합하는 방법",
+    "divide and conquer"
+   ],
+   [
+    "변수",
+    "프로그램에서 값을 저장하고 참조하는 이름",
+    "variable"
+   ],
+   [
+    "배열",
+    "같은 종류의 자료를 순서대로 저장하는 구조",
+    "array"
+   ],
+   [
+    "리스트",
+    "여러 값을 순서대로 모아 관리하는 자료 구조",
+    "list"
+   ],
+   [
+    "산술 연산자",
+    "덧셈이나 곱셈 등 계산에 사용하는 기호",
+    "arithmetic operator"
+   ],
+   [
+    "비교 연산자",
+    "두 값을 비교하는 연산에 사용하는 기호",
+    "comparison operator"
+   ],
+   [
+    "논리 연산자",
+    "참과 거짓을 이용해 조건을 결합하는 연산자",
+    "logical operator"
+   ],
+   [
+    "조건문",
+    "조건에 따라 다른 명령을 실행하는 문장",
+    "conditional statement"
+   ],
+   [
+    "반복문",
+    "명령을 반복 실행하는 문장",
+    "loop"
+   ],
+   [
+    "중첩 제어 구조",
+    "제어 구조 안에 다른 제어 구조가 들어간 형태",
+    "nested control structure"
+   ],
+   [
+    "함수",
+    "여러 명령을 묶어 이름으로 호출할 수 있게 만든 것",
+    "function"
+   ],
+   [
+    "내장 함수",
+    "프로그래밍 환경이 기본으로 제공하는 함수",
+    "built-in function"
+   ],
+   [
+    "사용자 정의 함수",
+    "사용자가 목적에 맞게 직접 만든 함수",
+    "user-defined function"
+   ],
+   [
+    "디버깅",
+    "프로그램의 오류를 찾아 수정하는 과정",
+    "debugging"
+   ],
+   [
+    "모듈화",
+    "프로그램을 기능별로 나누어 구성하는 방법",
+    "modularization"
+   ],
+   [
+    "최적화",
+    "자원 사용이나 실행 성능을 개선하는 과정",
+    "optimization"
+   ]
+  ]
+ ],
+ [
+  "인공지능",
+  [
+   [
+    "인공지능",
+    "인간의 지적 활동을 컴퓨터로 구현하는 기술",
+    "artificial intelligence"
+   ],
+   [
+    "인공지능 시스템",
+    "데이터를 이용해 인식하거나 판단하고 문제를 해결하는 시스템",
+    "AI system"
+   ],
+   [
+    "추론",
+    "주어진 정보로부터 새로운 결론을 도출하는 과정",
+    "inference"
+   ],
+   [
+    "기계학습",
+    "데이터에서 패턴을 학습하도록 하는 기술",
+    "machine learning"
+   ],
+   [
+    "지도학습",
+    "정답이 표시된 데이터를 이용해 학습하는 방식",
+    "supervised learning"
+   ],
+   [
+    "비지도학습",
+    "정답 표시 없이 데이터의 특징을 찾는 방식",
+    "unsupervised learning"
+   ],
+   [
+    "강화 학습",
+    "행동에 따른 보상을 통해 학습하는 방식",
+    "reinforcement learning"
+   ],
+   [
+    "군집화",
+    "비슷한 특징의 데이터를 묶는 방법",
+    "clustering"
+   ],
+   [
+    "학습 데이터",
+    "모델이 패턴을 학습하는 데 사용하는 자료",
+    "training data"
+   ],
+   [
+    "모델",
+    "학습한 패턴을 바탕으로 예측이나 판단을 수행하는 구조",
+    "model"
+   ],
+   [
+    "비정형 데이터",
+    "정해진 표 형식으로 나타내기 어려운 자료",
+    "unstructured data"
+   ],
+   [
+    "이미지 분류",
+    "이미지를 정해진 범주로 구분하는 작업",
+    "image classification"
+   ],
+   [
+    "음성 인식",
+    "사람의 음성을 인식하고 처리하는 기술",
+    "speech recognition"
+   ],
+   [
+    "생성형 인공지능",
+    "글이나 이미지 등 새로운 콘텐츠를 생성하는 인공지능",
+    "generative AI"
+   ],
+   [
+    "데이터 편향성",
+    "데이터가 특정 특성에 치우쳐 있는 현상",
+    "data bias"
+   ],
+   [
+    "설명 가능성",
+    "인공지능이 판단한 근거를 이해할 수 있는 성질",
+    "explainability"
+   ],
+   [
+    "공정성",
+    "불합리한 차별이 없도록 하는 원칙",
+    "fairness"
+   ],
+   [
+    "인공신경망",
+    "신경세포의 연결에서 착안한 계산 모델",
+    "neural network"
+   ],
+   [
+    "딥러닝",
+    "여러 층의 신경망을 활용하는 기계학습 방법",
+    "deep learning"
+   ],
+   [
+    "빅데이터",
+    "규모가 크고 다양한 형태의 데이터",
+    "big data"
+   ]
+  ]
+ ],
+ [
+  "디지털 문화",
+  [
+   [
+    "디지털 사회",
+    "디지털 기술이 일상과 사회 활동에 깊게 활용되는 사회",
+    "digital society"
+   ],
+   [
+    "디지털 전환",
+    "디지털 기술을 통해 업무와 생활 방식을 변화시키는 과정",
+    "digital transformation"
+   ],
+   [
+    "가상 현실",
+    "컴퓨터로 만들어 낸 가상 환경을 체험하는 기술",
+    "virtual reality"
+   ],
+   [
+    "증강 현실",
+    "현실에 디지털 정보를 겹쳐 보여 주는 기술",
+    "augmented reality"
+   ],
+   [
+    "사물 인터넷",
+    "사물이 네트워크로 연결되어 정보를 주고받는 기술",
+    "internet of things"
+   ],
+   [
+    "블록체인",
+    "기록을 연결하고 분산하여 관리하는 기술",
+    "blockchain"
+   ],
+   [
+    "메타버스",
+    "디지털 공간에서 다양한 활동을 하는 환경",
+    "metaverse"
+   ],
+   [
+    "디지털 윤리",
+    "디지털 기술을 올바르게 사용하는 데 필요한 가치와 규범",
+    "digital ethics"
+   ],
+   [
+    "네티켓",
+    "인터넷에서 지켜야 할 예절",
+    "netiquette"
+   ],
+   [
+    "모티켓",
+    "모바일 기기를 사용할 때 지켜야 할 예절",
+    "mobile etiquette"
+   ],
+   [
+    "사이버 폭력",
+    "디지털 공간에서 타인에게 피해를 주는 행위",
+    "cyber violence"
+   ],
+   [
+    "사이버 불링",
+    "온라인에서 반복적으로 타인을 괴롭히는 행위",
+    "cyberbullying"
+   ],
+   [
+    "개인 정보",
+    "개인을 알아볼 수 있는 정보",
+    "personal information"
+   ],
+   [
+    "개인 정보 보호",
+    "개인 정보의 유출이나 부당한 이용을 막는 것",
+    "privacy protection"
+   ],
+   [
+    "저작권",
+    "창작물에 대해 저작자가 가지는 권리",
+    "copyright"
+   ],
+   [
+    "저작물",
+    "사람의 생각이나 감정을 창작적으로 표현한 결과",
+    "creative work"
+   ],
+   [
+    "저작자",
+    "저작물을 창작한 사람",
+    "author"
+   ],
+   [
+    "출처 표시",
+    "자료를 가져온 곳을 밝히는 행위",
+    "attribution"
+   ],
+   [
+    "디지털 디톡스",
+    "디지털 기기 사용을 잠시 줄이거나 멈추는 활동",
+    "digital detox"
+   ],
+   [
+    "정보 보호",
+    "정보의 유출이나 훼손을 방지하는 활동",
+    "information protection"
+   ]
+  ]
+ ]
+];
+
+const WAVE=9000;
+const fuelWords=["연료","부스터","충전","추진력","에너지","가속","연료통","추진"];
+const normalize=s=>String(s||"").normalize("NFC").trim().replace(/\s+/g," ");
+const isFuel=n=>n%4===3;
+// Preserve old single-unit rooms. New rooms store five selection bits and one language bit.
+function config(r){
+ const mask=r.unit>=64?r.unit&31:r.unit===-1?31:1<<r.unit;
+ return {units:[0,1,2,3,4].filter(i=>mask&(1<<i)),lang:r.unit>=96?'en':'ko',seconds:r.rounds>=600?r.rounds:r.rounds*9};
+}
+function nextPrompt(room,w){
+ if(w<0)return null;
+ const {units,lang}=config(room),english=lang==='en';
+ if(isFuel(w)){
+  const i=(room.seed+Math.floor(w/4))%8;
+  return {word:english?['fuel','boost','charge','thrust','energy','speed','tank','power'][i]:fuelWords[i],hint:'연료를 모아 부스터를 사용하세요!',fuel:true};
+ }
+ const pool=units.flatMap(i=>UNITS[i][1]);
+ const k=Math.floor(w/4)*3+w%4;
+ let seed=(room.seed+Math.floor(k/pool.length)*7919)>>>0;
+ for(let i=pool.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
+ const [ko,hint,en]=pool[k%pool.length];
+ return {word:english?en:ko,hint:english?ko+' · '+hint:hint,fuel:false};
+}
+const endAt=r=>r.stopped_at||(r.start?r.start+config(r).seconds*1000:0);
+const statusAt=(r,now)=>!r.start?'waiting':now<r.start?'countdown':now>=endAt(r)?'finished':'racing';
+function project(r,p,now){
+ if(!r.start||now<r.start)return {...p,due:p.due||0};
+ const deadline=p.due||r.start+WAVE,until=Math.min(now,endAt(r),p.retired_at||Infinity);
+ if(deadline>until)return {...p,due:deadline};
+ const skipped=Math.floor((until-deadline)/WAVE)+1;
+ let missed=0;
+ for(let i=1;i<=skipped;i++)if(!isFuel(p.last_wave+i))missed++;
+ return {...p,score:Math.max(0,p.score-5*missed),missed:p.missed+missed,last_wave:p.last_wave+skipped,due:deadline+skipped*WAVE};
+}
+
+let room,pilot;
+function robots(elapsed){
+ return ['루나','코코','모모','별이'].map((name,i)=>{
+  const cleared=Math.floor(elapsed/[3600,4600,5700,7000][i]);
+  return {name,score:cleared*8+Math.floor(cleared/4)*8,cleared,missed:0}
+ })
+}
+function api(action,extra={}){
+ if(!room||ended)return;
+ const now=Date.now();
+ if(action==='finish')room.stopped_at=now;
+ pilot=project(room,pilot,now);
+ const status=statusAt(room,now),bots=robots(Math.max(0,Math.min(now,endAt(room))-room.start));
+ let message='';
+ if(status==='racing'&&action==='answer'&&extra.step===pilot.last_wave+1){
+  const t=nextPrompt(room,extra.step);
+  if(normalize(extra.answer).toLowerCase()!==t.word.toLowerCase())message='철자가 달라요. 다시 입력하세요!';
+  else{
+   if(t.fuel){pilot.fuel=Math.min(3,pilot.fuel+1);message='연료 획득! 부스터를 사용하세요.'}
+   else{const bonus=pilot.due-now>5500?10:8;pilot.score+=bonus;pilot.cleared++;message='행성 회피 성공! +'+bonus+'점'}
+   pilot.last_wave++;pilot.due=now+WAVE;
+  }
+ }
+ if(action==='boost'&&status==='racing'&&pilot.fuel>0&&now-pilot.boost_at>500){
+  const bonus=bots[0].score-pilot.score>=15?25:16;
+  pilot.score+=bonus;pilot.fuel--;pilot.boost_at=now;message='부스터 발동! +'+bonus+'점!'
+ }
+ const players=[pilot,...bots].sort((a,b)=>b.score-a.score||b.cleared-a.cleared||a.name.localeCompare(b.name,'ko'));
+ const step=pilot.last_wave+1;
+ state={...config(room),start:room.start,end:endAt(room),early:!!room.stopped_at,status,players,you:pilot,step,due:pilot.due,target:status==='racing'?nextPrompt(room,step):null,message};
+ render()
+}
+$('enter').onclick=()=>{
+ const units=selectedUnits();
+ if(!units.length){$('homeError').textContent='단원을 하나 이상 선택하세요.';return}
+ room={unit:64+(lang==='en'?32:0)+units.reduce((v,i)=>v|(1<<i),0),rounds:Number($('rounds').value),start:Date.now()+5000,seed:Math.floor(Math.random()*1e8)};
+ pilot={name:'조종사',you:true,score:0,cleared:0,missed:0,last_wave:-1,due:0,fuel:0,boost_at:0};
+ api('sync')
+};
+$('leaveGame').onclick=()=>{if(confirm('연습을 끝내고 결과를 볼까요?'))api('finish')};
+$('homeAgain').onclick=()=>location.reload();
+let finishedSound=false;
+function results(s){
+ const final=s.status==='finished';
+ ended=final;audio.play(false);
+ if(!finishedSound){audio.fx('end');finishedSound=true}
+ show('game',false);show('lobby',false);show('finishPanel',true);show('stopWatching',s.host&&!final);
+ $('finishTitle').textContent=final?(s.early?'조기 종료 · 최종 순위':'경주 종료 · 최종 순위'):'개인 종료 · 실시간 순위';
+ $('personal').textContent='내 순위 '+(s.players.findIndex(p=>p.you)+1)+'위 / '+s.players.length+'명 · '+s.you.score+'점 · 회피 '+s.you.cleared+'회 · 충돌 '+s.you.missed+'회';
+ $('finishNote').textContent=final?'점수가 같으면 회피 횟수, 닉네임 순으로 표시해요.':'내 점수는 확정됐어요. 경주가 끝나면 최종 순위가 표시됩니다.';
+ $('finishError').textContent='';podium($('places'),s.players,true);
+}
+function feedback(text,type=''){$('feedback').textContent=text;$('feedback').className='feedback '+type}
+function explode(){
+ const fx=document.createElement('div');fx.className='burst';fx.setAttribute('aria-hidden','true');
+ for(let i=0;i<14;i++){const spark=document.createElement('i');spark.style.setProperty('--a',(360*i/14)+'deg');spark.style.setProperty('--r',(68+Math.random()*42)+'px');fx.append(spark)}
+ $('rocket').parentElement.append(fx);setTimeout(()=>fx.remove(),680)
+}
+let flashTimer;
+function flash(kind){
+ clearTimeout(flashTimer);
+ const rocket=$('rocket');
+ rocket.classList.remove('hit','boost');rocket.classList.add(kind);
+ flashTimer=setTimeout(()=>rocket.classList.remove(kind),kind==='hit'?720:500);
+ if(kind==='hit'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelector('.mine .ship')?.animate([{translate:'0'},{translate:'-11px',offset:.24},{translate:'0'}],{duration:580,easing:'ease-out'})
+ }
+}
+function reward(message){
+ const points=message.match(/\+\d+점/)?.[0];
+ if(!points&&!message.includes('획득'))return;
+ const badge=document.createElement('b');
+ badge.className='gain'+(message.includes('발동')?' turbo':'');
+ badge.textContent=points||'⚡ 연료';
+ badge.setAttribute('aria-hidden','true');
+ $('rocket').parentElement.querySelector('.gain')?.remove();
+ $('rocket').parentElement.append(badge);
+ setTimeout(()=>badge.remove(),1050);
+}
+function drawBoard(s){
+ const board=$('leaderboard'),top=s.players.slice(0,5);
+ const lead=top[0]?.score||0,base=Math.max(0,Math.min(lead-55,(top.at(-1)?.score||0)-6));
+ const span=Math.max(55,lead-base);
+ const previous=new Map([...board.children].map(row=>[row.dataset.key,row]));
+ for(let i=0;i<5;i++){
+  const p=top[i],key=p?'pilot:'+p.name:'empty:'+i;
+  let row=previous.get(key);previous.delete(key);
+  if(!row){
+   row=document.createElement('div');row.dataset.key=key;
+   row.innerHTML='<div class="track"><span class="ship"></span></div><div class="race-name"><span class="place"></span><strong></strong></div><div class="race-points"></div>';
+   board.append(row);
+  }
+  row.className='race-row'+(p?.you?' mine':'')+(p?'':' empty-race');
+  row.style.left=[40,20,60,0,80][i]+'%';row.dataset.rank=i+1;
+  row.querySelector('.place').textContent=i===0&&p?'👑 1위':(i+1)+'위';
+  row.querySelector('strong').textContent=p?p.name+(p.you?' (나)':''):'';
+  row.querySelector('.race-points').textContent=p?p.score+'점':'—';
+  const ship=row.querySelector('.ship');
+  ship.style.bottom=(p?(p.score-base)/span*100:0)+'%';
+  if(p&&p.score>Number(row.dataset.score||0)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   ship.animate([{translate:'0 0'},{translate:'0 -6px',offset:.45},{translate:'0 0'}],{duration:520});
+  }
+  row.dataset.score=p?.score||0;
+ }
+ previous.forEach(row=>row.remove());
+ const lower=s.players.slice(5);$('otherList').replaceChildren(...lower.map((p,i)=>{const el=document.createElement('span');el.className='other-chip'+(p.you?' mine':'');el.textContent=(i+6)+'위 '+p.name+(p.you?' (나)':'')+' · '+p.score+'점';return el}));if(!lower.length){const el=document.createElement('span');el.className='muted small';el.textContent='아직 6위 이하 참가자가 없습니다.';$('otherList').append(el)}
+}
+function render(){if(!state)return;const s=state;show('home',false);$('answer').placeholder=s.lang==='en'?'영문 입력 후 Enter · 대소문자 무관':'입력 후 Enter';$('answer').lang=s.lang;show('lobby',!s.start);show('game',!!s.start);
+ if(s.status==='finished'||s.you.retired){if(lastMiss!==null&&s.you.missed>lastMiss){audio.fx('hit');explode();flash('hit');setTimeout(()=>results(s),660);lastMiss=s.you.missed}else results(s);return}
+ show('finishPanel',false);if(!s.start)audio.play(false);show('finishAll',s.host&&s.status==='racing');$('leaveGame').disabled=s.status!=='racing';
+ $('raceUnit').textContent=summary(s);$('raceCode').textContent='혼자 연습 · 컴퓨터 4대';$('score').textContent=s.you.score;$('fuel').textContent=s.you.fuel+'/3';$('rank').textContent=(s.players.findIndex(p=>p.you)+1)+'위';drawBoard(s);
+ if(lastStep!==s.step){lastStep=s.step;$('answer').value='';if(s.status==='racing'){feedback(s.target.fuel?'연료 행성 등장!':'다음 행성 접근 중');}}
+ if(lastMiss!==null&&s.you.missed>lastMiss){audio.fx('hit');explode();flash('hit');feedback('행성과 충돌! −5점','bad')}lastMiss=s.you.missed;
+ if(s.message){reward(s.message);audio.fx(s.message.includes('발동')?'boost':s.message.includes('획득')?'fuel':s.message.includes('성공')?'ok':'wrong');feedback(s.message,s.message.includes('성공')||s.message.includes('획득')||s.message.includes('발동')?'good':'bad');if(s.message.includes('발동'))flash('boost')}
+ updateClock();paintTarget();if(s.status==='racing'&&!document.activeElement.closest('.soundbar')&&document.activeElement!==$('answer')&&!$('answer').disabled)$('answer').focus();
+}
+function paintTarget(){if(!state?.target){$('target').textContent=state?.status==='finished'?'경주 종료':'준비 중';return}const word=state.target.word,typed=$('answer').value.normalize('NFC');$('target').replaceChildren(...Array.from(word).map((v,i)=>{const el=document.createElement('span');el.textContent=v;el.className=i<typed.length?(typed[i].toLowerCase()===v.toLowerCase()?'correct':'wrong'):'';return el}));$('hint').textContent=state.target.hint}
+$('answer').addEventListener('input',paintTarget);$('answer').addEventListener('compositionstart',()=>composing=true);$('answer').addEventListener('compositionend',()=>{composing=false;paintTarget()});$('answer').addEventListener('paste',e=>{e.preventDefault();feedback('직접 입력하세요.','bad')});
+function answer(){if(composing||!state||state.status!=='racing'||!state.target||!$('answer').value.trim())return;api('answer',{step:state.step,answer:$('answer').value})}
+$('submit').onclick=answer;$('answer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!composing){e.preventDefault();answer()}});$('boost').addEventListener('pointerdown',e=>e.preventDefault());
+$('boost').onclick=async()=>{await api('boost');if(!$('answer').disabled)$('answer').focus()};
+function updateClock(){if(!state?.start||ended||state.you.retired)return;const s=state,now=Date.now()+offset,remain=Math.max(0,s.end-Math.max(now,s.start));$('time').textContent=String(Math.floor(Math.ceil(remain/1000)/60)).padStart(2,'0')+':'+String(Math.ceil(remain/1000)%60).padStart(2,'0');
+ if(now<s.start){audio.countdown(s.start-now);show('overlay',true);$('overlay').innerHTML='<div><p>발사까지</p><div class="countdown">'+Math.ceil((s.start-now)/1000)+'</div></div>';$('answer').disabled=true;$('submit').disabled=true;return}
+ if(now>=s.end){audio.play(false);show('overlay',true);$('overlay').textContent='최종 순위 집계 중…';$('answer').disabled=true;$('submit').disabled=true;$('boost').disabled=true;return}
+ audio.play(true);show('overlay',false);const ready=s.status==='racing'&&!!s.target,frac=Math.max(0,Math.min(1,(s.due-now)/9000));$('waveLabel').textContent=ready&&s.target.fuel?'⚡ 연료 접근 중':'🪐 행성 접근 중';$('waveProgress').style.width=(100*frac)+'%';show('planet',ready);if(ready){$('planet').classList.toggle('fuel',s.target.fuel);$('planetWord').textContent=s.target.word;$('planet').style.left=(24+52*frac)+'%'}
+ $('answer').disabled=!ready||frac<=0;$('submit').disabled=!ready||frac<=0;const boost=$('boost'),available=ready&&s.you.fuel>0;
+ boost.disabled=!available;
+ const label=available?'⚡ 부스터 사용 ×'+s.you.fuel:'⚡ 연료 대기';
+ if(boost.textContent!==label)boost.textContent=label;
+}
+for(const id of ['stars','hazardStars'])for(let i=0;i<(id==='stars'?110:35);i++){const e=document.createElement('i');e.className='star';e.style.animationDelay=(-Math.random()*5)+'s';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.width=e.style.height=(Math.random()*2+1)+'px';e.style.opacity=Math.random()*.7+.15;$(id).append(e)}
+setInterval(updateClock,100);
+setInterval(()=>{if(room&&!ended)api('sync')},500);
+</script></body></html>
