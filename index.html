@@ -1,119 +1,997 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1422"><title>제로 아워 — 사라진 서버의 비밀</title><style>
-:root{color-scheme:dark;--bg:#080e19;--panel:#101b2b;--ink:#eaf3ff;--muted:#9baec6;--line:#253950;--cyan:#65f4df;--blue:#71a4ff;--amber:#ffd07a;--red:#ff9194}*{box-sizing:border-box}body{margin:0;font-family:"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;color:var(--ink);background:radial-gradient(ellipse at 80% 0,#18324b 0,transparent 48%),var(--bg);min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.44}button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:3px}button{border:1px solid var(--line);border-radius:10px;padding:12px 18px;background:#17283b;color:var(--ink);font-weight:700;transition:.15s}button:hover:not(:disabled){border-color:var(--cyan);transform:translateY(-1px)}.primary{background:var(--cyan);color:#07201e;border-color:var(--cyan);font-weight:900}.quiet{background:transparent}.danger{color:var(--red)}header{position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(20px,calc((100vw - 1220px)/2));background:#080e19ef;border-bottom:1px solid var(--line);backdrop-filter:blur(15px)}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:-.04em;font-size:20px}.logo{display:grid;place-items:center;background:#163a43;border:1px solid #377a78;border-radius:9px;width:37px;height:37px;color:var(--cyan);font-family:monospace;letter-spacing:0}.topstats{display:flex;gap:10px;align-items:center}.timer{font:800 24px ui-monospace,monospace;color:var(--cyan);white-space:nowrap}.timewarn{color:var(--amber)}.small{font-size:.88rem;color:var(--muted)}#app{max-width:1220px;margin:auto;padding:24px 20px 40px}.intro{min-height:75vh;display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:36px}.eyebrow{font-family:ui-monospace,monospace;font-size:14px;color:var(--cyan);letter-spacing:.15em;font-weight:800}.hero h1{font-size:clamp(40px,7vw,86px);line-height:1.05;margin:14px 0;letter-spacing:-.07em}.hero h1 span{color:var(--cyan);display:block;font-size:.52em;letter-spacing:-.035em;margin-top:18px}.hero p{font-size:18px;color:#bacde0;line-height:1.8;max-width:620px}.hero form{display:flex;gap:8px;max-width:550px;margin:25px 0 20px}.input{background:#070f1a;border:1px solid #3a516b;padding:13px 16px;border-radius:9px;color:var(--ink);min-width:0;flex:1;width:100%;font-weight:700}.mission{position:relative;overflow:hidden;background:linear-gradient(135deg,#122538,#0c1727);border:1px solid #34546c;border-radius:20px;padding:28px;box-shadow:0 24px 60px #0005}.server{display:grid;gap:12px;margin:16px 0 22px}.rack{height:57px;background:#080e19;border:1px solid #31495e;border-radius:8px;display:flex;align-items:center;gap:10px;padding:14px;box-shadow:inset 0 1px #ffffff0b}.rack i{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}.rack i.bad{background:var(--red);box-shadow:0 0 10px var(--red)}.rack div{height:12px;flex:1;background:repeating-linear-gradient(90deg,#26384b 0 3px,transparent 3px 8px);border-radius:3px}.rack code{color:var(--muted);font-size:12px}.mission h2{font-size:20px;margin:0}.info{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.info div{border:1px solid var(--line);background:#0a1421;border-radius:10px;padding:14px 9px;text-align:center}.info strong{display:block;font-size:23px;color:var(--cyan);margin-bottom:4px}.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start}.side{position:sticky;top:88px;display:flex;flex-direction:column;gap:12px}.panel,.sidebox{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px}.sidebox{padding:16px}.sidebox h3{font-size:14px;color:var(--muted);margin:0 0 13px}.progress{height:7px;background:#26384c;border-radius:9px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--cyan);transition:width .4s}.node{display:flex;align-items:center;gap:10px;width:100%;font-size:14px;text-align:left;padding:10px 9px;margin:4px 0;border-radius:9px;background:transparent;border-color:transparent}.node:not(:disabled):hover{transform:none}.node .num{display:grid;place-items:center;width:27px;height:27px;border:1px solid #3a5068;border-radius:7px;color:var(--muted);font:700 13px monospace}.node.current{border-color:#4ae1c9;background:#143137;color:var(--cyan)}.node.done .num{background:#14392f;color:var(--cyan);border-color:#347561}.node:disabled{opacity:.5}.frags{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.frag{height:47px;display:flex;align-items:center;justify-content:center;flex-direction:column;border:1px dashed #496176;border-radius:8px;font:800 19px monospace;color:var(--cyan)}.frag small{font:11px monospace;color:var(--muted)}.taskhead{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:20px}.taskhead h1{margin:7px 0 4px;font-size:clamp(25px,4vw,37px);letter-spacing:-.055em}.tag{display:inline-block;border-radius:5px;background:#1b3d46;color:var(--cyan);font-size:13px;padding:5px 10px}.story{color:#a9bdd4;font-size:16px;line-height:1.75;margin:12px 0 18px}.puzzle{background:#0a1421;padding:21px;border:1px solid #2c445a;border-radius:12px;font-size:17px;line-height:1.7}.puzzle p:first-child{margin-top:0}.puzzle p:last-child{margin-bottom:0}.digits{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0}.digit{font:800 25px monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:49px;height:67px;background:#193247;border:1px solid #3c6077;border-radius:8px;color:var(--cyan)}.digit small{font:12px monospace;color:var(--muted)}pre{white-space:pre-wrap;background:#07101a;padding:16px;border:1px solid #30465f;border-radius:9px;overflow:auto;color:#d5e6ff;font:16px/1.65 ui-monospace,Consolas,monospace;margin:12px 0}.answers{display:flex;gap:9px;margin-top:18px;flex-wrap:wrap}.answers input{min-width:130px}.hintbox,.feedback{padding:13px 16px;border:1px solid #6e5632;border-radius:8px;margin-top:12px;line-height:1.6;background:#30261a;color:var(--amber)}.feedback.ok{border-color:#2d7461;background:#11382e;color:var(--cyan)}.feedback.bad{border-color:#804548;background:#2e1c26;color:#ffb7b7}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}.choices button{text-align:left;font-family:monospace;font-size:17px}.selected{border-color:var(--cyan)!important;background:#184143!important;color:var(--cyan)}.clues{display:grid;gap:8px;margin:14px 0}.clue{padding:10px 13px;border-left:3px solid var(--blue);background:#132337;border-radius:4px}.switches{display:flex;gap:12px;justify-content:center;margin:20px 0}.switches button{min-width:75px;font:800 20px monospace;padding:16px}.switches span{display:block;font-size:12px;color:var(--muted)}.route{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:350px;margin:14px auto}.cell{aspect-ratio:1;min-width:0;padding:0;display:grid;place-items:center;font:800 17px monospace;background:#152a3c;border:1px solid #3b526c}.cell.wall{background:#28313c;color:#657488;opacity:.7}.cell.path{background:#1d5a53;border-color:#65f4df;color:white}.cell.end{color:var(--amber)}.cell.start{color:var(--cyan)}.cell:disabled{opacity:1}.routebar{display:flex;justify-content:center;gap:8px;align-items:center;flex-wrap:wrap}.logtable{width:100%;border-collapse:collapse;font-size:15px}.logtable th,.logtable td{padding:10px;border-bottom:1px solid var(--line);text-align:left}.logtable th{color:var(--muted)}.finalcode{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.finalcode span{border:1px solid #3c5971;padding:10px 12px;border-radius:8px;color:var(--cyan);font:800 18px monospace}.finish{text-align:center;max-width:700px;margin:7vh auto}.finish h1{font-size:clamp(40px,7vw,65px);letter-spacing:-.06em;color:var(--cyan)}.finish .info{margin:24px 0}.finish .success{font-size:64px;display:inline-grid;place-items:center;width:100px;height:100px;border-radius:50%;background:#1b4a43;border:1px solid #65f4df;box-shadow:0 0 50px #65f4df22}.footer{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px}button.hint{background:transparent;color:var(--amber)}.review{margin-top:12px}.review details{margin:10px 0;background:#0d1725;border-radius:8px;padding:12px;color:#b4c7da}.review summary{cursor:pointer;color:var(--ink)}@media(max-width:760px){header{padding:12px}.topstats .small{display:none}.brand{font-size:16px}.timer{font-size:19px}#app{padding:16px 12px}.intro{grid-template-columns:1fr;gap:20px}.hero h1{font-size:56px}.hero form{flex-direction:column}.layout{grid-template-columns:1fr}.side{position:static;display:grid;grid-template-columns:1fr 1fr;gap:8px}.sidebox{padding:12px}.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.node{padding:4px;justify-content:center;margin:0}.node .label{display:none}.panel{padding:15px}.puzzle{padding:14px}.digit{min-width:37px;height:54px}.choices{grid-template-columns:1fr}.info strong{font-size:19px}.footer{flex-wrap:wrap}}
-.blocks{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin:18px auto;max-width:500px}.block{border-radius:7px;border:1px solid #ffffff25;padding:10px 15px;line-height:1.5;font-weight:700;color:#fff;min-width:180px;max-width:100%}.block b{color:#13211e;background:#f4fbff;border-radius:5px;padding:2px 8px;display:inline-block}.block.variable{background:#79541d;border-color:#b08735}.block.repeat{background:#1b645d;border-color:#45958a;min-width:240px}.block.output{background:#3f4e88;border-color:#667ab5}.inner{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:8px 0 5px 15px;margin-top:8px;border-left:3px solid #92c5bc}.inner .block{min-width:0}@media(max-width:500px){.block{font-size:14px;padding:8px}.block.repeat{min-width:0}.inner{padding-left:8px}} 
-.side{top:88px}.nodes{max-height:355px;overflow-y:auto;scrollbar-width:thin;padding-right:4px}.frags{grid-template-columns:repeat(5,1fr);gap:5px}.frag{height:40px}.sidebox .small{font-size:13px}.witnesses{display:grid;grid-template-columns:1fr 1fr;gap:12px}.witnesses>div{background:#17283b;border:1px solid #3a526b;border-radius:9px;padding:12px}.witnesses strong{display:inline-grid;place-items:center;background:#244b5e;color:var(--cyan);width:34px;height:34px;border-radius:7px}.witnesses p{margin:9px 0 0}.codetable td:first-child{font:800 22px monospace;letter-spacing:3px;color:var(--cyan)}.codetable th,.codetable td{text-align:center}.sequence,.sequence-tray,.ops{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0}.seq-slot{width:60px;height:60px;background:#132337;border:1px dashed #63849c;color:#9caec3;font:800 23px monospace;padding:0}.seq-slot.filled{background:#1a4c46;color:var(--cyan);border:1px solid var(--cyan)}.sequence-tray button{min-width:48px;font:800 22px monospace}.machine{text-align:center;background:#0d2031;border:1px solid #3b6579;border-radius:12px;padding:16px}.machine-value{font:900 52px monospace;color:var(--cyan)}.machine-history{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0}.machine-history span{background:#20354b;padding:6px 9px;border-radius:5px;font:700 17px monospace}.ops button{font:800 22px monospace;min-width:80px}.nonogram{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;max-width:350px;margin:18px auto;align-items:center}.pixel{width:100%;aspect-ratio:1;padding:0;background:#142438;border:1px solid #60788a;border-radius:4px}.pixel.selected{background:var(--cyan)!important;border-color:var(--cyan)!important}.pixel:disabled{opacity:1}.nono-clue{text-align:center;color:var(--amber);line-height:1.05;font:800 16px monospace}.edgegrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}.edge{border:1px solid #3b526a;background:#15263a;padding:12px;border-radius:8px;font-family:monospace;display:flex;justify-content:space-between;align-items:center}.edge b{color:var(--cyan);font-size:20px}.record select{width:100%;color:var(--ink);background:#15283a;border:1px solid #3c5b71;border-radius:6px;font:inherit;padding:9px}.recordwrap{overflow:auto}.evidence{border:1px solid #b99b4c;background:#342c1a;color:#ffe3a2;padding:15px;border-radius:10px;margin-top:14px}.evidence p{margin:7px 0 0;line-height:1.65}.node.done.has-evidence .num{color:var(--amber)}@media(max-width:760px){.nodes{max-height:200px}.frags{grid-template-columns:repeat(5,1fr)}.frag{height:32px;font-size:16px}.witnesses{gap:7px}.edgegrid{gap:6px}.seq-slot{width:44px;height:44px}.nonogram{max-width:300px}}.final-hint-btn{border-color:#a88b46;color:var(--amber);background:#2b251a}.final-hint-btn.selected{border-color:var(--amber)!important;background:#55401b!important;color:#ffe3a2}.puzzle ol{padding-left:25px}.puzzle li{padding:4px 0}.final-hint-btn:focus-visible{outline-color:var(--amber)} .records{max-width:980px;margin:24px auto;padding:24px}.record-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.record-head h2{margin:0;font-size:24px}.record-head p{margin:6px 0 12px}.score-pill{color:var(--cyan);font-weight:800;white-space:nowrap}.record-scroll{overflow:auto}.record-scroll td{white-space:nowrap}.record-scroll td:nth-child(2){white-space:normal;min-width:90px;overflow-wrap:anywhere}.record-scroll strong{color:var(--cyan)}.record-empty{text-align:center;margin:20px 0;color:var(--muted)}.score-rules{font-size:14px;margin:8px 0 16px;color:var(--muted)}.score-rules summary{cursor:pointer}.extra-area{margin-top:12px;display:flex;align-items:center;gap:12px;justify-content:flex-end;flex-wrap:wrap}.extra-area button:disabled{color:var(--muted)}#extraHintBox .hintbox p{margin:6px 0 0}.final-score{display:grid;gap:2px;margin:18px auto 6px;color:var(--cyan)}.final-score span{font-size:15px;color:var(--muted)}.final-score strong{font:900 48px system-ui;letter-spacing:-.05em}.finish-stats{grid-template-columns:repeat(4,1fr)}.share-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:15px 0}.volume-label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}.volume-label input{width:80px;accent-color:var(--cyan)}#soundToggle{padding:8px 10px;font-size:14px;white-space:nowrap}.topstats{flex-wrap:wrap;justify-content:flex-end}.intro{min-height:62vh}@media(max-width:760px){.volume-label input{width:50px}#soundToggle{padding:6px;font-size:12px}.topstats{gap:5px}.volume-label{font-size:12px}.finish-stats{grid-template-columns:1fr 1fr}.records{padding:14px}.record-head h2{font-size:20px}.record-scroll{max-width:100%}.extra-area{justify-content:space-between}}</style></head><body><header><div class="brand"><span class="logo">Z/</span> ZERO HOUR</div><div class="topstats" id="top"></div></header><main id="app"></main>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>우주 타자 레이스</title><style>
+:root{color-scheme:dark;--bg:#080e20;--panel:#101b33;--muted:#9aabc8;--line:#293750;--cyan:#66e9ee;--lime:#e1f988;--purple:#ad9dff;--danger:#ff8199}*{box-sizing:border-box}body{margin:0;font-family:Pretendard,"Noto Sans KR",system-ui,sans-serif;background:radial-gradient(ellipse at 65% 0%,#202859 0%,#0b142b 38%,#080e20 80%);color:#f0f4ff;min-height:100vh}button,input,select{font:inherit}button{cursor:pointer;transition:.15s}button:disabled{opacity:.45;cursor:not-allowed}button:hover:not(:disabled){filter:brightness(1.12);transform:translateY(-1px)}input,select{background:#080f21;border:1px solid #394967;color:#fff;border-radius:12px;padding:14px;width:100%;outline:none}input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #66e9ee20}button{border:0;border-radius:12px;padding:13px 20px;background:var(--cyan);color:#0b2533;font-weight:800}button.secondary{background:#202e49;color:white;border:1px solid #394967}button.lime{background:var(--lime);color:#213410}label{display:block;color:#bbc9df;font-size:14px;font-weight:700;margin-bottom:7px}h1,h2,h3,p{margin:0}p{line-height:1.6}.muted{color:var(--muted)}.small{font-size:14px}.hide{display:none!important}.container{max-width:1440px;margin:auto;padding:0 32px 26px}header{display:flex;justify-content:space-between;align-items:center;height:77px;border-bottom:1px solid #ffffff14;gap:18px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:-.04em;font-size:21px}.logo{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#66e9ee,#9c86ff);font-size:25px}.tag{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border:1px solid #3d506b;border-radius:20px;color:#b5c7e3;font-size:13px;white-space:nowrap}.hero{display:grid;grid-template-columns:1fr 410px;gap:45px;align-items:center;min-height:calc(100vh - 130px);position:relative}.hero-text{padding:35px 0;position:relative}.hero-text h1{font-size:clamp(47px,6.4vw,92px);line-height:1.02;letter-spacing:-.07em;margin:22px 0}.accent{color:var(--cyan)}.hero-text p{color:#c1cde2;font-size:18px;max-width:520px}.art{height:240px;position:relative;overflow:hidden;margin-top:12px}.orbit{position:absolute;border:1px solid #8f9ffc40;border-radius:50%;width:540px;height:145px;transform:rotate(-15deg);left:35px;top:45px}.bigplanet{position:absolute;width:135px;height:135px;border-radius:50%;background:radial-gradient(circle at 30% 23%,#e5c4ff,#9182de 25%,#424685 65%,#19223f 95%);box-shadow:0 0 70px #8c79f060;top:42px;left:250px}.bigplanet::after{content:"";position:absolute;inset:50px -31px;border:7px solid #b0a6ef9c;border-radius:50%;transform:rotate(-27deg)}.ship-art{position:absolute;left:55px;top:80px;font-size:90px;transform:rotate(45deg);filter:drop-shadow(0 0 15px #4af5f888)}.mini-star{position:absolute;left:70%;top:14%;color:#95f3ff;font-size:38px}.art .tail{position:absolute;top:151px;left:3px;width:112px;height:7px;transform:rotate(-13deg);border-radius:10px;background:linear-gradient(90deg,transparent,#66e9ee);box-shadow:0 0 26px #51dff0}.panel{background:linear-gradient(145deg,#16243e,#101a30);border:1px solid #2b3b58;border-radius:23px;padding:24px;box-shadow:0 18px 50px #05091c40}.entry h2{font-size:26px;margin:0 0 8px}.tabs{display:flex;background:#0b1429;border:1px solid var(--line);padding:4px;border-radius:14px;margin:20px 0;gap:4px}.tabs button{flex:1;background:none;color:#aabbd5}.tabs button.active{background:#283d58;color:#7cf3f1}.field{margin:16px 0}.entry .launch{width:100%;margin:6px 0 14px;padding:16px}.tips{display:flex;gap:14px;flex-wrap:wrap;margin-top:18px}.tip{border:1px solid #344461;padding:12px 14px;border-radius:12px;color:#d0dbee;font-size:14px}.error{color:var(--danger);min-height:21px;margin-top:8px;font-size:14px}.rule{display:flex;align-items:center;gap:9px;font-size:14px;color:#a9bcd6;margin:6px 0}.rule b{color:var(--lime)}.lobby{padding-top:34px;display:grid;grid-template-columns:1fr .85fr;gap:24px}.lobby h1{font-size:40px;letter-spacing:-.05em;margin-bottom:15px}.code{font-size:clamp(35px,7vw,65px);font-weight:900;letter-spacing:.13em;color:var(--cyan);padding:20px 0}.waitlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin-top:20px}.person{background:#0d182b;border:1px solid #31415a;border-radius:12px;padding:13px;color:#dce6f6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gamehead{display:flex;justify-content:space-between;align-items:center;padding:20px 0;gap:12px}.gamehead h2{font-size:23px}.actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:18px;align-items:start}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.stat{background:#15223d;border:1px solid #2b3b58;border-radius:13px;padding:12px 13px}.stat strong{display:block;font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin-top:3px}.stat span{color:var(--muted);font-size:12px}.stat strong.cyan{color:var(--cyan)}.stat strong.lime{color:var(--lime)}
+.arena{position:relative;overflow:hidden;border:1px solid #35466b;border-radius:19px;background:radial-gradient(ellipse at 80% 45%,#352952,#121d39 48%,#10172c 80%);height:290px}.stars{position:absolute;inset:0;pointer-events:none;overflow:hidden}.star{position:absolute;border-radius:50%;background:#d1e2fa;opacity:.7}.trackline{position:absolute;left:0;right:0;height:1px;top:55%;background:linear-gradient(90deg,#ffffff10,#a3e6ff4d,transparent)}.arena .rocket{font-size:65px;position:absolute;left:8%;top:calc(55% - 40px);transform:rotate(45deg);filter:drop-shadow(0 0 13px #6be1ff88);transition:transform .25s}.arena .rocket.hit{transform:translateX(-27px) rotate(45deg);filter:drop-shadow(0 0 17px #ff456c)}.arena .rocket.boost{transform:translateX(55px) rotate(45deg);filter:drop-shadow(0 0 21px #dcff60)}.arena .planet{position:absolute;top:calc(55% - 65px);height:130px;width:130px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#f9c6ff,#a677c6 33%,#513875 68%,#222843 99%);box-shadow:0 0 36px #bd88ff66;display:flex;align-items:center;justify-content:center;transition:left .12s linear}.arena .planet.fuel{background:radial-gradient(circle at 35% 25%,#fff9b0,#c3df71 37%,#497852 70%,#263941 95%);box-shadow:0 0 40px #d9ff6570}.arena .planet b{background:#0c1329bd;box-shadow:0 2px 10px #0005;padding:9px 14px;border-radius:10px;text-align:center;white-space:nowrap;font-size:24px;letter-spacing:-.04em}.wave-label{position:absolute;top:16px;left:17px;font-weight:800;color:#bacbe4;font-size:14px}.arena-note{position:absolute;bottom:18px;left:17px;right:17px;text-align:center;font-size:15px;color:#c9dbf2}.timebar{height:6px;background:#2a3c56;border-radius:0 0 8px 8px;overflow:hidden;margin:0 7px 13px}.timebar>div{height:100%;background:linear-gradient(90deg,#ac8dff,#66e9ee);width:100%;transition:width .12s linear}.typing{background:#101b32;border:1px solid #2c3c58;border-radius:18px;padding:19px}.target{font-size:31px;text-align:center;font-weight:900;letter-spacing:-.03em;margin:8px 0}.target .correct{color:var(--cyan)}.target .wrong{color:var(--danger);text-decoration:underline}.prompt-hint{text-align:center;color:#aebed7;font-size:15px;min-height:28px;margin-bottom:10px}.inputrow{display:flex;gap:8px}.inputrow input{font-size:19px;min-width:0}.inputrow button{white-space:nowrap}.bottomrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:13px}.feedback{font-weight:700;font-size:14px;min-height:20px;color:#b0c9e5}.feedback.good{color:var(--lime)}.feedback.bad{color:var(--danger)}
+.board h3{font-size:20px;margin-bottom:5px}.board{padding:20px;max-height:650px;overflow:auto}.boardline{display:flex;align-items:center;gap:10px;justify-content:space-between;margin:15px 0 5px;font-size:14px}.boardline b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.boardline .rank{color:#9bacca;width:25px;font-variant-numeric:tabular-nums}.boardline .pts{color:var(--cyan);font-weight:850;margin-left:auto;white-space:nowrap}.lane{height:24px;position:relative;background:repeating-linear-gradient(90deg,#0b1426,#0b1426 24px,#25324d 25px,#0b1426 26px);border-radius:7px;margin-bottom:10px;border:1px solid #2a3953}.lane .racer{font-size:20px;position:absolute;top:-2px;transform:translateX(-20%) rotate(45deg);transition:left .45s}.lane.mine{border:1px solid #55cfda;background:#173b4c}.result{position:absolute;inset:0;display:grid;place-items:center;z-index:5;background:#071020d9;backdrop-filter:blur(6px);text-align:center;padding:20px}.result h2{font-size:34px;color:#e1f988;margin:6px 0 9px}.result p{color:#c8d9ef}.countdown{font-size:70px;color:var(--cyan);font-weight:950}.footer{padding:18px 0;color:#7187a6;font-size:13px;text-align:center}
+@media(max-width:900px){.container{padding:0 16px 20px}.hero{grid-template-columns:1fr;gap:0;min-height:0}.hero-text{padding:32px 0 10px}.art{height:170px}.hero-text h1{font-size:56px}.entry{max-width:600px;width:100%;margin:auto}.lobby,.layout{grid-template-columns:1fr}.board{max-height:450px}.arena{height:235px}.gamehead{flex-wrap:wrap}.stats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}.header-tag{display:none}.tag{font-size:12px}.bigplanet{top:15px}.art .orbit{top:25px}.ship-art{top:45px}.art .tail{top:120px}}
+@media(max-width:480px){.hero-text h1{font-size:45px}.hero-text p{font-size:16px}.panel{padding:16px}.art{display:none}.hero-text{padding-bottom:18px}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stat{padding:8px 5px;text-align:center}.stat strong{font-size:20px}.stat span{font-size:11px}.arena .planet{width:100px;height:100px;top:calc(55% - 50px)}.arena .planet b{font-size:19px}.arena .rocket{font-size:48px}.inputrow input{padding:12px;font-size:17px}.inputrow button{padding:12px}.target{font-size:25px}.bottomrow{align-items:start}.bottomrow button{padding:10px}.gamehead h2{font-size:19px}}
+/* V2 class race */
+header a{color:var(--cyan);text-decoration:none;font-weight:750;font-size:14px;border:1px solid #47657e;padding:10px 15px;border-radius:11px}header a:hover{background:#1c3550}.hero{grid-template-columns:1fr 390px}.entry .launch{margin-top:12px}.mainrace{padding-top:12px}.race-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}.race-top h2{font-size:20px}.race-meta{display:flex;gap:10px;align-items:center}.race-shell{display:flex;flex-direction:column;gap:10px;min-height:calc(100dvh - 140px)}.competition{position:relative;overflow:hidden;border:1px solid #354970;border-radius:18px;background:radial-gradient(ellipse at 70% 10%,#382b56,#121e38 48%,#0b1426 85%);padding:16px 19px;flex:2;min-height:340px;display:flex;flex-direction:column;gap:7px}.competition-head,.lanes,.other{position:relative;z-index:1}.competition-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.competition-head h3{font-size:20px}.competition-head p{font-size:13px;color:#a9bad8}.lanes{display:flex;flex:1;flex-direction:column;justify-content:space-between;gap:6px}.race-row{display:grid;grid-template-columns:150px minmax(0,1fr) 69px;gap:10px;align-items:center;min-height:49px;border:1px solid #324666;background:#10192d9c;border-radius:12px;padding:6px 9px;flex:1}.race-row.mine{border:1px solid #65eced;background:#123c4d99}.race-name{display:flex;align-items:center;gap:8px;min-width:0;font-size:13px}.race-name strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.place{font-size:17px;font-weight:850;color:#afbed5;width:29px;flex-shrink:0;text-align:center}.place.first{color:#e5f986}.race-points{text-align:right;color:var(--cyan);font-weight:800;white-space:nowrap;font-size:16px}.track{position:relative;height:35px;background:repeating-linear-gradient(90deg,#111c3069,#111c3069 calc(10% - 1px),#6882aa36 calc(10% - 1px),#6882aa36 10%);border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1px #7c8dbb20}.track::after{content:"";position:absolute;right:3%;top:0;bottom:0;border-right:2px dashed #a0b3cb55}.ship{position:absolute;font-size:28px;top:0px;transform:translateX(-20%) rotate(45deg);transition:left .35s ease;filter:drop-shadow(0 0 6px #b0bafa77);z-index:1}.mine .ship{filter:drop-shadow(0 0 8px #64e9ed)}.empty-race{opacity:.55}.other{display:flex;gap:8px;align-items:center;min-height:39px;margin-top:4px;overflow:hidden}.other-label{font-size:12px;color:#b2c3db;white-space:nowrap}.other-list{display:flex;gap:7px;overflow-x:auto;flex:1;scrollbar-width:thin;padding:4px}.other-chip{display:flex;gap:7px;align-items:center;flex-shrink:0;background:#14223a;border:1px solid #384863;color:#c1cde3;padding:6px 10px;border-radius:9px;font-size:13px}.other-chip.mine{border-color:var(--cyan);color:var(--cyan)}.typing-dock{display:grid;grid-template-columns:1fr 1.5fr;gap:15px;flex:1;min-height:188px;border:1px solid #35466b;border-radius:18px;padding:15px;background:#111c32;align-items:center}.hazard{position:relative;height:158px;background:radial-gradient(ellipse at 70% 30%,#2f2755,#0b1529 75%);border:1px solid #324563;border-radius:13px;overflow:hidden}.hazard .mini-rocket{position:absolute;top:64px;left:8%;font-size:37px;transform:rotate(45deg);transition:transform .25s}.mini-rocket.hit{transform:translateX(-25px) rotate(45deg);filter:drop-shadow(0 0 12px #ff748e)}.mini-rocket.boost{transform:translateX(55px) rotate(45deg);filter:drop-shadow(0 0 15px #e1f988)}.hazard .planet{position:absolute;top:43px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#eacffe,#8e6cc7 35%,#45436e 72%,#252747);box-shadow:0 0 25px #a88cfb77;transition:left .1s linear}.hazard .planet.fuel{background:radial-gradient(circle at 30% 20%,#fffac5,#c4ed70 35%,#587c4e 72%,#263f45);box-shadow:0 0 25px #cefb8288}.hazard .planet b{white-space:nowrap;font-size:15px;background:#0b1126b3;padding:6px 10px;border-radius:9px}.hazard-caption{position:absolute;top:8px;left:10px;color:#c0cde1;font-size:13px}.dangerline{position:absolute;left:10px;right:10px;bottom:10px;height:7px;background:#263551;border-radius:8px;overflow:hidden}.dangerline div{height:100%;background:linear-gradient(90deg,#ad9dff,#66e9ee);width:100%}.typing-control{display:flex;flex-direction:column;gap:5px}.typing-control .target{text-align:left;font-size:27px;margin:0;line-height:1.3;min-height:35px}.typing-control .prompt-hint{text-align:left;margin:0;min-height:22px}.typing-control .inputrow input{font-size:19px;padding:12px 13px;min-height:49px}.typing-control .bottomrow{margin-top:4px}.race-kpis{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.race-kpi{padding:6px 11px;border-radius:9px;background:#10203b;border:1px solid #33435f;white-space:nowrap;font-size:14px}.race-kpi b{color:var(--cyan);font-size:17px;margin-left:4px}.race-kpi.f b{color:var(--lime)}.result{z-index:5}.admin-layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:18px;margin-top:20px}.admin-layout .panel{padding:20px}.room-list{display:flex;flex-direction:column;gap:7px}.room-item{text-align:left;background:#182b47;color:#cbd8eb;border:1px solid #354969;border-radius:10px;padding:11px}.room-item.selected{border-color:var(--cyan);background:#1b4050;color:#abf8f3}.admin-code{font-size:34px;letter-spacing:.12em;color:var(--cyan);font-weight:850}.admin-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.admin-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0}.admin-kpis .stat{padding:12px}.table-wrap{overflow:auto;margin-top:12px;max-height:62vh;border:1px solid #32425e;border-radius:12px}.admin-table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left;font-size:14px}.admin-table th{background:#1c2d49;color:#aebfd8;position:sticky;top:0}.admin-table td,.admin-table th{padding:13px 11px;border-bottom:1px solid #263852}.admin-table td:first-child{font-weight:850;color:var(--cyan)}.admin-table tr:nth-child(even){background:#0c172b55}.status-text{color:#9fefb9}.status-text.off{color:#ffc994}.admin-empty{padding:70px 20px;text-align:center;color:#9daccc}.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.admin-banner{display:flex;align-items:center;gap:15px;margin-top:19px}.admin-banner h1{font-size:28px;letter-spacing:-.04em}.admin-banner p{font-size:14px;color:#aebed6}.admin-layout .field{margin:12px 0}
+@media(min-width:1000px){.race-shell{height:calc(100dvh - 142px);min-height:550px}.competition{flex:2}.typing-dock{flex:1;min-height:180px;max-height:250px}}
+@media(max-width:800px){.race-row{grid-template-columns:100px minmax(0,1fr) 52px;gap:6px;padding:5px;min-height:46px}.competition{padding:10px;min-height:320px}.race-kpis{gap:5px}.race-kpi{font-size:12px;padding:6px}.race-kpi b{font-size:15px}.typing-dock{grid-template-columns:1fr;gap:8px}.hazard{height:96px}.hazard .mini-rocket{top:29px;font-size:32px}.hazard .planet{top:19px;width:53px;height:53px}.hazard .planet b{font-size:13px}.race-top{flex-wrap:wrap}.competition-head h3{font-size:16px}.competition-head p{font-size:11px}.admin-layout{grid-template-columns:1fr}.admin-kpis{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.race-name{font-size:12px;gap:2px}.place{width:23px;font-size:15px}.race-points{font-size:13px}.ship{font-size:25px;top:2px}.race-shell{min-height:0}}
+.languages{display:flex;gap:8px;margin:15px 0 10px}.languages button{flex:1;font-size:16px;background:#0a1429;color:#b8c9e5;border:1px solid #344969;padding:12px 5px}.languages button[aria-pressed=true]{background:#163b4b;border-color:var(--cyan);color:var(--cyan)}.entry .tabs{margin:10px 0}.unitHead{display:flex;justify-content:space-between;align-items:center;font-size:14px}.unitHead button{padding:6px 9px;color:var(--cyan);background:#1e364e;font-size:14px}#choices{display:grid;gap:4px;margin:7px 0}#choices label{cursor:pointer;display:flex;align-items:center;gap:9px;background:#0e1930;border-radius:7px;padding:7px 9px;margin:0;font-weight:500}#choices input{width:17px;height:17px;accent-color:var(--cyan);margin:0}#choices label:has(:checked){color:#e4fbff;background:#183144}.entry{margin-block:16px}.typing-control{min-width:0}.typing-control .target{overflow-wrap:anywhere;white-space:pre-wrap}.hazard .planet b{max-width:155px;white-space:normal;text-align:center;overflow-wrap:anywhere}.hero{gap:24px}.entry .field{margin:12px 0}
+.soundbar{display:flex;gap:7px;align-items:center;flex-wrap:wrap}.soundbar button,.race-kpis button{font-size:14px;padding:8px 11px}.soundbar button{background:#15243c;color:#afbdd6;border:1px solid #394761}.soundbar button[aria-pressed=true]{color:#86f2ee;border-color:#387080}.stop{background:#47263c;color:#ffb7ca;border:1px solid #994f6b}.finishPanel{max-width:880px;margin:24px auto;padding:clamp(14px,3vw,32px);text-align:center}.finishPanel h1{font-size:clamp(25px,4vw,38px);letter-spacing:-.05em}.finishPanel .actions{justify-content:center;margin:18px 0}.winners{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:25px 0 18px}.winner{flex:1;max-width:300px;border:1px solid #7388af;background:linear-gradient(#354865,#1a2940);border-radius:17px;padding:20px 6px;text-align:center;min-width:0}.place1{order:2;background:linear-gradient(#574526,#262239);border-color:#f4cb63;color:#ffdf83;padding:30px 6px}.place2{order:1;color:#e1ecff}.place3{order:3;color:#ffc6a3;background:linear-gradient(#533740,#282438);border-color:#bb806a;padding:14px 6px}.medal{font-size:clamp(18px,2.5vw,27px);font-weight:800}.wname{font-size:clamp(16px,2.4vw,24px);font-weight:800;overflow-wrap:anywhere;margin:10px 0;color:white}.wscore{font-weight:900;font-size:clamp(20px,3vw,32px)}.place1 .wscore{font-size:clamp(24px,3.6vw,40px)}.finishRow{display:grid;grid-template-columns:60px 1fr 80px;gap:8px;text-align:left;padding:12px 14px;border-bottom:1px solid #314361}.finishRow div:last-child{text-align:right;color:var(--cyan);font-weight:800}.finishRow div{overflow-wrap:anywhere}.self{box-shadow:inset 0 0 0 2px #6aecec;border-radius:12px}.finishRow.self{background:#183f4b}#personal{margin:12px 0;color:var(--cyan);font-weight:750}#adminPodium .wname{font-size:18px}@media(max-width:760px){header{height:auto;padding:12px 0;flex-wrap:wrap;gap:8px}.soundbar button,.soundbar a{font-size:13px;padding:7px}.winners{gap:5px}.race-top{flex-wrap:wrap}}
+/* Character sprites and classroom controls */
+.mix{display:flex;align-items:center;gap:8px}.mix button{min-width:99px}.mix input{width:105px;padding:0;accent-color:#70e6ed;height:28px;cursor:pointer;background:none;box-shadow:none}.mix output{min-width:40px;font-size:14px;font-variant-numeric:tabular-nums;color:#c7d9f1}.soundbar{gap:20px}
+.logo,.ship-art,.ship,.mini-rocket,.person:before{background:var(--ship) center/contain no-repeat;transform:none}.logo{width:55px;height:48px}.ship-art{width:39%;height:78%;left:3%;top:16%;transform:rotate(-10deg);filter:drop-shadow(0 6px 18px #62cdea44)}.bigplanet{background:var(--planet) center/contain no-repeat;inset:2% auto auto 47%;width:45%;height:94%;box-shadow:none;filter:drop-shadow(0 0 22px #bba0ff44)}.bigplanet:after,.art .tail{display:none}.mini-star{left:43%;top:18%}.art .orbit{width:86%;left:4%;top:20%;height:60%}.person:before{content:'';width:31px;height:24px;display:inline-block;vertical-align:middle;margin-right:5px}
+.track .ship{width:43px;max-width:16%;height:100%;top:0;transform:translateX(-5%)}.track .ship[style]{max-width:15%}.race-row:nth-child(2) .ship{filter:hue-rotate(35deg)}.race-row:nth-child(3) .ship{filter:hue-rotate(90deg)}.race-row:nth-child(4) .ship{filter:hue-rotate(155deg)}.race-row:nth-child(5) .ship{filter:hue-rotate(265deg)}
+.race-shell{height:calc(100dvh - 159px);min-height:575px;gap:12px}.competition{flex:1.1;min-height:300px;padding:10px 16px;gap:4px}.lanes{gap:4px}.race-row{min-height:39px;padding:2px 9px}.track{height:100%;min-height:32px;max-height:48px}.other{margin:0;min-height:32px}.other-list{padding:1px}.typing-dock{grid-template-columns:minmax(230px,30%) minmax(0,1fr);gap:clamp(12px,2vw,30px);min-height:245px;max-height:none;flex:1;padding:clamp(14px,2vh,24px);border-color:#447b96;background:linear-gradient(120deg,#101e37,#152944)}
+.typing-control{gap:clamp(5px,1vh,14px)}.typing-control .target{font-size:clamp(30px,3.3vw,52px);letter-spacing:0;line-height:1.22}.typing-control .prompt-hint{font-size:clamp(16px,1.3vw,21px);color:#c4d2ea;line-height:1.35}.typing-control .inputrow input{font-size:clamp(25px,2.6vw,40px);padding:10px 18px;min-height:clamp(68px,9vh,96px);border:2px solid #548ba9;caret-color:var(--cyan)}.typing-control .inputrow input:focus{border-color:var(--cyan)}.typing-control input::placeholder{font-size:clamp(16px,1.6vw,24px);color:#9caec7}.typing-control .inputrow button{font-size:21px;min-width:100px}.feedback{font-size:16px}
+.hazard{height:100%;min-height:185px;isolation:isolate}.hazard .mini-rocket{width:28%;height:45%;top:22%;left:2%;transform:none;z-index:2;filter:drop-shadow(0 3px 8px #63eaff4a)}.hazard .mini-rocket.boost{transform:translateX(45%);filter:drop-shadow(0 0 15px #ceff8c)}.hazard .planet,.hazard .planet.fuel{width:39%;height:48%;top:20%;transform:translateX(-50%);background:var(--planet) center/contain no-repeat;box-shadow:none;transition:left .1s linear}.hazard .planet.fuel{background-image:var(--fuel)}.hazard .planet b{position:absolute;top:101%;width:max-content;max-width:125%;font-size:clamp(12px,1.1vw,17px);padding:3px 5px;line-height:1.15}.hazard-caption{font-size:15px}.hazard .mini-rocket.hit{animation:recoil .69s ease-out both;transition:none}.burst{position:absolute;top:45%;left:26%;height:0;width:0;z-index:5;pointer-events:none}.burst:after{content:'쾅!';position:absolute;transform:translate(-50%,-50%);font-weight:1000;color:#fff7ce;font-size:32px;text-shadow:0 3px #8d2918,2px 0 #8d2918,-2px 0 #8d2918;white-space:nowrap;animation:pop .62s both}.burst:before{content:'';position:absolute;inset:-63px;background:radial-gradient(circle,#fffbd6 12%,#ffd647 35%,#ff8136 49%,#ff4141 70%);clip-path:polygon(50% 0,59% 25%,82% 6%,75% 34%,100% 33%,81% 52%,99% 73%,69% 69%,73% 98%,51% 78%,30% 100%,32% 70%,0 79%,20% 53%,0 39%,25% 36%,14% 9%,41% 24%);animation:burst .57s both}.burst i{position:absolute;width:9px;height:9px;background:#ffe393;border-radius:50%;box-shadow:0 0 8px #ff772c;animation:spark .62s ease-out both}
+@keyframes pop{0%{scale:.3;opacity:0}26%,72%{scale:1;opacity:1}100%{opacity:0;translate:0 -10px}}@keyframes burst{0%{transform:scale(.15)}35%{transform:scale(1.08)}100%{transform:scale(1.3);opacity:0}}@keyframes spark{from{transform:rotate(var(--a)) translateX(10px)}to{transform:rotate(var(--a)) translateX(var(--r)) scale(.3);opacity:0}}@keyframes recoil{0%,100%{transform:none}22%,43%{transform:translateX(-23%) rotate(-10deg)}78%{transform:translateX(3%) rotate(3deg)}}
+@media(max-height:820px) and (min-width:801px){header{height:58px}.race-shell{height:calc(100dvh - 134px);min-height:529px}.competition{min-height:275px;padding:7px 12px}.race-row{min-height:34px}.track{min-height:28px}.typing-dock{min-height:223px;padding:12px}.typing-control .target{font-size:32px}.typing-control .inputrow input{min-height:62px;font-size:27px}.typing-control{gap:5px}.typing-control .bottomrow{margin:0}.typing-control .bottomrow button{padding:10px}.other-chip{padding:4px 8px}}
+@media(max-width:950px){header{height:auto;min-height:60px;flex-wrap:wrap;padding:8px 0}.soundbar{gap:8px}.mix input{width:78px}.mix button{min-width:auto}.race-top{flex-wrap:wrap}.race-shell{height:auto}.typing-dock{grid-template-columns:28% minmax(0,1fr)}.typing-control .inputrow button{min-width:70px}.typing-control .target{font-size:28px}.hazard .planet b{display:none}}
+@media(max-width:720px){.typing-dock{display:flex;flex-direction:column;align-items:stretch;padding:12px;gap:9px}.hazard{height:105px;min-height:0}.hazard .mini-rocket{height:70%;top:14%}.hazard .planet{height:80%;top:7%}.hazard .planet.fuel{height:80%;top:7%}.hazard-caption{font-size:12px;top:3px}.typing-control .inputrow input{font-size:23px;min-height:60px;padding:8px}.typing-control .inputrow button{font-size:18px}.mix input{width:clamp(45px,16vw,98px)}.mix{gap:4px}.mix button{font-size:12px;padding:7px 4px}.mix output{font-size:12px;min-width:30px}.soundbar{width:100%;justify-content:space-between}.art{display:block;height:125px}.competition{padding:8px;min-height:284px}.feedback{font-size:14px}.race-shell{min-height:0}.typing-control .bottomrow{align-items:center}}
+@media(prefers-reduced-motion:reduce){.burst i,.burst:before{display:none}.burst:after,.hazard .mini-rocket.hit{animation:none}}
+
+.typing-control .bottomrow{margin:0;align-items:center;justify-content:flex-start;gap:12px}
+#boost{flex:0 0 auto;min-height:44px;padding:8px 14px;touch-action:manipulation;font-size:16px}
+#boost:disabled{background:#233651;color:#afc5df;opacity:1;box-shadow:none}
+#boost:enabled{color:#152a17;background:linear-gradient(110deg,#d9ff66,#73ffb4);box-shadow:0 0 15px #90ff7355;animation:armed .34s ease-out}
+#boost:active:enabled{scale:.96}
+.gain{position:absolute;left:32%;top:43%;z-index:7;pointer-events:none;white-space:nowrap;font-size:clamp(23px,2.3vw,36px);font-weight:1000;color:#bdff68;text-shadow:0 3px 2px #071831,0 0 14px #7fff6399;animation:gain 1s ease-out both}
+.gain.turbo{color:#ffdf66}
+@keyframes gain{0%{opacity:0;transform:translateY(8px) scale(.6)}18%{transform:translateY(-7px) scale(1.15);opacity:1}70%{opacity:1;transform:translateY(-19px)}100%{opacity:0;transform:translateY(-36px)}}
+@keyframes armed{50%{scale:1.045}}
+@media(max-width:550px){#boost{font-size:14px;padding:6px 9px}.typing-control .bottomrow{gap:7px}.feedback{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.gain,#boost:enabled{animation:none}}
+/* Vertical race */
+#leaderboard{display:block;min-height:173px;--rocket:clamp(106px,15vh,180px)}
+#leaderboard .race-row{position:absolute;top:0;bottom:0;width:20%;display:flex;flex-direction:column;gap:1px;justify-content:flex-end;align-items:center;border:none;border-radius:0;padding:0 4px 3px;background:linear-gradient(180deg,#5364ca08,#6072cb10);box-shadow:inset 1px 0 #acc7ff27;transition:left .48s ease}
+#leaderboard .race-row.mine{background:linear-gradient(180deg,#59fbff05,#32dfe726);box-shadow:inset 0 -3px #70eff1;border-radius:9px}
+#leaderboard .track{flex:1;width:100%;min-height:0;max-height:none;height:auto;margin:7px 0 2px;background:none;box-shadow:none;overflow:visible;margin-top:calc(var(--rocket) + 7px)}
+#leaderboard .track:after{display:none}
+#leaderboard .ship{width:100%;max-width:none;height:calc(var(--rocket) * var(--size,1));top:auto;left:0;transform:none;background:var(--ascent) center bottom/contain no-repeat;transition:bottom .52s ease,height .48s ease,filter .48s ease;filter:hue-rotate(var(--hue,0deg)) drop-shadow(0 2px 8px #8bdcff55)}
+#leaderboard [data-rank="1"]{z-index:3}
+#leaderboard [data-rank="1"] .ship{filter:drop-shadow(0 0 10px #ffdb7866)}
+#leaderboard [data-rank="2"],#leaderboard [data-rank="3"]{--size:.8;z-index:2}
+#leaderboard [data-rank="4"],#leaderboard [data-rank="5"]{--size:.62;z-index:1}
+#leaderboard [data-rank="2"]{--hue:45deg}
+#leaderboard [data-rank="3"]{--hue:115deg}
+#leaderboard [data-rank="4"]{--hue:205deg}
+#leaderboard [data-rank="5"]{--hue:280deg}
+#leaderboard .empty-race .ship{display:none}
+#leaderboard .race-name{max-width:100%;font-size:clamp(14px,1.3vw,19px);justify-content:center;gap:6px;height:24px}
+#leaderboard .place{width:auto;color:#aebce0;font-size:15px}
+#leaderboard [data-rank="1"] .place{color:#ffdb78}
+#leaderboard .mine strong{color:#89faff}
+#leaderboard .race-points{font-size:clamp(16px,1.4vw,21px);line-height:1.2}
+#stars .star{animation:streak 4s linear infinite}
+#stars .star:nth-child(3n){animation-duration:2.6s}
+#stars .star:nth-child(4n){animation-duration:5.5s}
+@keyframes streak{from{translate:0 -45px;opacity:0}20%,75%{opacity:.75}to{translate:0 65px;opacity:0}}
+@media(max-width:950px){#leaderboard{min-height:224px;--rocket:116px}}
+@media(max-width:680px){#leaderboard{--rocket:min(20vw,108px);min-height:210px}#leaderboard .race-name{flex-direction:column;gap:0;height:40px;font-size:13px}#leaderboard .race-name strong{width:100%;text-align:center}#leaderboard .place,#leaderboard .race-points{font-size:13px}.competition-head p{display:none}}
+@media(prefers-reduced-motion:reduce){#stars .star{animation:none}#leaderboard .race-row,#leaderboard .ship{transition:none}}
+.lobby>.panel{min-width:0}.invite{display:flex;align-items:stretch;gap:8px}.invite input{min-width:0;flex:1;font-size:14px;color:#c3ddfa;padding:10px;border:1px solid #41678a;border-radius:12px;background:#0b162c}.invite button{flex:none;white-space:nowrap;padding:12px 16px}#copyStatus{color:var(--cyan);margin:8px 0 16px;line-height:1.5}
+@media(max-width:540px){.invite{flex-direction:column}.invite input{flex:auto;width:100%}}
+</style></head><body><div class="container">
+<header><div class="brand"><span class="logo"></span> 우주 타자 레이스</div><div class="soundbar"><div class="mix"><button id="music">배경음악</button><input type="range" id="musicVolume" aria-label="배경음악 음량" min="0" max="100" step="1" value="75"><output id="musicLevel" for="musicVolume">75%</output></div><div class="mix"><button id="effects">효과음</button><input type="range" id="effectsVolume" aria-label="효과음 음량" min="0" max="100" step="1" value="75"><output id="effectsLevel" for="effectsVolume">75%</output></div></div></header>
+<section id="home" class="hero">
+<div class="hero-text"><span class="tag">단체 대전 · 최대 40명</span><h1>타자로<br><span class="accent">우주를 돌파</span>하라!</h1><p>정보 교과의 핵심 용어를 입력해 행성을 피하고, 연료를 모아 친구들의 우주선을 추월하세요.</p><div class="art"><div class="orbit"></div><div class="tail"></div><div class="bigplanet"></div><div class="ship-art"></div><div class="mini-star">✦</div></div><div class="tips"><div class="tip">🪐 회피 +8~10점</div><div class="tip">💥 충돌 −5점</div><div class="tip">⚡ 부스터 +16~25점</div></div></div>
+<div class="panel entry"><h2>탑승 준비</h2><p class="small muted">언어를 고른 뒤 친구와 대전하거나 혼자 연습하세요.</p><div class="languages" role="group" aria-label="타자 언어"><button id="ko" aria-pressed="true">한타 게임</button><button id="en" aria-pressed="false">영타 게임</button></div><button class="launch" id="online">친구와 단체 대전 ↗</button>
+<p class="small muted" style="text-align:center;margin:7px 0 18px">온라인 게임에서 방을 만들거나 코드로 참가해요.</p>
+<div style="border-top:1px solid #405070;padding-top:12px"><b>혼자 연습 · 컴퓨터 4대와 경주</b></div>
+<div id="createFields"><div class="unitChoice"><div class="unitHead"><b>연습 단원 · 복수 선택</b><button id="allUnits">전체 선택</button></div><div id="choices"></div><span id="chosen" class="small muted"></span></div><div class="field"><label for="rounds">연습 시간</label><select id="rounds"><option value="10">1분 30초</option><option value="20">3분</option><option value="30">4분 30초</option><option value="600" selected>10분</option><option value="900">15분</option></select></div></div><button class="launch" id="enter" style="background:#c9fa85;color:#102330">혼자 연습 시작</button><div id="homeError" class="error" aria-live="polite"></div><div class="rule">⚡ <span>연료를 입력하여 부스터를 획득하고 사용하세요.</span></div><div class="rule">🏁 <span>선두보다 15점 이상 뒤처지면 <b>+25점</b> 부스터!</span></div></div>
+</section>
+<section id="lobby" class="hide"></section><section id="game" class="mainrace hide">
+<div class="race-top"><div><h2 id="raceUnit">전체 단원</h2><span class="muted small" id="raceCode"></span></div><div class="race-kpis"><div class="race-kpi">나의 점수 <b id="score">0</b></div><div class="race-kpi">순위 <b id="rank">—</b></div><div class="race-kpi">남은 시간 <b id="time">03:00</b></div><div class="race-kpi f">연료 <b id="fuel">0/3</b></div><button class="stop hide" id="finishAll">전체 종료</button><button class="secondary" id="leaveGame" style="padding:8px 12px;font-size:13px">연습 종료</button></div></div>
+<div class="race-shell"><section class="competition"><div class="stars" id="stars"></div><div class="competition-head"><h3>실시간 우주선 경주 · TOP 5</h3><p>점수가 높을수록 더 높이 올라가요 ↑</p></div><div class="lanes" id="leaderboard"></div><div class="other"><span class="other-label">6위 이하</span><div id="otherList" class="other-list"></div></div><div id="overlay" class="result hide"></div></section>
+<section class="typing-dock"><div class="hazard"><div class="stars" id="hazardStars"></div><div class="hazard-caption" id="waveLabel">행성 접근 중</div><div id="rocket" class="mini-rocket"></div><div id="planet" class="planet hide"><b id="planetWord"></b></div><div class="dangerline"><div id="waveProgress"></div></div></div><div class="typing-control"><div class="target" id="target">준비 중</div><p id="hint" class="prompt-hint">정확히 입력하면 다음 행성이 바로 나타납니다.</p><div class="bottomrow"><button id="boost" class="lime" disabled>⚡ 부스터 사용</button><span class="feedback" id="feedback" aria-live="polite">단어를 맞히면 즉시 다음 행성!</span></div><div class="inputrow"><input id="answer" aria-label="행성 단어 입력" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="입력 후 Enter"><button id="submit">입력</button></div></div></section></div></section>
+<section id="finishPanel" class="panel finishPanel hide"><h1 id="finishTitle"></h1><p id="personal"></p><p id="finishNote" class="muted small"></p><div class="actions"><button id="homeAgain">첫 화면으로</button><button id="stopWatching" class="stop hide">전체 종료</button></div><div id="places"></div><p id="finishError" class="error" role="alert"></p></section></div>
 <script>
-const missions=[
-{title:"이진 신호 복구",skill:"이진수",story:"서버가 보내온 신호가 0과 1로 뒤섞여 있다. 올바른 숫자로 변환해 첫 번째 접근 권한을 확보하자.",html:'<p>아래 6자리 이진수에는 각 자리의 값이 정해져 있다. <b>1인 자리의 값만 모두 더한 십진수</b>를 입력하시오.</p><div class="digits">'+[1,0,1,1,0,1].map((x,i)=>'<div class="digit">'+x+'<small>'+[32,16,8,4,2,1][i]+'</small></div>').join('')+'</div>',answer:'45',hint:'왼쪽부터 32, 16, 8, 4, 2, 1이다. 1이 있는 자리만 더해 보자.',explain:'32 + 8 + 4 + 1 = 45'},
-{title:"로그 속의 침입자",skill:"논리적 추론",story:"의심스러운 접속 기록에서 범인을 특정해야 한다. 기록에 남은 단서는 모두 참이다.",html:'<p>다음 조건을 <b>모두 만족하는 계정 ID</b>를 찾으시오.</p><div class="clues"><div class="clue">권한은 관리자(admin)가 아니다.</div><div class="clue">접속 시각은 09:00 이후이다.</div><div class="clue">실패한 로그인 횟수는 짝수이고 0보다 크다.</div></div><table class="logtable"><tr><th>ID</th><th>권한</th><th>시각</th><th>실패</th></tr><tr><td>K17</td><td>user</td><td>09:12</td><td>3</td></tr><tr><td>M24</td><td>user</td><td>09:08</td><td>4</td></tr><tr><td>P32</td><td>admin</td><td>09:21</td><td>2</td></tr><tr><td>R48</td><td>user</td><td>08:54</td><td>6</td></tr><tr><td>V55</td><td>user</td><td>09:15</td><td>0</td></tr></table>',answer:'M24',hint:'먼저 admin을 제외하고, 다음 시각 조건, 마지막으로 짝수이며 0보다 큰지 확인하자.',explain:'M24만 사용자 권한, 09:00 이후, 양의 짝수라는 세 조건을 모두 만족한다.'},
-{title:"반복 블록 추적",skill:"변수 · 반복",story:"고장 난 복구 프로그램이 마지막에 출력할 숫자를 예측해야 한다. 블록을 위에서 아래로 따라가며 변수의 변화를 확인하자.",html:'<p>아래 블록을 실행하면 마지막에 출력되는 <b>x의 값</b>은 얼마인가?</p><div class="blocks"><div class="block variable">x를 <b>2</b>로 정하기</div><div class="block variable">i를 <b>1</b>로 정하기</div><div class="block repeat"><b>4</b>번 반복하기<div class="inner"><div class="block variable">x에 <b>i × 2</b>만큼 더하기</div><div class="block variable">i에 <b>1</b>만큼 더하기</div></div></div><div class="block output">x 값 출력하기</div></div><p class="small">반복할 때마다 안쪽의 두 블록을 차례로 한 번씩 실행한다.</p>',answer:'22',hint:'x는 처음 2, i는 처음 1이다. 반복할 때마다 x를 먼저 바꾸고, 그다음 i를 1만큼 늘려 보자.',explain:'x: 2 → 4 → 8 → 14 → 22. i는 1, 2, 3, 4일 때 각각 사용된다.'},
-{title:"패킷 미로",skill:"알고리즘 · 경로 탐색",story:"네트워크가 일부 끊어졌다. 데이터 조각을 회수해 목적지까지 전달할 가장 짧은 경로를 찾아라.",html:'<p><b>S(출발)에서 칩 C를 반드시 거쳐 E(도착)까지</b> 이동하시오. 상하좌우로 한 칸씩 이동할 수 있으며 벽은 통과할 수 없다. 최소 이동 횟수로 도착해야 한다.</p><div id="route" class="route"></div><div class="routebar"><span id="moves" class="small"></span><button id="undo" class="quiet" type="button">한 칸 취소</button><button id="resetRoute" class="quiet" type="button">초기화</button></div>',type:'route',hint:'시작점과 C 사이의 최단 경로, C에서 목적지까지의 최단 경로를 따로 찾아 합쳐 보자.',explain:'오른쪽, 오른쪽, 아래, 아래, 오른쪽, 오른쪽, 아래, 아래로 8회 이동한다.'},
-{title:"논리 회로 잠금",skill:"AND · OR · NOT",story:"세 개의 전원 스위치를 정확히 설정해야 잠금 장치의 세 검사 결과가 모두 1이 된다.",html:'<p>스위치를 클릭해 A, B, C 값을 바꾸시오. 다음 조건을 <b>모두 참(1)</b>으로 만들어 회로를 복구하시오.</p><div class="clues"><div class="clue">NOT A = 1 <span class="small">(A의 반대)</span></div><div class="clue">B AND C = 1 <span class="small">(둘 다 1일 때만 1)</span></div><div class="clue">A OR B = 1 <span class="small">(하나 이상 1이면 1)</span></div></div><div class="switches" id="switches"></div>',type:'switch',hint:'NOT A가 1이면 A는 0이어야 한다. AND 결과가 1이 되는 두 값은?',explain:'A=0, B=1, C=1이면 세 조건이 모두 참이다.'},
-{title:"정렬 장치 수리",skill:"버블 정렬",story:"섞인 데이터가 서버를 막고 있다. 인접한 두 수를 비교해 순서를 바로잡자.",html:'<p>숫자 <b>8, 2, 4, 1, 6</b>을 왼쪽부터 한 쌍씩 비교한다. 왼쪽 값이 오른쪽 값보다 크면 서로 자리를 바꾼다.</p><p>이 과정을 왼쪽에서 오른쪽으로 <b>한 번만</b> 진행하면 어떤 배열이 되는가?</p><div class="digits">'+[8,2,4,1,6].map(x=>'<div class="digit">'+x+'</div>').join('')+'</div><div class="choices" id="choices"></div>',type:'choice',choices:['1, 2, 4, 6, 8','2, 4, 1, 6, 8','2, 8, 4, 1, 6','8, 6, 4, 2, 1'],answer:'1',hint:'8과 2를 바꾸면 8이 두 번째 자리로 간다. 다음에는 8과 4를 비교한다.',explain:'8이 2, 4, 1, 6과 차례로 교환되어 맨 끝으로 이동한다. 한 번의 결과는 2, 4, 1, 6, 8이다.'},
-{title:"암호 해독실",skill:"시저 암호",story:"마지막 보안 파일은 알파벳을 일정한 거리만큼 밀어 만든 암호로 잠겨 있다.",html:'<p>원래 알파벳을 <b>오른쪽으로 3칸</b> 이동해 암호화했다. 암호문을 반대로 되돌려 원래의 영어 단어를 입력하시오.</p><pre>원본: ABCDEFGHIJKLMNOPQRSTUVWXYZ\n암호: DEFGHIJKLMNOPQRSTUVWXYZABC</pre><div class="digits">'+['Q','H','W','Z','R','U','N'].map(x=>'<div class="digit">'+x+'</div>').join('')+'</div>',answer:'NETWORK',hint:'암호 알파벳 Q 아래가 아니라, 암호 줄에서 Q를 찾고 그 위 원본 줄의 글자를 읽자.',explain:'Q→N, H→E, W→T, Z→W, R→O, U→R, N→K'},
-{title:"중첩 반복의 비밀",skill:"중첩 반복 · 변수",story:"복구 장치가 여러 번 신호를 보낸다. 총 몇 번 신호가 전송되는지 알아내 마지막 키를 확보하자.",html:'<p>아래 블록을 처음부터 끝까지 실행하면 <b>신호 보내기</b>는 총 몇 번 실행될까?</p><div class="blocks"><div class="block variable">횟수를 <b>1</b>로 정하기</div><div class="block repeat"><b>4</b>번 반복하기<div class="inner"><div class="block repeat"><b>횟수</b>번 반복하기<div class="inner"><div class="block output">신호 보내기</div></div></div><div class="block variable">횟수에 <b>1</b>만큼 더하기</div></div></div></div><p class="small">바깥 반복 안에 또 다른 반복이 있다. 안쪽 반복이 모두 끝난 뒤 횟수를 1 늘린다.</p>',answer:'10',hint:'바깥 반복의 첫 번째에는 횟수가 1이다. 두 번째는 2, 세 번째는 3, 네 번째는 4다. 신호를 모두 합쳐 보자.',explain:'1 + 2 + 3 + 4 = 10번 신호를 보낸다.'},
-{"title": "엇갈린 네 가지 진술", "skill": "추리 · 진위 판단", "story": "복구 칩을 가져간 용의자가 기록을 남겼다. 네 사람 중 범인은 정확히 한 명이고, 진실을 말한 사람도 정확히 한 명이다.", "html": "<p>네 사람의 진술 중 딱 하나만 참이다. 복구 칩을 가져간 사람의 ID를 입력하시오.</p><div class=\"witnesses\"><div><strong>A</strong><p>범인은 B야.</p></div><div><strong>B</strong><p>범인은 D야.</p></div><div><strong>C</strong><p>나는 범인이 아니야.</p></div><div><strong>D</strong><p>B는 범인이 아니야.</p></div></div><p class=\"small\">A, B, C, D 중 한 글자를 입력하세요.</p>", "answer": "C", "hint": "각 사람을 범인이라고 가정하고, 네 진술이 참인지 거짓인지 하나씩 세어 보자.", "explain": "C를 범인으로 가정하면 A, B, C의 진술은 거짓이고 D의 진술만 참이다. 다른 경우 참인 진술 수는 A=2, B=2, D=3개이다.", "clue": "최종 암호 힌트 1 · 최종 암호의 첫 번째 숫자는 패킷 미로 구역의 키, 두 번째 숫자는 전송 순서 구역의 키다."},
-{"title": "금고의 네 자리 암호", "skill": "숫자 추리 · 경우의 수", "story": "관리자가 다섯 번 입력한 비밀번호와 금고의 응답을 남겨 놓았다. 이 기록으로 유일한 비밀번호를 알아내자.", "html": "<p>비밀번호는 서로 다른 숫자 4개로 이루어져 있다. <b>정확</b>은 숫자와 위치가 모두 맞는 개수, <b>자리 틀림</b>은 숫자는 맞지만 위치가 다른 개수이다. 나머지 숫자는 암호에 없다.</p><table class=\"logtable codetable\"><tr><th>시도</th><th>정확</th><th>자리 틀림</th></tr><tr><td>1836</td><td>0</td><td>2</td></tr><tr><td>3908</td><td>2</td><td>0</td></tr><tr><td>5169</td><td>0</td><td>3</td></tr><tr><td>9561</td><td>1</td><td>2</td></tr><tr><td>2475</td><td>0</td><td>1</td></tr></table><p>비밀번호 4자리를 입력하시오. (0으로 시작할 수도 있다.)</p>", "answer": "3951", "hint": "3908에서는 두 자리만 정확하다. 2475의 숫자 중 딱 하나가 암호에 있으므로 다른 기록들과 대조해 보자.", "explain": "3951이다. 각 기록의 정확/자리 틀림 개수는 0/2, 2/0, 0/3, 1/2, 0/1이다."},
-{"title": "전송 순서 복원", "skill": "순서 추리 · 선후 관계", "story": "6개의 데이터 파일이 뒤섞였다. 특정 순서로 전송해야 다음 서버가 열리므로 순서를 복원하자.", "html": "<p>A부터 F까지 파일을 한 번씩 전송한다. 아래 조건을 모두 지키는 전송 순서를 만들어라.</p><div class=\"clues\"><div class=\"clue\">D를 전송한 직후 B를 전송한다.</div><div class=\"clue\">A는 C보다 먼저, C는 E보다 먼저 전송한다.</div><div class=\"clue\">F는 B보다 나중이지만 A보다는 먼저 전송한다.</div></div><div id=\"sequence\" class=\"sequence\"></div><div id=\"sequenceTray\" class=\"sequence-tray\"></div><button class=\"quiet\" id=\"resetSequence\" type=\"button\">순서 초기화</button><p class=\"small\">파일을 클릭해 순서대로 배치한다. 선택된 파일을 다시 클릭하면 빼낼 수 있다.</p>", "type": "sequence", "answer": "DBFACE", "hint": "D–B 묶음을 만들고, B와 A 사이에 F를 넣는다. A 이후에 올 파일은 무엇일까?", "explain": "D 바로 뒤에 B, B 뒤에 F, F 뒤에 A가 와야 한다. 또 A → C → E 순서이므로 DBFACE이다."},
-{"title": "최소 명령어 챌린지", "skill": "최적화 · 알고리즘", "story": "장치의 에너지는 1로 초기화되었다. 세 개의 연산 명령만 사용해 71에 도달해야 한다.", "html": "<p><b>시작값 1을 정확히 71</b>로 만들어라. +5, ×2, −3 명령어를 사용할 수 있다. 값은 0~100 사이를 유지해야 하며, <b>7번 이내의 명령</b>으로 성공해야 한다.</p><div id=\"machine\" class=\"machine\"></div><div class=\"ops\"><button type=\"button\" data-op=\"add\">+5</button><button type=\"button\" data-op=\"double\">×2</button><button type=\"button\" data-op=\"minus\">−3</button></div><div class=\"routebar\"><button class=\"quiet\" id=\"undoOp\" type=\"button\">한 번 취소</button><button class=\"quiet\" id=\"resetOp\" type=\"button\">초기화</button></div>", "type": "machine", "answer": "71", "hint": "71에 가까운 74를 만든 뒤 마지막에 3을 빼는 방법을 생각해 보자. 두 배 연산을 적절히 섞어 보자.", "explain": "한 가지 최단 해법: 1 → 6 → 11 → 16 → 32 → 37 → 74 → 71. 7번이면 가능하며 6번 이하는 불가능하다.", "clue": "최종 암호 힌트 2 · 최종 암호의 세 번째 숫자는 로그 속의 침입자 구역의 키, 네 번째 숫자는 네트워크 비용 구역의 키다."},
-{"title": "픽셀 암호 복원", "skill": "패턴 · 노노그램", "story": "복구 키의 모양이 픽셀로 분해되었다. 행과 열에 기록된 숫자만 보고 그림을 복원하자.", "html": "<p>격자에서 칠할 칸을 클릭하시오. 행과 열의 숫자는 <b>연속으로 칠해진 칸의 묶음 길이</b>를 순서대로 나타낸다. 서로 다른 묶음 사이에는 반드시 한 칸 이상 빈칸이 있어야 한다.</p><p class=\"small\">예: 2 1이면 ■ ■ □ ■ 또는 □ ■ ■ □ ■처럼 연속 2칸과 1칸이 필요하다. 0이면 모두 비운다.</p><div id=\"nonogram\" class=\"nonogram\"></div><div class=\"routebar\"><button class=\"quiet\" id=\"resetNono\" type=\"button\">그림 초기화</button></div>", "type": "nono", "answer": "0111001010011100010000111", "hint": "첫 번째 열은 0이므로 모두 비워 둔다. 두 번째 열의 3은 연달아 세 칸이다. 첫째·셋째·다섯째 행의 3을 함께 생각하자.", "explain": "행별 정답은 01110 / 01010 / 01110 / 00100 / 00111이다. 모든 행의 묶음과 열의 묶음을 만족하는 유일한 그림이다."},
-{"title": "네트워크 비용", "skill": "경로 탐색 · 비용 비교", "story": "데이터를 A에서 F로 보내야 하지만 각 연결 경로에 드는 비용이 다르다. 최저 비용으로 배달하는 경로를 설계하자.", "html": "<p>각 연결은 <b>왼쪽에서 오른쪽으로만</b> 이동할 수 있다. A에서 F까지 이동할 때 연결 비용의 합이 가장 작은 경로를 찾아라.</p><div class=\"edgegrid\"><div class=\"edge\">A → B <b>4</b></div><div class=\"edge\">A → C <b>2</b></div><div class=\"edge\">C → B <b>1</b></div><div class=\"edge\">B → D <b>3</b></div><div class=\"edge\">B → E <b>6</b></div><div class=\"edge\">C → D <b>7</b></div><div class=\"edge\">C → E <b>6</b></div><div class=\"edge\">D → E <b>1</b></div><div class=\"edge\">D → F <b>4</b></div><div class=\"edge\">E → F <b>2</b></div></div><p>경로를 영문으로 이어 입력하시오. (예: ABDF)</p>", "answer": "ACBDEF", "hint": "A에서 B로 바로 가는 비용은 4이지만 C를 거치면 2+1=3이다. D에서 F로 바로 가는 경우와 E를 거치는 경우도 비교해 보자.", "explain": "A → C → B → D → E → F, 비용 2+1+3+1+2=9. 다른 가능한 경로의 비용은 더 크다."},
-{"title": "최종 접속 기록 대조", "skill": "복합 조건 추리", "story": "네 보안 로봇의 접속 시각과 출입 코드를 기록한 자료가 유실됐다. 여러 단서에서 로봇별 코드 번호를 복원하자.", "html": "<p>A, B, C, D는 각각 한 번씩 접속했다. 접속 시각은 09:00, 09:10, 09:20, 09:30이고, 출입 코드는 35, 48, 62, 71이다. 시각과 코드는 중복되지 않는다.</p><div class=\"clues\"><div class=\"clue\">A는 D보다 정확히 10분 뒤에 접속했다.</div><div class=\"clue\">B는 D보다 먼저 접속했다.</div><div class=\"clue\">코드 35는 A의 접속 시각보다 정확히 10분 뒤에 사용됐다.</div><div class=\"clue\">코드 48은 코드 71보다 먼저 사용됐다.</div><div class=\"clue\">코드 62는 코드 71보다 나중에 사용됐다.</div></div><p>표의 각 칸을 선택해 접속 기록을 완성하시오.</p><div class=\"recordwrap\"><table class=\"logtable record\"><tr><th>로봇</th><th>접속 시각</th><th>출입 코드</th></tr><tr><td><b>A</b></td><td><select aria-label=\"A 로봇 접속 시각\" data-record=\"At\"><option value=\"\">선택</option><option value=\"00\">09:00</option><option value=\"10\">09:10</option><option value=\"20\">09:20</option><option value=\"30\">09:30</option></select></td><td><select aria-label=\"A 로봇 출입 코드\" data-record=\"Ac\"><option value=\"\">선택</option><option value=\"35\">35</option><option value=\"48\">48</option><option value=\"62\">62</option><option value=\"71\">71</option></select></td></tr><tr><td><b>B</b></td><td><select aria-label=\"B 로봇 접속 시각\" data-record=\"Bt\"><option value=\"\">선택</option><option value=\"00\">09:00</option><option value=\"10\">09:10</option><option value=\"20\">09:20</option><option value=\"30\">09:30</option></select></td><td><select aria-label=\"B 로봇 출입 코드\" data-record=\"Bc\"><option value=\"\">선택</option><option value=\"35\">35</option><option value=\"48\">48</option><option value=\"62\">62</option><option value=\"71\">71</option></select></td></tr><tr><td><b>C</b></td><td><select aria-label=\"C 로봇 접속 시각\" data-record=\"Ct\"><option value=\"\">선택</option><option value=\"00\">09:00</option><option value=\"10\">09:10</option><option value=\"20\">09:20</option><option value=\"30\">09:30</option></select></td><td><select aria-label=\"C 로봇 출입 코드\" data-record=\"Cc\"><option value=\"\">선택</option><option value=\"35\">35</option><option value=\"48\">48</option><option value=\"62\">62</option><option value=\"71\">71</option></select></td></tr><tr><td><b>D</b></td><td><select aria-label=\"D 로봇 접속 시각\" data-record=\"Dt\"><option value=\"\">선택</option><option value=\"00\">09:00</option><option value=\"10\">09:10</option><option value=\"20\">09:20</option><option value=\"30\">09:30</option></select></td><td><select aria-label=\"D 로봇 출입 코드\" data-record=\"Dc\"><option value=\"\">선택</option><option value=\"35\">35</option><option value=\"48\">48</option><option value=\"62\">62</option><option value=\"71\">71</option></select></td></tr></table></div>", "type": "record", "answer": "2062004830351071", "hint": "A보다 10분 뒤에 코드 35가 사용됐으므로 A는 마지막이 아니다. D는 A의 바로 앞이며 B는 D보다 앞에 와야 한다. 이 조건으로 시각부터 정리하자.", "explain": "B 09:00/48, D 09:10/71, A 09:20/62, C 09:30/35. 코드 35가 마지막이고 나머지는 48 → 71 → 62 순이다.", "clue": "최종 암호 힌트 3 · 최종 암호의 다섯 번째 숫자는 중첩 반복의 비밀 구역의 키, 여섯 번째 숫자는 최종 접속 기록 대조 구역의 키다."}
-];
-const keys=['7','2','9','4','6','1','8','3','5','0','6','9','2','1','4'];const order=[4,11,2,14,8,15];const N=missions.length;const finalAnswer=order.map(x=>keys[x-1]).join('');
-const storeKey='zero-hour-v3';let state=null;try{state=JSON.parse(localStorage.getItem(storeKey))}catch{};let stage=0,selected=-1,switches=[0,0,0],route=[0],hintOpen=false,sequence=[],opHistory=[1],pixels=Array(25).fill(0),record={};
-const RESULT_KEY='zero-hour-records-v1', AUDIO_KEY='zero-hour-audio-v1';
-const richerHints=[
-'32, 8, 4, 1이 켜져 있다. 32+8=40, 여기에 4와 1을 더한다.',
-'관리자 P32, 9시 전 R48, 실패 0회 V55, 홀수 K17을 각각 제외해 보자.',
-'x의 변화는 2 → 4 → 8 → 14 → 마지막 값이다. 네 번째 반복에서는 i가 4다.',
-'출발점에서 오른쪽 두 칸, 아래 두 칸으로 칩에 도착한다. 칩에서 오른쪽 두 칸, 아래 두 칸을 이동해 보자.',
-'NOT A=1이므로 A=0. AND가 1이려면 B와 C 모두 1이어야 한다.',
-'8이 오른쪽 숫자 2, 4, 1, 6과 차례로 바뀐다. 나머지 숫자의 상대적인 순서는 그대로다.',
-'암호를 왼쪽으로 세 칸 돌리면 Q→N, H→E, W→T, Z→W이다. 나머지 R, U, N도 같은 방식으로 바꿔 보자.',
-'각 바깥 반복에서 신호를 1번, 2번, 3번, 4번 보낸다. 네 수를 더해 보자.',
-'A가 범인이면 참 2개, B라면 참 2개, D라면 참 3개다. 정확히 한 진술만 참인 나머지 사람을 생각해 보자.',
-'3908의 첫 두 숫자 3과 9는 정확한 위치다. 나머지 두 자리는 5, 1이며 9561에서는 마지막 자리만 정확하다.',
-'전송 순서는 D → B → F → A로 시작한다. A 다음에는 C, 그 다음에는 E가 온다.',
-'1 → 6 → 11 → 16 → 32 → 37 → 74 → 71. 각 단계에서 어떤 명령을 눌러야 하는지 찾아 보자.',
-'첫 열을 비우고, 행마다 칠할 칸을 왼쪽부터 번호로 표시하면 1행: 2·3·4 / 2행: 2·4 / 3행: 2·3·4 / 4행: 3 / 5행: 3·4·5이다.',
-'A→C→B까지 3, B→D까지 3, D→E→F까지 3으로 연결해 보자. 총 비용은 9다.',
-'접속 시각은 B 09:00, D 09:10, A 09:20, C 09:30이다. 코드 35는 C, 나머지는 시간순으로 48→71→62이다.',
-'최종 암호에 사용하는 구역 번호는 4, 11, 2, 14, 8, 15 순서다. 각 번호의 키를 읽어 6자리로 합치자.'
-];
-let records=[],volume=0.42,muted=false;
-try{const r=JSON.parse(localStorage.getItem(RESULT_KEY));if(Array.isArray(r))records=r.filter(x=>x&&Number.isFinite(x.score)&&Number.isFinite(x.duration)&&typeof x.team==='string');const a=JSON.parse(localStorage.getItem(AUDIO_KEY));if(a){volume=Math.max(0,Math.min(1,Number(a.volume)||0));muted=!!a.muted}}catch{}
-let audioCtx=null,master=null,musicInterval=null,beat=0,activeSince=null,activeStage=null;
-if(state){state.extraHints=Array.isArray(state.extraHints)?state.extraHints:[];state.stageMs=state.stageMs||{};state.runId=state.runId||String(state.start)}
-function points(st=state){if(!st)return 0;return Math.max(0,(st.solved+(st.ended?1:0))*100+(st.ended?Math.max(0,Math.floor((35*60000-(st.ended-st.start))/10000)*2):0)-10*st.hints.length-20*(st.extraHints||[]).length-5*st.wrong)}
-function writeRecords(){try{localStorage.setItem(RESULT_KEY,JSON.stringify(records));return true}catch{return false}}
-function retainResult(){if(!state?.ended)return;const id=state.runId||String(state.start);if(records.some(r=>r.id===id))return;records.push({id,team:state.team,score:points(),duration:elapsed(),hints:state.hints.length,extra:state.extraHints.length,wrong:state.wrong,at:state.ended});records=records.sort((a,b)=>b.score-a.score||a.duration-b.duration||b.at-a.at).slice(0,100);writeRecords()}
-function recordPanel(){const list=records.slice(0,20);return '<section class="panel records"><div class="record-head"><div><h2>탈출 기록</h2><p class="small">현재 기기 및 브라우저에 저장된 기록 · 점수순, 동점이면 빠른 팀 우선</p></div><span class="score-pill">'+records.length+'건</span></div><details class="score-rules"><summary>점수 계산 방법</summary><p>미션·최종 암호 각 100점, 완료 시 남은 10초마다 2점 보너스. 기본 힌트 −10점, 추가 힌트 −20점, 오답 −5점. 점수는 0점 미만이 되지 않아요.</p></details>'+(list.length?'<div class="record-scroll"><table class="logtable"><thead><tr><th>순위</th><th>팀</th><th>점수</th><th>시간</th><th>힌트</th><th>오답</th><th>날짜</th></tr></thead><tbody>'+list.map((r,i)=>'<tr><td>'+(i+1)+'</td><td>'+esc(r.team)+'</td><td><strong>'+r.score.toLocaleString()+'</strong></td><td>'+fmt(r.duration)+'</td><td>'+(r.hints+r.extra)+'</td><td>'+r.wrong+'</td><td>'+new Date(r.at).toLocaleDateString('ko-KR')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="record-empty">아직 기록이 없어요. 첫 번째 탈출에 도전해 보세요!</p>')+'</section>'}
-function saveAudio(){try{localStorage.setItem(AUDIO_KEY,JSON.stringify({volume,muted}))}catch{}}
-function initSound(){try{const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!audioCtx){audioCtx=new AC();master=audioCtx.createGain();master.connect(audioCtx.destination)}if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});master.gain.setTargetAtTime(muted?0:volume,audioCtx.currentTime,0.03)}catch{}}
-function tone(f,t,d,amp,type='sine'){if(!audioCtx||!master||muted)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.03)}
-function startMusic(){initSound();if(musicInterval||!audioCtx||muted||!state||state.ended||document.hidden)return;const notes=[220,329.63,261.63,329.63,196,293.66,246.94,293.66,174.61,261.63,220,261.63,196,293.66,246.94,293.66];const play=()=>{if(!audioCtx||audioCtx.state!=='running'||muted||document.hidden)return;const t=audioCtx.currentTime;const f=notes[beat%notes.length];tone(f,t,.42,.045,'triangle');if(beat%4===0)tone(f/2,t,.78,.055);beat++};play();musicInterval=setInterval(play,420)}
-function stopMusic(){if(musicInterval){clearInterval(musicInterval);musicInterval=null}}
-function successSound(final=false){initSound();if(!audioCtx||muted)return;const t=audioCtx.currentTime+.02;const notes=final?[523.25,659.25,783.99,1046.5,783.99,1046.5]:[523.25,659.25,783.99];notes.forEach((f,i)=>tone(f,t+i*.10,final?.4:.24,.22,'sine'))}
-function audioControls(){return '<button type="button" id="soundToggle" class="quiet" aria-pressed="'+!muted+'">'+(muted?'🔇 음소거':'🔊 소리')+'</button><label class="volume-label" for="volumeSlider">볼륨 <input type="range" id="volumeSlider" min="0" max="100" value="'+Math.round(volume*100)+'" aria-label="볼륨"></label>'}
-function wireAudio(){const b=document.getElementById('soundToggle'),v=document.getElementById('volumeSlider');if(!b||!v)return;b.onclick=()=>{muted=!muted;saveAudio();initSound();b.textContent=muted?'🔇 음소거':'🔊 소리';b.setAttribute('aria-pressed',String(!muted));if(muted)stopMusic();else startMusic()};v.oninput=()=>{volume=Number(v.value)/100;saveAudio();initSound();if(!muted)startMusic()}}
-function syncStageClock(){if(activeSince!==null&&state&&activeStage!==null){state.stageMs[activeStage]=(state.stageMs[activeStage]||0)+Math.max(0,Date.now()-activeSince);activeSince=null;activeStage=null;save()}}
-function beginStageClock(){if(state&&!state.ended&&stage===state.solved&&!document.hidden&&activeSince===null){activeStage=stage;activeSince=Date.now()}}
-function stageTime(){return (state?.stageMs?.[stage]||0)+(activeStage===stage&&activeSince!==null?Math.max(0,Date.now()-activeSince):0)}
-function refreshExtra(){const b=document.getElementById('extraHint'),c=document.getElementById('extraCountdown');if(!b||!c||!state)return;const left=Math.max(0,300000-stageTime());const used=state.extraHints.includes(stage);b.disabled=left>0&&!used;b.textContent=used?'추가 힌트 다시 보기':left>0?'🔒 추가 힌트':'🔓 추가 힌트 보기';c.textContent=used?'추가 힌트를 획득했어요.':left>0?'추가 힌트까지 '+fmt(Math.ceil(left/1000)*1000):'5분이 지났어요! 추가 힌트를 열 수 있어요.'}
-function updateCounts(){const e=document.getElementById('gameCounts');if(e)e.textContent='점수 '+points()+' · 힌트 '+state.hints.length+'회 · 추가 '+state.extraHints.length+'회 · 오답 '+state.wrong+'회'}
-document.addEventListener('visibilitychange',()=>{if(document.hidden){syncStageClock();stopMusic()}else{beginStageClock();startMusic()}});
-window.addEventListener('pagehide',syncStageClock);
-document.addEventListener('pointerdown',()=>{initSound();startMusic()},{passive:true});
-document.addEventListener('keydown',()=>{initSound();startMusic()});
-const walls=new Set([5,6,8,15,16,17,19,21]); // corrected below, ensure destination accessible
-walls.delete(19);walls.add(23);
-const chip=12,end=24;
-const root=document.getElementById('app'),topbar=document.getElementById('top');
-function save(){try{localStorage.setItem(storeKey,JSON.stringify(state))}catch{}}
-function esc(s){return String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))}
-function fmt(ms){const sec=Math.max(0,Math.floor(ms/1000));return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
-function elapsed(){return (state.ended||Date.now())-state.start}
-function tick(){const t=document.getElementById('timerText');if(t&&state){const left=35*60000-elapsed();t.textContent=(left<0?'+ ':'')+fmt(Math.abs(left));t.classList.toggle('timewarn',left<5*60000)}refreshExtra();if(activeSince!==null&&Date.now()-activeSince>15000){syncStageClock();beginStageClock()}}
-function drawTop(){topbar.innerHTML=(state?'<span class="small">'+esc(state.team)+'</span><span id="timerText" class="timer"></span>':'<span class="small">복구 작전</span>')+audioControls();wireAudio();tick()}
-setInterval(tick,1000);
-function start(team){state={team:team.trim()||'미션팀',start:Date.now(),runId:Date.now()+'-'+Math.random().toString(36).slice(2,8),solved:0,hints:[],extraHints:[],stageMs:{},wrong:0,ended:0};stage=0;save();render();startMusic()}
-function reset(){if(confirm('현재 게임을 종료하고 시작 화면으로 이동할까요? 탈출 기록은 유지됩니다.')){syncStageClock();stopMusic();state=null;try{localStorage.removeItem(storeKey)}catch{};render()}}
-function intro(){root.innerHTML='<div class="intro"><section class="hero"><div class="eyebrow">학교 서버 복구 작전</div><h1>ZERO HOUR<span>사라진 서버의 비밀</span></h1><p>정체불명의 오류가 학교의 가상 서버를 잠갔다. 15개의 보안 구역을 통과해 복구 키를 모으고 최종 잠금을 해제하라. 미션을 해결하면 최종 암호 힌트도 획득할 수 있다. 팀원과 협력할 시간이 얼마 남지 않았다!</p><form id="start"><input class="input" id="team" placeholder="팀 이름 (선택, 실명 불필요)" maxlength="18" autocomplete="off"><button class="primary" type="submit">작전 시작</button></form><p class="small">팀당 기기 1대 · 타이머 종료 후에도 계속 도전할 수 있어요. 탈출 기록은 현재 브라우저에 저장되며 결과 이미지를 공유할 수 있어요.</p></section><section class="mission"><div class="eyebrow">SYSTEM STATUS</div><h2>서버 연결 실패</h2><div class="server">'+[1,2,3,4].map(x=>'<div class="rack"><i></i><i class="bad"></i><div></div><code>NODE '+x+' / LOCKED</code></div>').join('')+'</div><div class="info"><div><strong>35분</strong><span class="small">제한 시간</span></div><div><strong>15개</strong><span class="small">보안 구역</span></div><div><strong>2~3명</strong><span class="small">팀 권장</span></div></div></section></div>'+recordPanel();document.getElementById('start').onsubmit=e=>{e.preventDefault();start(document.getElementById('team').value)}}
-function go(i){syncStageClock();stage=i;selected=-1;switches=[0,0,0];route=[0];hintOpen=false;sequence=[];opHistory=[1];pixels=Array(25).fill(0);record={};render();window.scrollTo({top:0,behavior:'instant'})}
-function side(){return '<aside class="side"><div class="sidebox"><h3>복구 진행률 · '+state.solved+'/'+N+'</h3><div class="progress"><span style="width:'+state.solved/N*100+'%"></span></div><div class="nodes">'+missions.map((m,i)=>'<button class="node '+(i===stage?'current ':'')+(i<state.solved?'done':'')+(m.clue&&i<state.solved?' has-evidence':'')+'" data-stage="'+i+'" '+(i>state.solved?'disabled':'')+'><span class="num">'+(i<state.solved?(m.clue?'◆':'✓'):i+1)+'</span><span class="label">'+m.title+'</span></button>').join('')+'<button class="node '+(stage===N?'current':'')+'" data-stage="'+N+'" '+(state.solved<N?'disabled':'')+'><span class="num">◇</span><span class="label">최종 잠금</span></button></div></div><div class="sidebox"><h3>수집한 복구 키</h3><div class="frags">'+keys.map((k,i)=>'<div class="frag"><small>'+(i+1)+'</small>'+(i<state.solved?k:'·')+'</div>').join('')+'</div><p id="gameCounts" class="small">점수 '+points()+' · 힌트 '+state.hints.length+'회 · 추가 '+state.extraHints.length+'회 · 오답 '+state.wrong+'회</p></div></aside>'}
-function render(){syncStageClock();drawTop();if(!state){stopMusic();intro();return}if(state.ended){stopMusic();retainResult();finish();return}stage=Math.min(stage,state.solved);const m=missions[stage];let done=stage<state.solved;
-root.innerHTML='<div class="layout">'+side()+'<section class="panel"><div class="taskhead"><div class="tag">'+(m?'구역 '+String(stage+1).padStart(2,'0')+' · '+m.skill:'최종 잠금')+'</div><h1>'+(m?m.title:'서버 복구 코드')+'</h1><div class="story">'+(m?m.story:'모든 키를 모았다! 마지막 보안 순서에 맞춰 키를 조합하면 서버를 복구할 수 있다.')+'</div></div><div class="puzzle">'+(m?m.html:'<p>아래 <b>최종 암호 힌트 1, 2, 3</b>을 차례로 열어 읽으시오.</p><div class="finalcode">'+[8,11,14].map((i,j)=>'<button type="button" class="final-hint-btn" data-final-hint="'+i+'" aria-expanded="false">최종 암호 힌트 '+(j+1)+'</button>').join('')+'</div><div id="finalHintPanel" aria-live="polite"></div><ol><li>각 힌트에 적힌 구역 이름을 확인한다.</li><li>왼쪽 메뉴에서 해당 구역의 번호를 찾는다.</li><li>아래의 복구 키 보관함에서 그 번호에 해당하는 <b>키 숫자</b>를 찾는다.</li><li>찾은 키 숫자 6개를 힌트의 순서대로 이어 붙인다.</li></ol><p class="small">구역 번호나 문제의 정답이 아닌 복구 키를 입력하세요.</p>')+'</div>'+(done?'<div class="feedback ok">복구 완료 · 키 '+keys[stage]+' 획득<br>'+m.explain+'</div>'+(m.clue?'<div class="evidence"><strong>최종 암호 힌트 획득</strong><p>'+m.clue+'</p></div>':'')+'<div class="answers"><button class="primary" id="next">다음 구역</button></div>':'<form class="answers" id="answerForm">'+((!m||!m.type)?'<input class="input" id="answer" aria-label="정답" autocomplete="off" placeholder="정답 입력" '+(!m?'inputmode="numeric" maxlength="6"':'maxlength="40"')+'>':'')+'<button class="primary" id="submit" type="submit">'+(m?'복구 시도':'서버 잠금 해제')+'</button><button type="button" class="hint" id="hint">힌트 보기</button></form><div id="hintbox"></div><div class="extra-area"><span id="extraCountdown" class="small"></span><button class="hint" type="button" id="extraHint" disabled>🔒 추가 힌트</button></div><div id="extraHintBox"></div><div id="feedback" aria-live="polite"></div>')+'<div class="footer"><span class="small">팀원과 함께 생각하고 답을 입력하세요.</span><button class="quiet danger" id="restart">처음부터</button></div></section></div>';
-const nodes=root.querySelector('.nodes'), active=nodes.querySelector('.current');if(active){nodes.scrollTop=Math.max(0,active.offsetTop-nodes.offsetTop-nodes.clientHeight/2)};root.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>go(+b.dataset.stage));root.querySelectorAll('[data-final-hint]').forEach(b=>b.onclick=()=>{const panel=document.getElementById('finalHintPanel');const wasOpen=b.getAttribute('aria-expanded')==='true';root.querySelectorAll('[data-final-hint]').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-expanded','false')});if(wasOpen){panel.innerHTML='';return}b.classList.add('selected');b.setAttribute('aria-expanded','true');panel.innerHTML='<div class="evidence">'+missions[+b.dataset.finalHint].clue+'</div>'});document.getElementById('restart').onclick=reset;
-if(m?.type==='route'){drawRoute(done);document.getElementById('undo').onclick=()=>{if(!done&&route.length>1){route.pop();drawRoute(done)}};document.getElementById('resetRoute').onclick=()=>{if(!done){route=[0];drawRoute(done)}}}
-if(m?.type==='switch')drawSwitch(done);
-if(m?.type==='choice'){document.getElementById('choices').innerHTML=m.choices.map((c,i)=>'<button type="button" data-choice="'+i+'" '+(done?'disabled':'')+' class="'+((done?+m.answer:selected)===i?'selected':'')+'">'+c+'</button>').join('');root.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{selected=+b.dataset.choice;root.querySelectorAll('[data-choice]').forEach(x=>x.classList.toggle('selected',x===b))})}
-if(m?.type==='sequence')drawSequence(done);
-if(m?.type==='machine')drawMachine(done);
-if(m?.type==='nono')drawNono(done);
-if(m?.type==='record')drawRecord(done);
-if(done){document.getElementById('next').onclick=()=>go(stage+1);return}document.getElementById('hint').onclick=()=>{if(!state.hints.includes(stage)){state.hints.push(stage);save()}document.getElementById('hintbox').innerHTML='<div class="hintbox">'+(m?m.hint:'위의 최종 암호 힌트 1, 2, 3 버튼을 눌러 내용을 확인하세요. 구역 번호 자체가 아니라 그 구역에서 얻은 복구 키 숫자를 입력합니다.')+'</div>';updateCounts()};const extra=document.getElementById('extraHint');extra.onclick=()=>{if(stageTime()<300000&&!state.extraHints.includes(stage))return;if(!state.extraHints.includes(stage)){state.extraHints.push(stage);save()}document.getElementById('extraHintBox').innerHTML='<div class="hintbox"><strong>추가 힌트</strong><p>'+richerHints[stage]+'</p></div>';updateCounts();refreshExtra()};if(state.hints.includes(stage))document.getElementById('hintbox').innerHTML='<div class="hintbox">'+(m?m.hint:'최종 암호 힌트 1, 2, 3의 구역 이름과 키를 확인하세요.')+'</div>';if(state.extraHints.includes(stage))document.getElementById('extraHintBox').innerHTML='<div class="hintbox"><strong>추가 힌트</strong><p>'+richerHints[stage]+'</p></div>';beginStageClock();refreshExtra();document.getElementById('answerForm').onsubmit=e=>{e.preventDefault();check()};
+function podium(container,players,showRest){
+ const key=JSON.stringify(players.map(p=>[p.name,p.score,p.retired,p.you]));
+ if(container.dataset.key===key)return;
+ container.dataset.key=key;
+ const el=(cls,txt)=>{const node=document.createElement('div');node.className=cls;if(txt!==undefined)node.textContent=txt;return node};
+ const winners=el('winners');
+ players.slice(0,3).forEach((p,i)=>{
+  const card=el('winner place'+(i+1)+(p.you?' self':''));
+  card.append(el('medal',['🥇','🥈','🥉'][i]+' '+(i+1)+'위'),el('wname',p.name+(p.you?' (나)':'')),el('wscore',p.score+'점'));winners.append(card)
+ });
+ container.replaceChildren(winners);
+ if(showRest&&players.length>3){
+  const ranks=el('finishRanks');
+  players.slice(3).forEach((p,i)=>{const row=el('finishRow'+(p.you?' self':''));row.append(el('',(i+4)+'위'),el('',p.name+(p.you?' (나)':'')),el('',p.score+'점'));ranks.append(row)});
+  container.append(ranks)
+ }
 }
-function drawSwitch(done){const a=done?[0,1,1]:switches;document.getElementById('switches').innerHTML=a.map((v,i)=>'<button type="button" class="'+(v?'selected':'')+'" data-switch="'+i+'" aria-pressed="'+!!v+'" '+(done?'disabled':'')+'><span>'+['A','B','C'][i]+'</span>'+v+'</button>').join('');root.querySelectorAll('[data-switch]').forEach(b=>b.onclick=()=>{let i=+b.dataset.switch;switches[i]=1-switches[i];drawSwitch(false)})}
-function adjacent(a,b){return Math.abs(Math.floor(a/5)-Math.floor(b/5))+Math.abs(a%5-b%5)===1}
-function drawRoute(done){const p=done?[0,1,2,7,12,13,14,19,24]:route;const last=p[p.length-1];document.getElementById('route').innerHTML=Array.from({length:25},(_,i)=>{const wall=walls.has(i),label=i===0?'S':i===chip?'C':i===end?'E':wall?'×':p.includes(i)?'·':'';return '<button type="button" aria-label="행 '+(Math.floor(i/5)+1)+' 열 '+(i%5+1)+(label?' '+label:'')+'" data-cell="'+i+'" class="cell '+(wall?'wall ':'')+(p.includes(i)?'path ':'')+(i===end?'end ':'')+(i===0?'start':'')+'" '+(done||wall||!adjacent(last,i)?'disabled':'')+'>'+label+'</button>'}).join('');document.getElementById('moves').textContent='이동 '+(p.length-1)+'회 · 칩 '+(p.includes(chip)?'확보':'미확보');root.querySelectorAll('[data-cell]').forEach(b=>b.onclick=()=>{route.push(+b.dataset.cell);drawRoute(false)})}
 
-function drawSequence(done){const a=done?[...'DBFACE']:sequence;document.getElementById('sequence').innerHTML=Array.from({length:6},(_,i)=>'<button class="seq-slot '+(a[i]?'filled':'')+'" data-remove="'+i+'" type="button" '+(done||!a[i]?'disabled':'')+'>'+(a[i]||'·')+'</button>').join('');document.getElementById('sequenceTray').innerHTML=[...'ABCDEF'].map(x=>'<button type="button" data-file="'+x+'" '+(done||a.includes(x)?'disabled':'')+'>'+x+'</button>').join('');root.querySelectorAll('[data-file]').forEach(b=>b.onclick=()=>{sequence.push(b.dataset.file);drawSequence(false)});root.querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{sequence.splice(+b.dataset.remove,1);drawSequence(false)});document.getElementById('resetSequence').disabled=done;document.getElementById('resetSequence').onclick=()=>{sequence=[];drawSequence(false)}}
-function drawMachine(done){const a=done?[1,6,11,16,32,37,74,71]:opHistory;const v=a.at(-1);document.getElementById('machine').innerHTML='<div class="machine-value">'+v+'</div><div class="small">명령 '+(a.length-1)+' / 7</div><div class="machine-history">'+a.map(x=>'<span>'+x+'</span>').join('')+'</div>';root.querySelectorAll('[data-op]').forEach(b=>{const n=b.dataset.op==='add'?v+5:b.dataset.op==='double'?v*2:v-3;b.disabled=done||a.length>=8||n<0||n>100;b.onclick=()=>{opHistory.push(n);drawMachine(false)}});document.getElementById('undoOp').disabled=done||a.length<2;document.getElementById('undoOp').onclick=()=>{opHistory.pop();drawMachine(false)};document.getElementById('resetOp').disabled=done;document.getElementById('resetOp').onclick=()=>{opHistory=[1];drawMachine(false)}}
-function drawNono(done){const a=done?missions[12].answer.split('').map(Number):pixels;const rows=['3','1 1','3','1','3'],cols=['0','3','1 3','3 1','1'];let out='<div></div>'+cols.map(x=>'<div class="nono-clue">'+x.split(' ').join('<br>')+'</div>').join('');for(let r=0;r<5;r++){out+='<div class="nono-clue">'+rows[r]+'</div>';for(let c=0;c<5;c++){let i=r*5+c;out+='<button type="button" aria-label="행 '+(r+1)+' 열 '+(c+1)+'" aria-pressed="'+!!a[i]+'" data-pixel="'+i+'" class="pixel '+(a[i]?'selected':'')+'" '+(done?'disabled':'')+'></button>'}}document.getElementById('nonogram').innerHTML=out;root.querySelectorAll('[data-pixel]').forEach(b=>b.onclick=()=>{const i=+b.dataset.pixel;pixels[i]=1-pixels[i];drawNono(false)});document.getElementById('resetNono').disabled=done;document.getElementById('resetNono').onclick=()=>{pixels=Array(25).fill(0);drawNono(false)}}
-function drawRecord(done){const a=done?{At:'20',Ac:'62',Bt:'00',Bc:'48',Ct:'30',Cc:'35',Dt:'10',Dc:'71'}:record;root.querySelectorAll('[data-record]').forEach(el=>{el.value=a[el.dataset.record]||'';el.disabled=done;el.onchange=()=>{record[el.dataset.record]=el.value}})}
+const audio=(()=>{
+ let ctx,bus,musicBus,loop,beat=0,playing=false;
+ let counting=false,lastSlot=-1;
+ const launchTune=[
+  [41,60,64,67,64],[43,62,67,71,67],[45,64,69,72,76],
+  [41,69,72,76,77],[43,71,74,79,83]
+ ];
+ function countdown(ms){
+  if(!counting){counting=true;playing=false;beat=0;lastSlot=-1;refresh()}
+  if(!music||document.hidden||ctx?.state!=='running')return;
+  const slot=Math.max(0,20-Math.ceil(ms/250));
+  if(slot<=lastSlot||slot>=20)return;
+  const row=launchTune[Math.floor(slot/4)],part=slot%4;
+  if(Math.floor(lastSlot/4)!==Math.floor(slot/4)){
+   note(row[0],0,.88,.063,'sine',musicBus);
+   note(row[0]+7,0,.68,.029,'sine',musicBus);
+  }
+  note(row[part+1],0,.39,part===0?.064:.043,'triangle',musicBus);
+  lastSlot=slot;
+ }
+ let music=true,effects=true;
+ const levels={music:75,effects:75};
+ for(const key of Object.keys(levels)){
+  const input=document.getElementById(key+'Volume'),out=document.getElementById(key+'Level');
+  try{const v=localStorage.getItem('raceLevel-'+key);if(v!==null&&Number.isFinite(+v))levels[key]=Math.max(0,Math.min(100,+v))}catch{}
+  input.value=levels[key];out.textContent=input.value+'%';
+  input.oninput=()=>{levels[key]=Number(input.value);out.textContent=input.value+'%';
+   if(levels[key]>0){if(key==='music')music=true;else effects=true}
+   try{localStorage.setItem('raceLevel-'+key,input.value);localStorage[key==='music'?'raceMusic':'raceEffects']=(key==='music'?music:effects)?'on':'off'}catch{}
+   init();refresh()
+  };
+  input.onchange=()=>{if(key==='effects')fx('click');else if(!playing&&!counting&&music&&ctx&&levels.music){note(69,0,.4,.034*levels.music*.03,'sine',ctx.destination)}};
+  input.addEventListener('pointerup',()=>{const field=document.getElementById('answer');if(playing&&!field.disabled)field.focus({preventScroll:true})})
+ }
+ try{music=localStorage.raceMusic!=='off';effects=localStorage.raceEffects!=='off'}catch{}
+ function init(){
+  if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)();bus=ctx.createGain();musicBus=ctx.createGain();const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-8;limiter.knee.value=6;limiter.ratio.value=10;limiter.attack.value=.003;limiter.release.value=.19;bus.connect(limiter);musicBus.connect(limiter);limiter.connect(ctx.destination)}catch{return}}
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  refresh();
+ }
+ function note(midi,delay,duration,amp,type='sine',dest=bus,end){
+  if(!ctx||ctx.state!=='running')return;
+  const osc=ctx.createOscillator(),vol=ctx.createGain(),t=ctx.currentTime+delay;
+  osc.type=type;osc.frequency.setValueAtTime(440*2**((midi-69)/12),t);
+  if(end)osc.frequency.exponentialRampToValueAtTime(end,t+duration);
+  vol.gain.setValueAtTime(.0001,t);vol.gain.exponentialRampToValueAtTime(amp,t+Math.min(.025,duration/4));vol.gain.exponentialRampToValueAtTime(.0001,t+duration);
+  osc.connect(vol).connect(dest);osc.start(t);osc.stop(t+duration+.03);
+ }
+ function tick(){
+  if(!playing||!music||document.hidden||ctx?.state!=='running')return;
+  const chords=[[45,52,59,60],[41,48,55,57],[48,55,59,64],[43,50,57,59],[38,45,53,60],[41,48,57,60],[45,52,60,64],[43,50,55,62]];
+  const chord=chords[Math.floor(beat/8)%8],i=beat%8;
+  if(!i)chord.forEach((n,j)=>note(n,j*.035,3.35,.034,'sine',musicBus));
+  if(i!==6)note(chord[[1,2,3,2,1,3,2,0][i]]+12,0,.68,.023,'triangle',musicBus);
+  if(beat%4===0)note(chord[0]-12,0,.47,.042,'sine',musicBus);
+  beat++;
+ }
+ function fx(id){
+  if(!effects||!ctx||document.hidden)return;
+  if(id==='hit'){
+   const t=ctx.currentTime,buffer=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*.55),ctx.sampleRate),samples=buffer.getChannelData(0);
+   for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1;
+   const noise=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
+   noise.buffer=buffer;filter.type='lowpass';filter.frequency.setValueAtTime(3600,t);filter.frequency.exponentialRampToValueAtTime(180,t+.47);
+   gain.gain.setValueAtTime(.19,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.54);
+   noise.connect(filter).connect(gain).connect(bus);noise.start(t);
+   note(53,0,.42,.14,'sine',bus,45);note(44,.055,.48,.055,'triangle',bus,37);return
+  }
+  if(id==='boost')return note(48,0,.46,.075,'triangle',bus,1250);
+  const tones={ok:[76,83],fuel:[72,76,79,84],wrong:[53,50],start:[60,67,72],end:[60,64,67,72,79,84],click:[76]}[id]||[];
+  tones.forEach((n,i)=>note(n,i*(id==='end'?.135:.066),id==='end'?.7:.22,.055));
+ }
+ function refresh(){
+  for(const [id,on,title] of [['music',music,'배경음악'],['effects',effects,'효과음']]){
+   const el=document.getElementById(id);el.textContent=title+(on?' 켜짐':' 꺼짐');el.setAttribute('aria-pressed',String(on))
+  }
+  if(!ctx)return;
+  bus.gain.setTargetAtTime(effects?levels.effects*.03:0,ctx.currentTime,.02);
+  const active=playing&&music&&!document.hidden;
+  musicBus.gain.setTargetAtTime((active||(counting&&music&&!document.hidden))?levels.music*.03:0,ctx.currentTime,.05);
+  if(active&&!loop){tick();loop=setInterval(tick,345)}
+  if(!active&&loop){clearInterval(loop);loop=null}
+ }
+ document.getElementById('music').onclick=()=>{music=!music;if(music&&!levels.music){const el=document.getElementById('musicVolume');el.value=75;el.oninput()}init();try{localStorage.raceMusic=music?'on':'off'}catch{}};
+ document.getElementById('effects').onclick=()=>{effects=!effects;if(effects&&!levels.effects){const el=document.getElementById('effectsVolume');el.value=75;el.oninput()}init();fx('click');try{localStorage.raceEffects=effects?'on':'off'}catch{}};
+ for(const event of ['pointerdown','keydown'])document.addEventListener(event,()=>{if(!ctx||ctx.state==='suspended')init()},{capture:true});
+ document.addEventListener('visibilitychange',refresh);refresh();
+ return {fx,countdown,play(v){
+  if(playing===v&&!counting)return;
+  const launch=counting&&v;
+  counting=false;playing=v;refresh();
+  if(launch&&music&&!document.hidden)note(84,0,.86,.061,'sine',musicBus);
+  if(v)fx('start')
+ }};
+})();
 
-function check(){const m=missions[stage];let correct=false,valid=true;let message='잠금 해제 실패. 단서를 다시 확인해 보세요.';if(m?.type==='switch')correct=switches.join('')==='011';else if(m?.type==='route'){correct=route[route.length-1]===end&&route.includes(chip)&&route.length===9;message='아직 조건을 만족하지 않았어요. C를 거쳐 E까지 최소 이동 횟수로 도착해야 합니다.'}else if(m?.type==='sequence'){valid=sequence.length===6;correct=sequence.join('')===m.answer}
-else if(m?.type==='machine'){correct=opHistory.at(-1)===71&&opHistory.length<=8;message='71을 만들어야 하고 명령은 7번 이내여야 합니다. 다른 방법을 찾아보세요.'}
-else if(m?.type==='nono'){correct=pixels.join('')===m.answer;message='행과 열의 묶음 길이를 다시 확인해 보세요.'}
-else if(m?.type==='record'){const values=[...'ABCD'].flatMap(x=>[record[x+'t'],record[x+'c']]);valid=values.every(Boolean);correct=values.join('')===m.answer}
-else if(m?.type==='choice'){valid=selected>=0;correct=String(selected)===m.answer}else{const v=document.getElementById('answer').value.trim().toUpperCase().replace(/\s/g,'');valid=!!v;correct=v===(m?m.answer:finalAnswer)}
-const f=document.getElementById('feedback');if(!valid){f.innerHTML='<div class="feedback bad">정답을 입력하거나 선택해 주세요.</div>';return}if(!correct){state.wrong++;save();f.innerHTML='<div class="feedback bad">'+message+'</div>';updateCounts();return}
-syncStageClock();if(stage===N){state.ended=Date.now();successSound(true);save();render();return}successSound();state.solved=Math.max(state.solved,stage+1);save();render();document.querySelector('.feedback.ok')?.scrollIntoView({block:'nearest',behavior:'instant'})
+// Draw the original sprites once at high resolution, then reuse them at every size.
+function sprite(kind){
+ const canvas=document.createElement('canvas');canvas.width=600;canvas.height=440;
+ const c=canvas.getContext('2d');c.scale(2,2);c.lineCap='round';c.lineJoin='round';
+ const ink='#25234c';
+ function fill(f,w=0,stroke=ink){if(f){c.fillStyle=f;c.fill()}if(w){c.lineWidth=w;c.strokeStyle=stroke;c.stroke()}}
+ function oval(x,y,a,b,f,w=0,rot=0,stroke=ink){c.beginPath();c.ellipse(x,y,a,b,rot,0,Math.PI*2);fill(f,w,stroke)}
+ function path(d,f,w=0,stroke=ink){let p=new Path2D(d);if(f){c.fillStyle=f;c.fill(p)}if(w){c.strokeStyle=stroke;c.lineWidth=w;c.stroke(p)}}
+ function grad(y,h,...colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
+ function face(x,y,z){
+  c.save();c.translate(x,y);c.scale(z,z);
+  for(const a of [-1,1]){oval(a*32,9,10,5,'#ff90af');oval(a*22,0,5.5,8,ink);oval(a*22-1,-3,2.1,2.4,'white')}
+  path('M-8 6 Q-4 13 0 7 Q4 13 8 6',null,3.3);c.restore()
+ }
+ if(kind==='ascent'){
+  canvas.width=400;canvas.height=520;c.scale(2,2);c.lineJoin='round';c.lineCap='round';
+  path('M69 186 Q65 222 100 257 Q136 222 131 186Z',grad(186,70,'#fffda1','#ffaa34','#ff577e'),4);
+  path('M85 194 Q80 217 100 239 Q120 216 115 194Z','#fffbd3');
+  path('M67 119 Q10 147 16 215 L66 188Z M133 119 Q190 147 184 215 L134 188Z','#ff667f',6);
+  path('M60 169 L62 203 Q100 214 138 203 L140 169Z','#647bb3',6);
+  path('M100 5 Q14 62 53 183 Q100 199 147 183 Q186 62 100 5Z',grad(20,175,'#ffffff','#e6f7ff','#9db9ea'),6);
+  path('M100 5 Q75 21 58 55 Q100 42 142 55 Q125 21 100 5Z','#ff6a85',5);
+  oval(100,111,53,54,'#5061a1',5);oval(100,111,46,47,grad(62,95,'#e6ffff','#70dcfa','#4287d2'),4);
+  path('M65 119 L68 86 Q69 78 86 94 Q100 90 114 94 Q131 78 132 86 L135 119 Q134 144 100 144 Q66 144 65 119Z','#fff5e3',3);
+  path('M73 97 L73 91 L81 97Z M119 97 L127 91 L127 97Z','#ff91a6');
+  face(100,116,.72);path('M70 80 Q82 69 100 69',null,5,'white');
+  oval(100,176,7,6,'#6ff6ff',3);
+ }else if(kind==='ship'){
+  path('M97 120 Q54 98 7 137 Q31 135 38 145 L21 158 Q63 172 98 149Z','#ff9866',5);
+  path('M93 133 Q69 118 39 139 Q56 140 48 150 Q74 153 91 143Z','#fff9a4');
+  path('M104 123 Q52 117 55 76 Q91 74 123 103Z','#ff7e99',5);
+  oval(166,102,77,78,grad(22,125,'#ecffff','#7de4ff','#4784cc'),6);
+  path('M108 74 Q116 51 144 41',null,8,'#fff');
+  path('M122 114 Q116 94 126 80 L125 54 Q126 46 150 66 Q167 60 185 65 Q207 45 210 54 L212 82 Q225 100 214 121Z','#fff4df',4);
+  path('M132 74 L131 60 L144 70Z M191 71 L204 60 L205 76Z','#ffabb5');
+  face(172,91,.89);
+  path('M90 105 Q164 133 238 99 Q267 92 289 124 Q248 178 161 175 Q107 174 79 148 Q70 130 90 105Z',grad(110,68,'#ffffff','#e2ecff','#91a4df'),6);
+  path('M238 99 Q272 91 289 124 Q278 141 245 155 Q257 122 238 99Z','#ff7b92',4);
+  path('M147 145 Q128 192 69 195 Q82 163 113 146Z','#ff829d',5);
+  oval(188,144,15,14,'#60d4ef',4);oval(184,140,5,4,'white');
+  path('M85 110 L77 148',null,10,'#7cebea');
+ }else{
+  const fuel=kind==='fuel';
+  c.save();c.translate(150,109);c.rotate(-.26);
+  oval(0,0,134,32,null,23,0,ink);oval(0,0,134,32,null,15,0,fuel?'#fdf1ad':'#ffd6a3');c.restore();
+  oval(150,109,89,89,fuel?grad(18,180,'#fdfdb2','#a8ed92','#45bcac'):grad(18,180,'#f9d2ff','#c3a2fc','#8172da'),5);
+  oval(112,54,25,9,'#ffffff99',0,-.57);oval(86,79,6,6,'#ffffff99');oval(182,53,13,8,'#ffffff40',0,.35);
+  oval(199,71,6,5,'#ffffff40');face(146,100,1.44);
+  c.save();c.translate(150,109);c.rotate(-.26);
+  for(const [w,col] of [[23,ink],[15,fuel?'#fff6a9':'#ffd29e'],[4,'#fff6e0']]){c.beginPath();c.ellipse(0,0,134,43,0,0,Math.PI);fill(null,w,col)}c.restore();
+  path('M249 38 L254 53 L269 58 L254 63 L249 78 L244 63 L229 58 L244 53Z','#fff6ad',3);
+  path('M53 155 L57 166 L68 170 L57 174 L53 185 L49 174 L38 170 L49 166Z','#fff',2);
+ }
+ document.documentElement.style.setProperty('--'+kind,'url('+canvas.toDataURL()+')')
 }
-function resultMessage(){return 'ZERO HOUR | '+state.team+' | 탈출 성공 | '+points().toLocaleString()+'점 | '+fmt(elapsed())+' | 기본 힌트 '+state.hints.length+'회 | 추가 힌트 '+state.extraHints.length+'회 | 오답 '+state.wrong+'회'}
-function resultImage(){return new Promise((resolve,reject)=>{try{const c=document.createElement('canvas');c.width=1200;c.height=800;const x=c.getContext('2d');x.fillStyle='#091221';x.fillRect(0,0,1200,800);x.strokeStyle='#43e1c1';x.lineWidth=3;x.strokeRect(35,35,1130,730);x.textAlign='center';x.fillStyle='#65f4df';x.font='bold 36px sans-serif';x.fillText('ZERO HOUR · 탈출 인증서',600,122);x.fillStyle='#eff6ff';x.font='bold 64px sans-serif';x.fillText('서버 복구 성공!',600,212);x.font='bold 37px sans-serif';x.fillText(state.team+' 팀',600,280,1000);x.fillStyle='#65f4df';x.font='bold 95px sans-serif';x.fillText(points().toLocaleString()+'점',600,405);const stats=[['소요 시간',fmt(elapsed())],['기본 힌트',state.hints.length+'회'],['추가 힌트',state.extraHints.length+'회'],['오답',state.wrong+'회']];stats.forEach((r,i)=>{const X=180+i*280;x.fillStyle='#16283b';x.fillRect(X-120,470,240,130);x.fillStyle='#a8c0d8';x.font='26px sans-serif';x.fillText(r[0],X,512);x.fillStyle='#f0f8ff';x.font='bold 38px sans-serif';x.fillText(r[1],X,566)});x.fillStyle='#bacbdd';x.font='25px sans-serif';x.fillText(new Date(state.ended).toLocaleString('ko-KR'),600,660);x.font='22px sans-serif';x.fillText('15개 보안 구역 + 최종 암호 완료',600,704);c.toBlob(b=>b?resolve(b):reject(Error('image')),'image/png')}catch(e){reject(e)}})}
-function downloadBlob(blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='zero-hour-result.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
-function finish(){root.innerHTML='<div class="panel finish"><span class="success">✓</span><div class="eyebrow" style="margin:20px 0">SYSTEM RESTORED</div><h1>탈출 성공!</h1><p>'+esc(state.team)+' 팀이 모든 보안 구역을 통과하고 서버를 복구했습니다.</p><div class="final-score"><span>최종 점수</span><strong>'+points().toLocaleString()+'점</strong></div><div class="info finish-stats"><div><strong>'+fmt(elapsed())+'</strong><span class="small">소요 시간</span></div><div><strong>'+state.hints.length+'회</strong><span class="small">기본 힌트</span></div><div><strong>'+state.extraHints.length+'회</strong><span class="small">추가 힌트</span></div><div><strong>'+state.wrong+'회</strong><span class="small">오답 시도</span></div></div><p class="small">점수는 이 브라우저에 저장됩니다. 결과 이미지를 저장하거나 공유해 선생님께 제출하세요.</p><div class="share-actions"><button class="primary" id="shareResult">결과 화면 공유</button><button id="imageResult">이미지 저장</button><button id="copy">결과 복사</button><button class="quiet" id="restart">새 게임</button></div><div id="shareStatus" class="small" aria-live="polite"></div><div class="review"><details><summary>문제 풀이 복습</summary>'+missions.map((m,i)=>'<p><b>'+(i+1)+'. '+m.title+'</b><br>'+m.explain+'</p>').join('')+'</details></div></div>'+recordPanel();document.getElementById('restart').onclick=reset;const status=document.getElementById('shareStatus');document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(resultMessage());status.textContent='결과 복사 완료!'}catch{status.textContent=resultMessage()}};document.getElementById('imageResult').onclick=async()=>{try{downloadBlob(await resultImage());status.textContent='결과 이미지 저장을 요청했어요.'}catch{status.textContent='이미지 생성 실패 · 결과 복사를 이용하세요.'}};document.getElementById('shareResult').onclick=async()=>{try{const blob=await resultImage(),file=new File([blob],'zero-hour-result.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'ZERO HOUR 탈출 결과'});status.textContent='결과 공유 완료'}else{downloadBlob(blob);status.textContent='이 브라우저는 직접 공유를 지원하지 않아 이미지를 저장했어요. 클래스룸이나 메시지에 첨부하세요.'}}catch(e){if(e.name!=='AbortError')status.textContent='직접 공유할 수 없어요. 이미지 저장 버튼을 눌러 주세요.'}}}
-if(state)stage=Math.min(state.solved,N);render();
+['ship','planet','fuel','ascent'].forEach(sprite);
+
+
+const $=id=>document.getElementById(id),show=(id,v)=>$(id).classList.toggle('hide',!v);
+const names=['Ⅰ. 컴퓨팅 시스템','Ⅱ. 데이터','Ⅲ. 알고리즘과 프로그래밍','Ⅳ. 인공지능','Ⅴ. 디지털 문화'];
+
+let lang='ko';
+const selectedUnits=()=>Array.from(document.querySelectorAll('#choices input:checked'),el=>Number(el.value));
+function summary(r){return (r.lang==='en'?'영타':'한타')+' · '+(r.units.length===5?'전체 단원':r.units.length===1?names[r.units[0]]:r.units.map(i=>i+1).join('·')+'단원')}
+function duration(r){return Math.floor(r.seconds/60)+'분'+(r.seconds%60?' '+r.seconds%60+'초':'')}
+function checkUnits(){const n=selectedUnits().length;$('chosen').textContent=n===5?'전체 단원 선택됨':n?n+'개 단원 선택됨':'단원을 하나 이상 선택하세요.';$('allUnits').textContent=n===5?'전체 해제':'전체 선택'}
+names.forEach((name,i)=>{const label=document.createElement('label'),box=document.createElement('input');box.type='checkbox';box.checked=true;box.value=i;box.onchange=checkUnits;label.append(box,name);$('choices').append(label)});
+$('allUnits').onclick=()=>{const on=selectedUnits().length!==5;document.querySelectorAll('#choices input').forEach(x=>x.checked=on);checkUnits()};checkUnits();
+function pickLang(v){lang=v;for(const id of ['ko','en'])$(id).setAttribute('aria-pressed',String(id===v))}
+$('en').onclick=()=>pickLang('en');$('ko').onclick=()=>pickLang('ko');
+const onlineURL='https://info-typing-lab-2026.opalatlas64.chatgpt.site/';
+const query=new URLSearchParams(location.search);
+pickLang(query.get('lang')==='en'?'en':'ko');
+$('online').onclick=()=>{
+ const url=new URL(onlineURL);url.searchParams.set('lang',lang);
+ if(/^[A-Z0-9]{6}$/i.test(query.get('room')||''))url.searchParams.set('room',query.get('room'));
+ location.assign(url.href)
+};
+let state=null,offset=0,lastStep=-99,lastMiss=null,composing=false,ended=false;
+const UNITS=[
+ [
+  "컴퓨팅 시스템",
+  [
+   [
+    "컴퓨팅 시스템",
+    "하드웨어와 소프트웨어가 함께 데이터를 처리하는 시스템",
+    "computing system"
+   ],
+   [
+    "하드웨어",
+    "컴퓨터를 구성하는 물리적인 장치",
+    "hardware"
+   ],
+   [
+    "소프트웨어",
+    "컴퓨터가 수행할 명령과 프로그램",
+    "software"
+   ],
+   [
+    "중앙 처리 장치",
+    "명령을 해석하고 연산을 수행하는 장치",
+    "central processing unit"
+   ],
+   [
+    "주기억 장치",
+    "실행 중인 프로그램과 데이터를 저장하는 장치",
+    "main memory"
+   ],
+   [
+    "보조 기억 장치",
+    "전원이 꺼져도 데이터를 보관하는 장치",
+    "secondary storage"
+   ],
+   [
+    "입력 장치",
+    "컴퓨터에 데이터를 전달하는 장치",
+    "input device"
+   ],
+   [
+    "출력 장치",
+    "처리 결과를 밖으로 전달하는 장치",
+    "output device"
+   ],
+   [
+    "운영체제",
+    "컴퓨터 자원을 관리하는 시스템 소프트웨어",
+    "operating system"
+   ],
+   [
+    "응용 소프트웨어",
+    "특정 목적의 작업을 수행하는 프로그램",
+    "application software"
+   ],
+   [
+    "피지컬 컴퓨팅",
+    "센서와 컴퓨팅 장치를 이용해 현실 세계와 상호작용하는 기술",
+    "physical computing"
+   ],
+   [
+    "센서",
+    "빛이나 온도 등 주변 환경을 감지하는 장치",
+    "sensor"
+   ],
+   [
+    "액추에이터",
+    "명령에 따라 움직임이나 소리 등을 만들어 내는 장치",
+    "actuator"
+   ],
+   [
+    "버저",
+    "전기 신호를 소리로 바꾸는 부품",
+    "buzzer"
+   ],
+   [
+    "발광 다이오드",
+    "전류가 흐를 때 빛을 내는 부품",
+    "light emitting diode"
+   ],
+   [
+    "와이파이",
+    "무선 통신으로 네트워크에 접속하는 기술",
+    "Wi-Fi"
+   ],
+   [
+    "블루투스",
+    "가까운 거리에서 기기 간 데이터를 주고받는 기술",
+    "Bluetooth"
+   ],
+   [
+    "공유기",
+    "여러 기기가 네트워크를 공유하도록 연결하는 장치",
+    "router"
+   ],
+   [
+    "영상 처리 장치",
+    "영상과 그래픽 관련 연산을 수행하는 장치",
+    "graphics processing unit"
+   ],
+   [
+    "마이크로컨트롤러",
+    "작은 컴퓨터처럼 장치를 제어하는 반도체",
+    "microcontroller"
+   ]
+  ]
+ ],
+ [
+  "데이터",
+  [
+   [
+    "디지털 데이터",
+    "컴퓨터가 처리할 수 있도록 이산적인 값으로 표현한 데이터",
+    "digital data"
+   ],
+   [
+    "비트",
+    "0 또는 1로 나타내는 기본 정보 단위",
+    "bit"
+   ],
+   [
+    "바이트",
+    "8개의 비트로 이루어진 단위",
+    "byte"
+   ],
+   [
+    "이진수",
+    "0과 1만 사용하는 수 표현 방식",
+    "binary number"
+   ],
+   [
+    "문자 인코딩",
+    "문자를 컴퓨터가 처리할 수 있는 코드로 변환하는 방식",
+    "character encoding"
+   ],
+   [
+    "유니코드",
+    "여러 언어의 문자를 통일된 체계로 표현하는 표준",
+    "Unicode"
+   ],
+   [
+    "비트맵",
+    "픽셀의 모음으로 이미지를 표현하는 방식",
+    "bitmap"
+   ],
+   [
+    "픽셀",
+    "디지털 영상이나 이미지의 작은 구성 요소",
+    "pixel"
+   ],
+   [
+    "데이터 수집",
+    "문제 해결에 필요한 자료를 모으는 과정",
+    "data collection"
+   ],
+   [
+    "데이터 분류",
+    "공통적인 특성에 따라 자료를 나누는 과정",
+    "data classification"
+   ],
+   [
+    "데이터 정리",
+    "자료를 사용하기 편하도록 정돈하는 과정",
+    "data cleaning"
+   ],
+   [
+    "데이터 공유",
+    "필요한 자료를 다른 사람과 함께 사용하는 것",
+    "data sharing"
+   ],
+   [
+    "데이터 구조화",
+    "자료를 체계적으로 조직하는 과정",
+    "data structuring"
+   ],
+   [
+    "목록",
+    "항목을 나열한 자료 표현 방법",
+    "list"
+   ],
+   [
+    "표",
+    "행과 열을 이용해 데이터를 나타내는 방법",
+    "table"
+   ],
+   [
+    "다이어그램",
+    "관계나 구조를 그림으로 표현하는 방법",
+    "diagram"
+   ],
+   [
+    "데이터 분석",
+    "데이터에서 의미 있는 정보를 찾아내는 과정",
+    "data analysis"
+   ],
+   [
+    "상관관계",
+    "두 변수의 변화 사이에 나타나는 관련성",
+    "correlation"
+   ],
+   [
+    "공공데이터포털",
+    "공공기관의 데이터를 제공하는 서비스",
+    "open data portal"
+   ],
+   [
+    "설문 조사",
+    "질문에 대한 응답을 모아 자료를 얻는 방법",
+    "survey"
+   ]
+  ]
+ ],
+ [
+  "알고리즘과 프로그래밍",
+  [
+   [
+    "문제 분석",
+    "해결해야 할 상황과 조건을 파악하는 과정",
+    "problem analysis"
+   ],
+   [
+    "목표 상태",
+    "문제 해결 후 도달하려는 상태",
+    "goal state"
+   ],
+   [
+    "문제 분해",
+    "복잡한 문제를 작은 문제로 나누는 방법",
+    "problem decomposition"
+   ],
+   [
+    "추상화",
+    "문제에서 중요한 요소를 뽑아내는 과정",
+    "abstraction"
+   ],
+   [
+    "알고리즘",
+    "문제를 해결하기 위한 명확한 절차",
+    "algorithm"
+   ],
+   [
+    "순차 구조",
+    "명령을 정해진 순서대로 수행하는 구조",
+    "sequence"
+   ],
+   [
+    "선택 구조",
+    "조건에 따라 실행할 명령을 결정하는 구조",
+    "selection"
+   ],
+   [
+    "반복 구조",
+    "정해진 명령을 여러 번 수행하는 구조",
+    "iteration"
+   ],
+   [
+    "완전 탐색법",
+    "가능한 경우를 빠짐없이 조사하는 방법",
+    "exhaustive search"
+   ],
+   [
+    "분할 정복법",
+    "문제를 나누어 해결한 뒤 결과를 결합하는 방법",
+    "divide and conquer"
+   ],
+   [
+    "변수",
+    "프로그램에서 값을 저장하고 참조하는 이름",
+    "variable"
+   ],
+   [
+    "배열",
+    "같은 종류의 자료를 순서대로 저장하는 구조",
+    "array"
+   ],
+   [
+    "리스트",
+    "여러 값을 순서대로 모아 관리하는 자료 구조",
+    "list"
+   ],
+   [
+    "산술 연산자",
+    "덧셈이나 곱셈 등 계산에 사용하는 기호",
+    "arithmetic operator"
+   ],
+   [
+    "비교 연산자",
+    "두 값을 비교하는 연산에 사용하는 기호",
+    "comparison operator"
+   ],
+   [
+    "논리 연산자",
+    "참과 거짓을 이용해 조건을 결합하는 연산자",
+    "logical operator"
+   ],
+   [
+    "조건문",
+    "조건에 따라 다른 명령을 실행하는 문장",
+    "conditional statement"
+   ],
+   [
+    "반복문",
+    "명령을 반복 실행하는 문장",
+    "loop"
+   ],
+   [
+    "중첩 제어 구조",
+    "제어 구조 안에 다른 제어 구조가 들어간 형태",
+    "nested control structure"
+   ],
+   [
+    "함수",
+    "여러 명령을 묶어 이름으로 호출할 수 있게 만든 것",
+    "function"
+   ],
+   [
+    "내장 함수",
+    "프로그래밍 환경이 기본으로 제공하는 함수",
+    "built-in function"
+   ],
+   [
+    "사용자 정의 함수",
+    "사용자가 목적에 맞게 직접 만든 함수",
+    "user-defined function"
+   ],
+   [
+    "디버깅",
+    "프로그램의 오류를 찾아 수정하는 과정",
+    "debugging"
+   ],
+   [
+    "모듈화",
+    "프로그램을 기능별로 나누어 구성하는 방법",
+    "modularization"
+   ],
+   [
+    "최적화",
+    "자원 사용이나 실행 성능을 개선하는 과정",
+    "optimization"
+   ]
+  ]
+ ],
+ [
+  "인공지능",
+  [
+   [
+    "인공지능",
+    "인간의 지적 활동을 컴퓨터로 구현하는 기술",
+    "artificial intelligence"
+   ],
+   [
+    "인공지능 시스템",
+    "데이터를 이용해 인식하거나 판단하고 문제를 해결하는 시스템",
+    "AI system"
+   ],
+   [
+    "추론",
+    "주어진 정보로부터 새로운 결론을 도출하는 과정",
+    "inference"
+   ],
+   [
+    "기계학습",
+    "데이터에서 패턴을 학습하도록 하는 기술",
+    "machine learning"
+   ],
+   [
+    "지도학습",
+    "정답이 표시된 데이터를 이용해 학습하는 방식",
+    "supervised learning"
+   ],
+   [
+    "비지도학습",
+    "정답 표시 없이 데이터의 특징을 찾는 방식",
+    "unsupervised learning"
+   ],
+   [
+    "강화 학습",
+    "행동에 따른 보상을 통해 학습하는 방식",
+    "reinforcement learning"
+   ],
+   [
+    "군집화",
+    "비슷한 특징의 데이터를 묶는 방법",
+    "clustering"
+   ],
+   [
+    "학습 데이터",
+    "모델이 패턴을 학습하는 데 사용하는 자료",
+    "training data"
+   ],
+   [
+    "모델",
+    "학습한 패턴을 바탕으로 예측이나 판단을 수행하는 구조",
+    "model"
+   ],
+   [
+    "비정형 데이터",
+    "정해진 표 형식으로 나타내기 어려운 자료",
+    "unstructured data"
+   ],
+   [
+    "이미지 분류",
+    "이미지를 정해진 범주로 구분하는 작업",
+    "image classification"
+   ],
+   [
+    "음성 인식",
+    "사람의 음성을 인식하고 처리하는 기술",
+    "speech recognition"
+   ],
+   [
+    "생성형 인공지능",
+    "글이나 이미지 등 새로운 콘텐츠를 생성하는 인공지능",
+    "generative AI"
+   ],
+   [
+    "데이터 편향성",
+    "데이터가 특정 특성에 치우쳐 있는 현상",
+    "data bias"
+   ],
+   [
+    "설명 가능성",
+    "인공지능이 판단한 근거를 이해할 수 있는 성질",
+    "explainability"
+   ],
+   [
+    "공정성",
+    "불합리한 차별이 없도록 하는 원칙",
+    "fairness"
+   ],
+   [
+    "인공신경망",
+    "신경세포의 연결에서 착안한 계산 모델",
+    "neural network"
+   ],
+   [
+    "딥러닝",
+    "여러 층의 신경망을 활용하는 기계학습 방법",
+    "deep learning"
+   ],
+   [
+    "빅데이터",
+    "규모가 크고 다양한 형태의 데이터",
+    "big data"
+   ]
+  ]
+ ],
+ [
+  "디지털 문화",
+  [
+   [
+    "디지털 사회",
+    "디지털 기술이 일상과 사회 활동에 깊게 활용되는 사회",
+    "digital society"
+   ],
+   [
+    "디지털 전환",
+    "디지털 기술을 통해 업무와 생활 방식을 변화시키는 과정",
+    "digital transformation"
+   ],
+   [
+    "가상 현실",
+    "컴퓨터로 만들어 낸 가상 환경을 체험하는 기술",
+    "virtual reality"
+   ],
+   [
+    "증강 현실",
+    "현실에 디지털 정보를 겹쳐 보여 주는 기술",
+    "augmented reality"
+   ],
+   [
+    "사물 인터넷",
+    "사물이 네트워크로 연결되어 정보를 주고받는 기술",
+    "internet of things"
+   ],
+   [
+    "블록체인",
+    "기록을 연결하고 분산하여 관리하는 기술",
+    "blockchain"
+   ],
+   [
+    "메타버스",
+    "디지털 공간에서 다양한 활동을 하는 환경",
+    "metaverse"
+   ],
+   [
+    "디지털 윤리",
+    "디지털 기술을 올바르게 사용하는 데 필요한 가치와 규범",
+    "digital ethics"
+   ],
+   [
+    "네티켓",
+    "인터넷에서 지켜야 할 예절",
+    "netiquette"
+   ],
+   [
+    "모티켓",
+    "모바일 기기를 사용할 때 지켜야 할 예절",
+    "mobile etiquette"
+   ],
+   [
+    "사이버 폭력",
+    "디지털 공간에서 타인에게 피해를 주는 행위",
+    "cyber violence"
+   ],
+   [
+    "사이버 불링",
+    "온라인에서 반복적으로 타인을 괴롭히는 행위",
+    "cyberbullying"
+   ],
+   [
+    "개인 정보",
+    "개인을 알아볼 수 있는 정보",
+    "personal information"
+   ],
+   [
+    "개인 정보 보호",
+    "개인 정보의 유출이나 부당한 이용을 막는 것",
+    "privacy protection"
+   ],
+   [
+    "저작권",
+    "창작물에 대해 저작자가 가지는 권리",
+    "copyright"
+   ],
+   [
+    "저작물",
+    "사람의 생각이나 감정을 창작적으로 표현한 결과",
+    "creative work"
+   ],
+   [
+    "저작자",
+    "저작물을 창작한 사람",
+    "author"
+   ],
+   [
+    "출처 표시",
+    "자료를 가져온 곳을 밝히는 행위",
+    "attribution"
+   ],
+   [
+    "디지털 디톡스",
+    "디지털 기기 사용을 잠시 줄이거나 멈추는 활동",
+    "digital detox"
+   ],
+   [
+    "정보 보호",
+    "정보의 유출이나 훼손을 방지하는 활동",
+    "information protection"
+   ]
+  ]
+ ]
+];
+
+const WAVE=9000;
+const fuelWords=["연료","부스터","충전","추진력","에너지","가속","연료통","추진"];
+const normalize=s=>String(s||"").normalize("NFC").trim().replace(/\s+/g," ");
+const isFuel=n=>n%4===3;
+// Preserve old single-unit rooms. New rooms store five selection bits and one language bit.
+function config(r){
+ const mask=r.unit>=64?r.unit&31:r.unit===-1?31:1<<r.unit;
+ return {units:[0,1,2,3,4].filter(i=>mask&(1<<i)),lang:r.unit>=96?'en':'ko',seconds:r.rounds>=600?r.rounds:r.rounds*9};
+}
+function nextPrompt(room,w){
+ if(w<0)return null;
+ const {units,lang}=config(room),english=lang==='en';
+ if(isFuel(w)){
+  const i=(room.seed+Math.floor(w/4))%8;
+  return {word:english?['fuel','boost','charge','thrust','energy','speed','tank','power'][i]:fuelWords[i],hint:'연료를 모아 부스터를 사용하세요!',fuel:true};
+ }
+ const pool=units.flatMap(i=>UNITS[i][1]);
+ const k=Math.floor(w/4)*3+w%4;
+ let seed=(room.seed+Math.floor(k/pool.length)*7919)>>>0;
+ for(let i=pool.length-1;i>0;i--){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const j=seed%(i+1);[pool[i],pool[j]]=[pool[j],pool[i]]}
+ const [ko,hint,en]=pool[k%pool.length];
+ return {word:english?en:ko,hint:english?ko+' · '+hint:hint,fuel:false};
+}
+const endAt=r=>r.stopped_at||(r.start?r.start+config(r).seconds*1000:0);
+const statusAt=(r,now)=>!r.start?'waiting':now<r.start?'countdown':now>=endAt(r)?'finished':'racing';
+function project(r,p,now){
+ if(!r.start||now<r.start)return {...p,due:p.due||0};
+ const deadline=p.due||r.start+WAVE,until=Math.min(now,endAt(r),p.retired_at||Infinity);
+ if(deadline>until)return {...p,due:deadline};
+ const skipped=Math.floor((until-deadline)/WAVE)+1;
+ let missed=0;
+ for(let i=1;i<=skipped;i++)if(!isFuel(p.last_wave+i))missed++;
+ return {...p,score:Math.max(0,p.score-5*missed),missed:p.missed+missed,last_wave:p.last_wave+skipped,due:deadline+skipped*WAVE};
+}
+
+let room,pilot;
+function robots(elapsed){
+ return ['루나','코코','모모','별이'].map((name,i)=>{
+  const cleared=Math.floor(elapsed/[3600,4600,5700,7000][i]);
+  return {name,score:cleared*8+Math.floor(cleared/4)*8,cleared,missed:0}
+ })
+}
+function api(action,extra={}){
+ if(!room||ended)return;
+ const now=Date.now();
+ if(action==='finish')room.stopped_at=now;
+ pilot=project(room,pilot,now);
+ const status=statusAt(room,now),bots=robots(Math.max(0,Math.min(now,endAt(room))-room.start));
+ let message='';
+ if(status==='racing'&&action==='answer'&&extra.step===pilot.last_wave+1){
+  const t=nextPrompt(room,extra.step);
+  if(normalize(extra.answer).toLowerCase()!==t.word.toLowerCase())message='철자가 달라요. 다시 입력하세요!';
+  else{
+   if(t.fuel){pilot.fuel=Math.min(3,pilot.fuel+1);message='연료 획득! 부스터를 사용하세요.'}
+   else{const bonus=pilot.due-now>5500?10:8;pilot.score+=bonus;pilot.cleared++;message='행성 회피 성공! +'+bonus+'점'}
+   pilot.last_wave++;pilot.due=now+WAVE;
+  }
+ }
+ if(action==='boost'&&status==='racing'&&pilot.fuel>0&&now-pilot.boost_at>500){
+  const bonus=bots[0].score-pilot.score>=15?25:16;
+  pilot.score+=bonus;pilot.fuel--;pilot.boost_at=now;message='부스터 발동! +'+bonus+'점!'
+ }
+ const players=[pilot,...bots].sort((a,b)=>b.score-a.score||b.cleared-a.cleared||a.name.localeCompare(b.name,'ko'));
+ const step=pilot.last_wave+1;
+ state={...config(room),start:room.start,end:endAt(room),early:!!room.stopped_at,status,players,you:pilot,step,due:pilot.due,target:status==='racing'?nextPrompt(room,step):null,message};
+ render()
+}
+$('enter').onclick=()=>{
+ const units=selectedUnits();
+ if(!units.length){$('homeError').textContent='단원을 하나 이상 선택하세요.';return}
+ room={unit:64+(lang==='en'?32:0)+units.reduce((v,i)=>v|(1<<i),0),rounds:Number($('rounds').value),start:Date.now()+5000,seed:Math.floor(Math.random()*1e8)};
+ pilot={name:'조종사',you:true,score:0,cleared:0,missed:0,last_wave:-1,due:0,fuel:0,boost_at:0};
+ api('sync')
+};
+$('leaveGame').onclick=()=>{if(confirm('연습을 끝내고 결과를 볼까요?'))api('finish')};
+$('homeAgain').onclick=()=>location.reload();
+let finishedSound=false;
+function results(s){
+ const final=s.status==='finished';
+ ended=final;audio.play(false);
+ if(!finishedSound){audio.fx('end');finishedSound=true}
+ show('game',false);show('lobby',false);show('finishPanel',true);show('stopWatching',s.host&&!final);
+ $('finishTitle').textContent=final?(s.early?'조기 종료 · 최종 순위':'경주 종료 · 최종 순위'):'개인 종료 · 실시간 순위';
+ $('personal').textContent='내 순위 '+(s.players.findIndex(p=>p.you)+1)+'위 / '+s.players.length+'명 · '+s.you.score+'점 · 회피 '+s.you.cleared+'회 · 충돌 '+s.you.missed+'회';
+ $('finishNote').textContent=final?'점수가 같으면 회피 횟수, 닉네임 순으로 표시해요.':'내 점수는 확정됐어요. 경주가 끝나면 최종 순위가 표시됩니다.';
+ $('finishError').textContent='';podium($('places'),s.players,true);
+}
+function feedback(text,type=''){$('feedback').textContent=text;$('feedback').className='feedback '+type}
+function explode(){
+ const fx=document.createElement('div');fx.className='burst';fx.setAttribute('aria-hidden','true');
+ for(let i=0;i<14;i++){const spark=document.createElement('i');spark.style.setProperty('--a',(360*i/14)+'deg');spark.style.setProperty('--r',(68+Math.random()*42)+'px');fx.append(spark)}
+ $('rocket').parentElement.append(fx);setTimeout(()=>fx.remove(),680)
+}
+let flashTimer;
+function flash(kind){
+ clearTimeout(flashTimer);
+ const rocket=$('rocket');
+ rocket.classList.remove('hit','boost');rocket.classList.add(kind);
+ flashTimer=setTimeout(()=>rocket.classList.remove(kind),kind==='hit'?720:500);
+ if(kind==='hit'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelector('.mine .ship')?.animate([{translate:'0'},{translate:'-11px',offset:.24},{translate:'0'}],{duration:580,easing:'ease-out'})
+ }
+}
+function reward(message){
+ const points=message.match(/\+\d+점/)?.[0];
+ if(!points&&!message.includes('획득'))return;
+ const badge=document.createElement('b');
+ badge.className='gain'+(message.includes('발동')?' turbo':'');
+ badge.textContent=points||'⚡ 연료';
+ badge.setAttribute('aria-hidden','true');
+ $('rocket').parentElement.querySelector('.gain')?.remove();
+ $('rocket').parentElement.append(badge);
+ setTimeout(()=>badge.remove(),1050);
+}
+function drawBoard(s){
+ const board=$('leaderboard'),top=s.players.slice(0,5);
+ const lead=top[0]?.score||0,base=Math.max(0,Math.min(lead-55,(top.at(-1)?.score||0)-6));
+ const span=Math.max(55,lead-base);
+ const previous=new Map([...board.children].map(row=>[row.dataset.key,row]));
+ for(let i=0;i<5;i++){
+  const p=top[i],key=p?'pilot:'+p.name:'empty:'+i;
+  let row=previous.get(key);previous.delete(key);
+  if(!row){
+   row=document.createElement('div');row.dataset.key=key;
+   row.innerHTML='<div class="track"><span class="ship"></span></div><div class="race-name"><span class="place"></span><strong></strong></div><div class="race-points"></div>';
+   board.append(row);
+  }
+  row.className='race-row'+(p?.you?' mine':'')+(p?'':' empty-race');
+  row.style.left=[40,20,60,0,80][i]+'%';row.dataset.rank=i+1;
+  row.querySelector('.place').textContent=i===0&&p?'👑 1위':(i+1)+'위';
+  row.querySelector('strong').textContent=p?p.name+(p.you?' (나)':''):'';
+  row.querySelector('.race-points').textContent=p?p.score+'점':'—';
+  const ship=row.querySelector('.ship');
+  ship.style.bottom=(p?(p.score-base)/span*100:0)+'%';
+  if(p&&p.score>Number(row.dataset.score||0)&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   ship.animate([{translate:'0 0'},{translate:'0 -6px',offset:.45},{translate:'0 0'}],{duration:520});
+  }
+  row.dataset.score=p?.score||0;
+ }
+ previous.forEach(row=>row.remove());
+ const lower=s.players.slice(5);$('otherList').replaceChildren(...lower.map((p,i)=>{const el=document.createElement('span');el.className='other-chip'+(p.you?' mine':'');el.textContent=(i+6)+'위 '+p.name+(p.you?' (나)':'')+' · '+p.score+'점';return el}));if(!lower.length){const el=document.createElement('span');el.className='muted small';el.textContent='아직 6위 이하 참가자가 없습니다.';$('otherList').append(el)}
+}
+function render(){if(!state)return;const s=state;show('home',false);$('answer').placeholder=s.lang==='en'?'영문 입력 후 Enter · 대소문자 무관':'입력 후 Enter';$('answer').lang=s.lang;show('lobby',!s.start);show('game',!!s.start);
+ if(s.status==='finished'||s.you.retired){if(lastMiss!==null&&s.you.missed>lastMiss){audio.fx('hit');explode();flash('hit');setTimeout(()=>results(s),660);lastMiss=s.you.missed}else results(s);return}
+ show('finishPanel',false);if(!s.start)audio.play(false);show('finishAll',s.host&&s.status==='racing');$('leaveGame').disabled=s.status!=='racing';
+ $('raceUnit').textContent=summary(s);$('raceCode').textContent='혼자 연습 · 컴퓨터 4대';$('score').textContent=s.you.score;$('fuel').textContent=s.you.fuel+'/3';$('rank').textContent=(s.players.findIndex(p=>p.you)+1)+'위';drawBoard(s);
+ if(lastStep!==s.step){lastStep=s.step;$('answer').value='';if(s.status==='racing'){feedback(s.target.fuel?'연료 행성 등장!':'다음 행성 접근 중');}}
+ if(lastMiss!==null&&s.you.missed>lastMiss){audio.fx('hit');explode();flash('hit');feedback('행성과 충돌! −5점','bad')}lastMiss=s.you.missed;
+ if(s.message){reward(s.message);audio.fx(s.message.includes('발동')?'boost':s.message.includes('획득')?'fuel':s.message.includes('성공')?'ok':'wrong');feedback(s.message,s.message.includes('성공')||s.message.includes('획득')||s.message.includes('발동')?'good':'bad');if(s.message.includes('발동'))flash('boost')}
+ updateClock();paintTarget();if(s.status==='racing'&&!document.activeElement.closest('.soundbar')&&document.activeElement!==$('answer')&&!$('answer').disabled)$('answer').focus();
+}
+function paintTarget(){if(!state?.target){$('target').textContent=state?.status==='finished'?'경주 종료':'준비 중';return}const word=state.target.word,typed=$('answer').value.normalize('NFC');$('target').replaceChildren(...Array.from(word).map((v,i)=>{const el=document.createElement('span');el.textContent=v;el.className=i<typed.length?(typed[i].toLowerCase()===v.toLowerCase()?'correct':'wrong'):'';return el}));$('hint').textContent=state.target.hint}
+$('answer').addEventListener('input',paintTarget);$('answer').addEventListener('compositionstart',()=>composing=true);$('answer').addEventListener('compositionend',()=>{composing=false;paintTarget()});$('answer').addEventListener('paste',e=>{e.preventDefault();feedback('직접 입력하세요.','bad')});
+function answer(){if(composing||!state||state.status!=='racing'||!state.target||!$('answer').value.trim())return;api('answer',{step:state.step,answer:$('answer').value})}
+$('submit').onclick=answer;$('answer').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&!composing){e.preventDefault();answer()}});$('boost').addEventListener('pointerdown',e=>e.preventDefault());
+$('boost').onclick=async()=>{await api('boost');if(!$('answer').disabled)$('answer').focus()};
+function updateClock(){if(!state?.start||ended||state.you.retired)return;const s=state,now=Date.now()+offset,remain=Math.max(0,s.end-Math.max(now,s.start));$('time').textContent=String(Math.floor(Math.ceil(remain/1000)/60)).padStart(2,'0')+':'+String(Math.ceil(remain/1000)%60).padStart(2,'0');
+ if(now<s.start){audio.countdown(s.start-now);show('overlay',true);$('overlay').innerHTML='<div><p>발사까지</p><div class="countdown">'+Math.ceil((s.start-now)/1000)+'</div></div>';$('answer').disabled=true;$('submit').disabled=true;return}
+ if(now>=s.end){audio.play(false);show('overlay',true);$('overlay').textContent='최종 순위 집계 중…';$('answer').disabled=true;$('submit').disabled=true;$('boost').disabled=true;return}
+ audio.play(true);show('overlay',false);const ready=s.status==='racing'&&!!s.target,frac=Math.max(0,Math.min(1,(s.due-now)/9000));$('waveLabel').textContent=ready&&s.target.fuel?'⚡ 연료 접근 중':'🪐 행성 접근 중';$('waveProgress').style.width=(100*frac)+'%';show('planet',ready);if(ready){$('planet').classList.toggle('fuel',s.target.fuel);$('planetWord').textContent=s.target.word;$('planet').style.left=(24+52*frac)+'%'}
+ $('answer').disabled=!ready||frac<=0;$('submit').disabled=!ready||frac<=0;const boost=$('boost'),available=ready&&s.you.fuel>0;
+ boost.disabled=!available;
+ const label=available?'⚡ 부스터 사용 ×'+s.you.fuel:'⚡ 연료 대기';
+ if(boost.textContent!==label)boost.textContent=label;
+}
+for(const id of ['stars','hazardStars'])for(let i=0;i<(id==='stars'?110:35);i++){const e=document.createElement('i');e.className='star';e.style.animationDelay=(-Math.random()*5)+'s';e.style.left=Math.random()*100+'%';e.style.top=Math.random()*100+'%';e.style.width=e.style.height=(Math.random()*2+1)+'px';e.style.opacity=Math.random()*.7+.15;$(id).append(e)}
+setInterval(updateClock,100);
+setInterval(()=>{if(room&&!ended)api('sync')},500);
 </script></body></html>
